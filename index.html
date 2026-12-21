@@ -158,12 +158,13 @@
               <button type="button" class="chip" data-v="Pad Binding">Pad Binding</button>
               <button type="button" class="chip" data-v="All">All</button>
             </div></div>
-            <div class="f"><span class="fl">Rate Type <span class="h">(auto for Manual Numbering)</span></span><div id="unitChips" class="chips chips-grid2">
+            <div class="f"><span class="fl">Rate Type <span class="h">(auto for Cutting &amp; Numbering)</span></span><div id="unitChips" class="chips">
               <button type="button" class="chip on" data-v="pcs">Per Piece / Book</button>
               <button type="button" class="chip" data-v="thousand">Per 1,000 (Numbering)</button>
+              <button type="button" class="chip" data-v="flat">Cutting (Rate Only)</button>
             </div></div>
-            <div class="g3">
-              <div class="f"><label id="qtyLbl" for="qtyIn">Quantity</label><input id="qtyIn" type="number" inputmode="numeric" min="1" step="1" placeholder="0" required></div>
+            <div id="amtRow" class="g3">
+              <div id="qtyWrap" class="f"><label id="qtyLbl" for="qtyIn">Quantity</label><input id="qtyIn" type="number" inputmode="numeric" min="1" step="1" placeholder="0" required></div>
               <div class="f"><label id="rateLbl" for="rateIn">Rate (₹)</label><input id="rateIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0" required></div>
               <div class="f"><label for="paidIn">Paid (₹)</label><input id="paidIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
             </div>
@@ -196,7 +197,7 @@
       <section id="tab-backup" class="panel">
         <div class="card">
           <h2>Shop Details on Bills <span class="h">(saved on this phone only)</span></h2>
-          <p class="note">Never put personal phone numbers inside GitHub code. Save your shop phone privately here for bills (leave Short Address blank if not needed).</p>
+          <p class="note">Keep personal phone numbers out of GitHub code. Save your shop phone privately here for bills (leave Short Address blank if not needed).</p>
           <form id="shopForm">
             <div class="f"><label for="shopNameIn">Shop Name</label><input id="shopNameIn" type="text" placeholder="Debnath Enterprise"></div>
             <div class="g2">
@@ -551,7 +552,7 @@
 
       function drawBillCanvas(o) {
         const c = calc(o.quantity, o.rate, o.paid), shop = getShop();
-        const isTh = o.unit === "thousand";
+        const isTh = o.unit === "thousand", isFlat = o.unit === "flat";
         const W = 720, P = 40, IW = W - P * 2;
         const mCanvas = document.createElement("canvas"), mCtx = mCanvas.getContext("2d");
         const details = [];
@@ -562,6 +563,8 @@
         if (isTh) {
           details.push(["Numbers", fmtNumShort(o.quantity)]);
           details.push(["Rate", `${inr(o.rate)} / 1,000`]);
+        } else if (isFlat) {
+          details.push(["Rate", inr(o.rate)]);
         } else {
           details.push(["Qty × Rate", `${o.quantity} × ${inr(o.rate)}`]);
         }
@@ -643,7 +646,7 @@
 
       function buildBillText(o) {
         const c = calc(o.quantity, o.rate, o.paid), shop = getShop();
-        const isTh = o.unit === "thousand";
+        const isTh = o.unit === "thousand", isFlat = o.unit === "flat";
         return [
           `*${shop.name || DEFAULT_APP_NAME}*${shop.addr ? " — " + shop.addr : ""}`,
           shop.phone ? `Phone: ${shop.phone}` : "",
@@ -654,7 +657,7 @@
           o.size ? `Size: ${o.size}` : "",
           o.work ? `Work Done: ${workLabel(o.work)}` : "",
           o.serial ? `Serial No.: ${o.serial}` : "",
-          isTh ? `Numbers: ${fmtNumShort(o.quantity)}` : `Quantity: ${o.quantity} × ${inr(o.rate)}`,
+          isTh ? `Numbers: ${fmtNumShort(o.quantity)}` : (isFlat ? `Rate: ${inr(o.rate)}` : `Quantity: ${o.quantity} × ${inr(o.rate)}`),
           isTh ? `Rate: ${inr(o.rate)} / 1,000` : "",
           `*Total Bill: ${inr(c.total)}*`,
           `Paid: ${inr(o.paid)}`,
@@ -688,15 +691,22 @@
       const setSizeChip = (v) => $("sizeChips").querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
       const renderWorkChips = () => $("workChips").querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", selWorks.includes(b.dataset.v)));
       const renderUnitUI = () => {
-        const isTh = selUnit === "thousand";
+        const isTh = selUnit === "thousand", isFlat = selUnit === "flat";
         $("unitChips").querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b.dataset.v === selUnit));
-        $("qtyLbl").textContent = isTh ? "In Thousand" : "Quantity";
-        $("qtyIn").setAttribute("inputmode", isTh ? "decimal" : "numeric");
-        $("qtyIn").setAttribute("min", isTh ? "0.001" : "1");
-        $("qtyIn").setAttribute("step", isTh ? "any" : "1");
-        $("qtyIn").placeholder = isTh ? "12" : "0";
+        $("qtyWrap").classList.toggle("hide", isFlat);
+        $("amtRow").className = isFlat ? "g2" : "g3";
+        if (isFlat) {
+          $("qtyIn").removeAttribute("required");
+        } else {
+          $("qtyIn").setAttribute("required", "");
+          $("qtyLbl").textContent = isTh ? "In Thousand" : "Quantity";
+          $("qtyIn").setAttribute("inputmode", isTh ? "decimal" : "numeric");
+          $("qtyIn").setAttribute("min", isTh ? "0.001" : "1");
+          $("qtyIn").setAttribute("step", isTh ? "any" : "1");
+          $("qtyIn").placeholder = isTh ? "12" : "0";
+        }
         $("rateLbl").textContent = isTh ? "Rate / 1,000 (₹)" : "Rate (₹)";
-        $("rateIn").placeholder = isTh ? "15" : "0";
+        $("rateIn").placeholder = isTh ? "15" : (isFlat ? "e.g. 250" : "0");
         updatePreview();
       };
       const refreshShopUI = () => {
@@ -717,7 +727,7 @@
       const showLock = () => { if (!getPin()) return; $("unlockPinIn").value = ""; $("unlockError").textContent = ""; $("lockScreen").classList.add("open"); setTimeout(() => $("unlockPinIn").focus(), 60); };
 
       function updatePreview() {
-        const isTh = selUnit === "thousand";
+        const isTh = selUnit === "thousand", isFlat = selUnit === "flat";
         const qS = $("qtyIn").value.trim(), rS = $("rateIn").value.trim(), pS = $("paidIn").value.trim(), st = $("prevStatus");
         const qNum = Number(qS), uHint = $("unitHint");
         if (isTh) {
@@ -738,14 +748,19 @@
             $("prevNumRow").classList.remove("hide");
             $("prevNums").textContent = label;
           }
+        } else if (isFlat) {
+          uHint.classList.remove("hide");
+          uHint.textContent = "Cutting mode: only Rate and Paid (no quantity). Total Bill = Rate.";
+          uHint.className = "unit-hint ok";
+          $("prevNumRow").classList.add("hide");
         } else {
           uHint.classList.add("hide");
           $("prevNumRow").classList.add("hide");
         }
 
-        if (!qS || !rS) { $("prevTotal").textContent = "₹0"; $("prevDueLbl").textContent = "Pending (Due)"; $("prevDue").textContent = "₹0"; st.textContent = "ENTER AMOUNT"; st.className = "badge b-paid"; return; }
-        const q = Number(qS), r = Number(rS), p = pS === "" ? 0 : Number(pS);
-        if (!Number.isFinite(q) || !Number.isFinite(r) || !Number.isFinite(p) || q <= 0 || r < 0 || p < 0) { $("prevTotal").textContent = "-"; $("prevDueLbl").textContent = "Check inputs"; $("prevDue").textContent = "-"; st.textContent = "INVALID NUMBER"; st.className = "badge b-check"; return; }
+        if ((!isFlat && !qS) || rS === "") { $("prevTotal").textContent = "₹0"; $("prevDueLbl").textContent = "Pending (Due)"; $("prevDue").textContent = "₹0"; st.textContent = "ENTER AMOUNT"; st.className = "badge b-paid"; return; }
+        const q = isFlat ? 1 : Number(qS), r = Number(rS), p = pS === "" ? 0 : Number(pS);
+        if (!Number.isFinite(q) || !Number.isFinite(r) || !Number.isFinite(p) || (!isFlat && q <= 0) || r < 0 || p < 0) { $("prevTotal").textContent = "-"; $("prevDueLbl").textContent = "Check inputs"; $("prevDue").textContent = "-"; st.textContent = "INVALID NUMBER"; st.className = "badge b-check"; return; }
         const c = calc(q, r, p);
         $("prevTotal").textContent = inr(c.total);
         $("prevDueLbl").textContent = c.st === "check" ? "Extra Entered" : "Pending (Due)";
@@ -774,8 +789,10 @@
         if (!list.length) { $("ordersList").innerHTML = `<div class="empty">${orders.length ? "No orders match your search or filter." : "No orders yet. Tap <strong>+ New Order</strong> to create your first bill."}</div>`; return; }
         $("ordersList").innerHTML = list.map((o) => {
           const c = calc(o.quantity, o.rate, o.paid);
-          const isTh = o.unit === "thousand";
-          const qtyText = isTh ? `${esc(fmtNumShort(o.quantity))} &times; ${esc(inr(o.rate))}/1,000` : `${esc(o.quantity)} &times; ${esc(inr(o.rate))}`;
+          const isTh = o.unit === "thousand", isFlat = o.unit === "flat";
+          const qtyText = isTh
+            ? `${esc(fmtNumShort(o.quantity))} &times; ${esc(inr(o.rate))}/1,000`
+            : (isFlat ? `Rate: ${esc(inr(o.rate))}` : `${esc(o.quantity)} &times; ${esc(inr(o.rate))}`);
           const parts1 = [o.item, o.size ? `Size: ${o.size}` : "", o.work].filter(Boolean);
           const line1 = parts1.length ? `${parts1.map(esc).join(" &bull; ")}<br>` : "";
           const waTag = o.phone ? (normWa(o.phone)
@@ -817,9 +834,10 @@
         const o = orders.find((x) => x.id === id); if (!o) return;
         editId = o.id; $("dateIn").value = o.date || today(); $("serialIn").value = o.serial || "";
         $("custIn").value = o.customer || ""; $("phoneIn").value = o.phone || "";
-        $("qtyIn").value = o.quantity; $("rateIn").value = o.rate; $("paidIn").value = o.paid; $("notesIn").value = o.notes || "";
+        selUnit = o.unit === "thousand" ? "thousand" : (o.unit === "flat" ? "flat" : "pcs"); unitManual = true;
+        $("qtyIn").value = selUnit === "flat" ? "" : o.quantity;
+        $("rateIn").value = o.rate; $("paidIn").value = o.paid; $("notesIn").value = o.notes || "";
         selItem = o.item || ""; selSize = o.size || ""; selWorks = parseWork(o.work);
-        selUnit = o.unit === "thousand" ? "thousand" : "pcs"; unitManual = true;
         setItemChip(selItem); setSizeChip(selSize); renderWorkChips();
         renderMultiNums("formMultiNums", [], "phoneIn", syncFormWa);
         $("formTitle").textContent = `Edit ${fmtBill(o.billNo)}`; $("saveBtn").textContent = "Update Order";
@@ -836,9 +854,10 @@
       const closeConfirm = () => { cfmFn = null; $("cfmModal").classList.remove("open"); };
       const validImported = (r) => {
         if (!r || typeof r !== "object") return null;
-        const cust = String(r.customer || "").trim(), q = Number(r.quantity), rt = Number(r.rate), pd = Number(r.paid);
+        const cust = String(r.customer || "").trim();
+        const unit = r.unit === "thousand" ? "thousand" : (r.unit === "flat" ? "flat" : "pcs");
+        const q = unit === "flat" ? 1 : Number(r.quantity), rt = Number(r.rate), pd = Number(r.paid);
         if (!cust || !Number.isFinite(q) || q <= 0 || !Number.isFinite(rt) || rt < 0 || !Number.isFinite(pd) || pd < 0) return null;
-        const unit = r.unit === "thousand" ? "thousand" : "pcs";
         return {
           id: typeof r.id === "string" && r.id ? r.id : uid(),
           billNo: Number.isFinite(Number(r.billNo)) && Number(r.billNo) > 0 ? Math.floor(Number(r.billNo)) : 0,
@@ -847,7 +866,7 @@
           size: String(r.size || "").trim(),
           work: String(r.work || "").trim(), serial: String(r.serial || "").trim(),
           unit,
-          quantity: unit === "thousand" ? r3(q) : r2(q), rate: r2(rt), paid: r2(pd), notes: String(r.notes || "").trim(),
+          quantity: unit === "flat" ? 1 : (unit === "thousand" ? r3(q) : r2(q)), rate: r2(rt), paid: r2(pd), notes: String(r.notes || "").trim(),
           createdAt: Number.isFinite(Number(r.createdAt)) ? Number(r.createdAt) : Date.now()
         };
       };
@@ -865,14 +884,20 @@
           }
           renderWorkChips();
           if (!unitManual) {
-            const autoTh = selWorks.includes("Manual Numbering") && !selWorks.includes("Bookbinding") && !selWorks.includes("Pad Binding") && !selWorks.includes("All");
-            selUnit = autoTh ? "thousand" : "pcs";
+            if (selWorks.length === 1 && selWorks[0] === "Cutting") {
+              selUnit = "flat";
+            } else if (selWorks.includes("Manual Numbering") && !selWorks.includes("Bookbinding") && !selWorks.includes("Pad Binding") && !selWorks.includes("All")) {
+              selUnit = "thousand";
+            } else {
+              selUnit = "pcs";
+            }
             renderUnitUI();
           }
         });
         $("unitChips").addEventListener("click", (e) => {
           const b = e.target.closest(".chip"); if (!b) return;
-          selUnit = b.dataset.v === "thousand" ? "thousand" : "pcs";
+          const v = b.dataset.v;
+          selUnit = v === "thousand" ? "thousand" : (v === "flat" ? "flat" : "pcs");
           unitManual = true;
           renderUnitUI();
         });
@@ -905,12 +930,13 @@
           e.preventDefault();
           const date = $("dateIn").value || today(), serial = $("serialIn").value.trim(), customer = $("custIn").value.trim(), phone = $("phoneIn").value.trim();
           const qS = $("qtyIn").value.trim(), rS = $("rateIn").value.trim(), pS = $("paidIn").value.trim(), notes = $("notesIn").value.trim(), work = selWorks.join(", ");
+          const isTh = selUnit === "thousand", isFlat = selUnit === "flat";
           if (!customer) { toast("Please enter party name.", true); $("custIn").focus(); return; }
-          const quantity = Number(qS), rate = Number(rS), paid = pS === "" ? 0 : Number(pS);
-          if (!qS || !Number.isFinite(quantity) || quantity <= 0) { toast(selUnit === "thousand" ? "Enter thousand count (e.g. 12 for 12,000)." : "Quantity must be at least 1.", true); $("qtyIn").focus(); return; }
-          if (!rS || !Number.isFinite(rate) || rate < 0) { toast("Enter a valid rate.", true); $("rateIn").focus(); return; }
+          const quantity = isFlat ? 1 : Number(qS), rate = Number(rS), paid = pS === "" ? 0 : Number(pS);
+          if (!isFlat && (!qS || !Number.isFinite(quantity) || quantity <= 0)) { toast(isTh ? "Enter thousand count (e.g. 12 for 12,000)." : "Quantity must be at least 1.", true); $("qtyIn").focus(); return; }
+          if (rS === "" || !Number.isFinite(rate) || rate < 0) { toast("Enter a valid rate.", true); $("rateIn").focus(); return; }
           if (!Number.isFinite(paid) || paid < 0) { toast("Paid amount cannot be negative.", true); $("paidIn").focus(); return; }
-          const cleanQty = selUnit === "thousand" ? r3(quantity) : r2(quantity);
+          const cleanQty = isFlat ? 1 : (isTh ? r3(quantity) : r2(quantity));
           const wasEdit = Boolean(editId);
           if (wasEdit) {
             const i = orders.findIndex((x) => x.id === editId);
@@ -990,12 +1016,12 @@
           if (!orders.length) { toast("No orders to export.", true); return; }
           const hdr = ["Bill No","Date","Party","Phone","Item","Size","Work Done","Serial","Unit","Qty / Thousand","Total Numbers","Rate","Total","Paid","Due","Status","Notes"];
           const rows = orders.map((o) => {
-            const c = calc(o.quantity, o.rate, o.paid), isTh = o.unit === "thousand";
-            return [csvCell(fmtBill(o.billNo)),csvCell(fmtDate(o.date)),csvCell(o.customer),csvCell(o.phone||""),csvCell(o.item||""),csvCell(o.size||""),csvCell(o.work||""),csvCell(o.serial||""),csvCell(isTh?"Per 1,000":"Per Piece"),o.quantity,isTh?Math.round(o.quantity*1000):"",o.rate,c.total,o.paid,c.due,csvCell(c.lbl),csvCell(o.notes||"")].join(",");
+            const c = calc(o.quantity, o.rate, o.paid), isTh = o.unit === "thousand", isFlat = o.unit === "flat";
+            return [csvCell(fmtBill(o.billNo)),csvCell(fmtDate(o.date)),csvCell(o.customer),csvCell(o.phone||""),csvCell(o.item||""),csvCell(o.size||""),csvCell(o.work||""),csvCell(o.serial||""),csvCell(isTh?"Per 1,000":(isFlat?"Cutting (Rate Only)":"Per Piece")),isFlat?"":o.quantity,isTh?Math.round(o.quantity*1000):"",o.rate,c.total,o.paid,c.due,csvCell(c.lbl),csvCell(o.notes||"")].join(",");
           });
           dlFile(`debnath_enterprise_${today()}.csv`, "\uFEFF" + [hdr.join(","), ...rows].join("\n"), "text/csv;charset=utf-8"); toast("CSV downloaded.");
         });
-        $("expJsonBtn").addEventListener("click", () => { dlFile(`debnath_enterprise_backup_${today()}.json`, JSON.stringify({ version: 8, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
+        $("expJsonBtn").addEventListener("click", () => { dlFile(`debnath_enterprise_backup_${today()}.json`, JSON.stringify({ version: 9, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
         $("impJsonBtn").addEventListener("click", () => { $("impJsonIn").value = ""; $("impJsonIn").click(); });
         $("impJsonIn").addEventListener("change", (e) => {
           const f = e.target.files && e.target.files[0]; if (!f) return;
