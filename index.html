@@ -33,6 +33,7 @@
     textarea{resize:vertical;line-height:1.45}input:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(15,76,92,.14)}
     .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .chips{display:flex;flex-wrap:wrap;gap:7px}.chip{flex:1 1 auto;min-width:92px;padding:10px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--alt);color:var(--ink);font-size:.85rem;font-weight:600;cursor:pointer}
+    .chips-size{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.chips-size .chip{min-width:0;padding:11px 6px;font-size:.94rem}
     .chip.on{background:var(--soft);border-color:var(--pri);color:var(--pri2)}
     .prev{border-radius:11px;padding:11px 13px;background:var(--alt);border:1.5px solid var(--line);margin-bottom:12px}
     .pl{display:flex;justify-content:space-between;align-items:center;font-size:.92rem;margin-bottom:4px;font-variant-numeric:tabular-nums}.pl:last-child{margin-bottom:0}.pt{font-size:1.08rem;font-weight:800}
@@ -115,6 +116,14 @@
               <button type="button" class="chip" data-v="Voucher Book">Voucher Book</button>
               <button type="button" class="chip" data-v="Challan Book">Challan Book</button>
             </div></div>
+            <div class="f"><span class="fl">Size <span class="h">(optional — tap again to clear)</span></span><div id="sizeChips" class="chips chips-size">
+              <button type="button" class="chip" data-v="1/2">1/2</button>
+              <button type="button" class="chip" data-v="1/4">1/4</button>
+              <button type="button" class="chip" data-v="1/6">1/6</button>
+              <button type="button" class="chip" data-v="1/8">1/8</button>
+              <button type="button" class="chip" data-v="1/12">1/12</button>
+              <button type="button" class="chip" data-v="1/16">1/16</button>
+            </div></div>
             <div class="f"><span class="fl">Work Done <span class="h">(tap one or more)</span></span><div id="workChips" class="chips">
               <button type="button" class="chip on" data-v="All">All</button>
               <button type="button" class="chip" data-v="Printing">Printing</button>
@@ -131,7 +140,7 @@
               <div class="pl"><span id="prevDueLbl">Pending (Due)</span><span id="prevDue">₹0</span></div>
               <div class="pl"><span>Payment Status</span><span id="prevStatus" class="badge b-paid">ENTER AMOUNT</span></div>
             </div>
-            <div class="f"><label for="notesIn">Notes <span class="h">(optional)</span></label><input id="notesIn" type="text" placeholder="Size, paper color, delivery day"></div>
+            <div class="f"><label for="notesIn">Notes <span class="h">(optional)</span></label><input id="notesIn" type="text" placeholder="Paper color, binding style, delivery day"></div>
             <button type="submit" id="saveBtn" class="btn btn-p">Save Order</button>
           </form>
         </div>
@@ -139,7 +148,7 @@
 
       <section id="tab-records" class="panel">
         <div class="card">
-          <div class="f" style="margin:0"><label for="searchIn">Search Orders</label><input id="searchIn" type="text" placeholder="Party, bill no, phone, item, serial or date..."></div>
+          <div class="f" style="margin:0"><label for="searchIn">Search Orders</label><input id="searchIn" type="text" placeholder="Party, bill no, phone, item, size, serial or date..."></div>
           <div id="filterPills" class="pills">
             <button type="button" class="pill active" data-f="all">All</button>
             <button type="button" class="pill" data-f="pending">Pending</button>
@@ -248,7 +257,7 @@
       const K_ORDERS = "shop_accounts_orders_v1", K_PIN = "shop_accounts_pin_v1", K_SHOP = "shop_accounts_shop_v1";
       const WORKS = ["Printing", "Manual Numbering", "Bookbinding"];
       const $ = (id) => document.getElementById(id);
-      let orders = [], selItem = "Bill Book", selWorks = ["All"], filter = "all";
+      let orders = [], selItem = "Bill Book", selSize = "", selWorks = ["All"], filter = "all";
       let editId = null, payId = null, billId = null, billPhone = "", billDataUrl = "", billBlob = null, billFileName = "bill.png";
       let cfmFn = null, toastT = null;
 
@@ -308,10 +317,9 @@
         const c = calc(o.quantity, o.rate, o.paid), shop = getShop();
         const W = 720, P = 40, IW = W - P * 2;
         const mCanvas = document.createElement("canvas"), mCtx = mCanvas.getContext("2d");
-        const details = [
-          ["Item", o.item],
-          ["Work Done", workLabel(o.work)]
-        ];
+        const details = [["Item", o.item]];
+        if (o.size) details.push(["Size", o.size]);
+        details.push(["Work Done", workLabel(o.work)]);
         if (o.serial) details.push(["Serial No.", o.serial]);
         details.push(["Qty × Rate", `${o.quantity} × ${inr(o.rate)}`]);
         if (o.notes) details.push(["Notes", o.notes]);
@@ -392,6 +400,7 @@
           `Party: ${o.customer}`,
           "--------------------",
           `Item: ${o.item}`,
+          o.size ? `Size: ${o.size}` : "",
           `Work Done: ${workLabel(o.work)}`,
           o.serial ? `Serial No.: ${o.serial}` : "",
           `Quantity: ${o.quantity} × ${inr(o.rate)}`,
@@ -426,6 +435,7 @@
         if (name === "records") renderOrders();
       };
       const setItemChip = (v) => $("itemChips").querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+      const setSizeChip = (v) => $("sizeChips").querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
       const renderWorkChips = () => $("workChips").querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", selWorks.includes(b.dataset.v)));
       const refreshShopUI = () => { const s = getShop(); $("shopNameIn").value = s.name; $("shopPhoneIn").value = s.phone; $("shopAddrIn").value = s.addr; $("brandTitle").textContent = s.name || "Shop Accounts"; };
       const refreshPinUI = () => {
@@ -462,7 +472,7 @@
           const c = calc(o.quantity, o.rate, o.paid);
           if (filter !== "all" && c.st !== filter) return false;
           if (!q) return true;
-          return `${fmtBill(o.billNo)} ${o.customer} ${o.phone || ""} ${o.item} ${o.work} ${o.serial || ""} ${o.date} ${fmtDate(o.date)} ${o.notes || ""}`.toLowerCase().includes(q);
+          return `${fmtBill(o.billNo)} ${o.customer} ${o.phone || ""} ${o.item} ${o.size || ""} ${o.work} ${o.serial || ""} ${o.date} ${fmtDate(o.date)} ${o.notes || ""}`.toLowerCase().includes(q);
         }).sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
 
         if (!list.length) { $("ordersList").innerHTML = `<div class="empty">${orders.length ? "No orders match your search or filter." : "No orders yet. Tap <strong>+ New Order</strong> to create your first bill."}</div>`; return; }
@@ -472,7 +482,7 @@
             <div class="ord-top">
               <div>
                 <h3>${esc(o.customer)}<span class="btag">${esc(fmtBill(o.billNo))}</span></h3>
-                <div class="meta">${esc(o.item)} &bull; ${esc(o.work)}<br>${esc(fmtDate(o.date))} &bull; ${esc(o.quantity)} &times; ${esc(inr(o.rate))}${o.serial ? ` &bull; Serial: ${esc(o.serial)}` : ""}${o.phone ? `<br>Phone: ${esc(o.phone)}` : ""}</div>
+                <div class="meta">${esc(o.item)}${o.size ? ` &bull; Size: ${esc(o.size)}` : ""} &bull; ${esc(o.work)}<br>${esc(fmtDate(o.date))} &bull; ${esc(o.quantity)} &times; ${esc(inr(o.rate))}${o.serial ? ` &bull; Serial: ${esc(o.serial)}` : ""}${o.phone ? `<br>Phone: ${esc(o.phone)}` : ""}</div>
               </div>
               <span class="badge b-${c.st}">${esc(c.lbl)}</span>
             </div>
@@ -494,7 +504,8 @@
 
       function resetForm() {
         editId = null; $("orderForm").reset(); $("dateIn").value = today();
-        selItem = "Bill Book"; selWorks = ["All"]; setItemChip(selItem); renderWorkChips();
+        selItem = "Bill Book"; selSize = ""; selWorks = ["All"];
+        setItemChip(selItem); setSizeChip(selSize); renderWorkChips();
         $("formTitle").textContent = "Add New Order"; $("saveBtn").textContent = "Save Order"; $("editBanner").classList.remove("on"); updatePreview();
       }
       function startEdit(id) {
@@ -502,7 +513,8 @@
         editId = o.id; $("dateIn").value = o.date || today(); $("serialIn").value = o.serial || "";
         $("custIn").value = o.customer || ""; $("phoneIn").value = o.phone || "";
         $("qtyIn").value = o.quantity; $("rateIn").value = o.rate; $("paidIn").value = o.paid; $("notesIn").value = o.notes || "";
-        selItem = o.item || "Bill Book"; selWorks = parseWork(o.work); setItemChip(selItem); renderWorkChips();
+        selItem = o.item || "Bill Book"; selSize = o.size || ""; selWorks = parseWork(o.work);
+        setItemChip(selItem); setSizeChip(selSize); renderWorkChips();
         $("formTitle").textContent = `Edit ${fmtBill(o.billNo)}`; $("saveBtn").textContent = "Update Order";
         $("editBannerText").textContent = `Editing: ${o.customer}`; $("editBanner").classList.add("on");
         updatePreview(); tab("add"); window.scrollTo({ top: 0, behavior: "smooth" });
@@ -524,6 +536,7 @@
           billNo: Number.isFinite(Number(r.billNo)) && Number(r.billNo) > 0 ? Math.floor(Number(r.billNo)) : 0,
           date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) ? String(r.date) : today(),
           customer: cust, phone: String(r.phone || "").trim(), item: String(r.item || "Bill Book").trim() || "Bill Book",
+          size: String(r.size || "").trim(),
           work: String(r.work || "All").trim() || "All", serial: String(r.serial || "").trim(),
           quantity: r2(q), rate: r2(rt), paid: r2(pd), notes: String(r.notes || "").trim(),
           createdAt: Number.isFinite(Number(r.createdAt)) ? Number(r.createdAt) : Date.now()
@@ -533,6 +546,7 @@
       function bind() {
         document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => tab(b.dataset.tab)));
         $("itemChips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; selItem = b.dataset.v; setItemChip(selItem); });
+        $("sizeChips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; selSize = selSize === b.dataset.v ? "" : b.dataset.v; setSizeChip(selSize); });
         $("workChips").addEventListener("click", (e) => {
           const b = e.target.closest(".chip"); if (!b) return; const v = b.dataset.v;
           if (v === "All") selWorks = ["All"];
@@ -554,9 +568,9 @@
           const wasEdit = Boolean(editId);
           if (wasEdit) {
             const i = orders.findIndex((x) => x.id === editId);
-            if (i >= 0) orders[i] = { ...orders[i], date, serial, customer, phone, item: selItem, work, quantity: r2(quantity), rate: r2(rate), paid: r2(paid), notes };
+            if (i >= 0) orders[i] = { ...orders[i], date, serial, customer, phone, item: selItem, size: selSize, work, quantity: r2(quantity), rate: r2(rate), paid: r2(paid), notes };
           } else {
-            orders.push({ id: uid(), billNo: nextBillNo(), date, serial, customer, phone, item: selItem, work, quantity: r2(quantity), rate: r2(rate), paid: r2(paid), notes, createdAt: Date.now() });
+            orders.push({ id: uid(), billNo: nextBillNo(), date, serial, customer, phone, item: selItem, size: selSize, work, quantity: r2(quantity), rate: r2(rate), paid: r2(paid), notes, createdAt: Date.now() });
           }
           if (!save(K_ORDERS, orders)) return;
           resetForm(); renderSummary(); renderOrders(); tab("records"); toast(wasEdit ? "Order updated." : "Order saved.");
@@ -616,11 +630,11 @@
         });
         $("expCsvBtn").addEventListener("click", () => {
           if (!orders.length) { toast("No orders to export.", true); return; }
-          const hdr = ["Bill No","Date","Party","Phone","Item","Work Done","Serial","Qty","Rate","Total","Paid","Due","Status","Notes"];
-          const rows = orders.map((o) => { const c = calc(o.quantity, o.rate, o.paid); return [csvCell(fmtBill(o.billNo)),csvCell(fmtDate(o.date)),csvCell(o.customer),csvCell(o.phone||""),csvCell(o.item),csvCell(o.work),csvCell(o.serial||""),o.quantity,o.rate,c.total,o.paid,c.due,csvCell(c.lbl),csvCell(o.notes||"")].join(","); });
+          const hdr = ["Bill No","Date","Party","Phone","Item","Size","Work Done","Serial","Qty","Rate","Total","Paid","Due","Status","Notes"];
+          const rows = orders.map((o) => { const c = calc(o.quantity, o.rate, o.paid); return [csvCell(fmtBill(o.billNo)),csvCell(fmtDate(o.date)),csvCell(o.customer),csvCell(o.phone||""),csvCell(o.item),csvCell(o.size||""),csvCell(o.work),csvCell(o.serial||""),o.quantity,o.rate,c.total,o.paid,c.due,csvCell(c.lbl),csvCell(o.notes||"")].join(","); });
           dlFile(`shop_accounts_${today()}.csv`, "\uFEFF" + [hdr.join(","), ...rows].join("\n"), "text/csv;charset=utf-8"); toast("CSV downloaded.");
         });
-        $("expJsonBtn").addEventListener("click", () => { dlFile(`shop_accounts_backup_${today()}.json`, JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
+        $("expJsonBtn").addEventListener("click", () => { dlFile(`shop_accounts_backup_${today()}.json`, JSON.stringify({ version: 3, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
         $("impJsonBtn").addEventListener("click", () => { $("impJsonIn").value = ""; $("impJsonIn").click(); });
         $("impJsonIn").addEventListener("change", (e) => {
           const f = e.target.files && e.target.files[0]; if (!f) return;
