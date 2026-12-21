@@ -11,14 +11,16 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
   <style>
-    :root{--bg:#f3f6f8;--card:#fff;--alt:#eef3f5;--ink:#12212b;--muted:#526572;--line:#d5e0e6;--pri:#0f4c5c;--pri2:#09333e;--soft:#e0f0f4;--ok-bg:#e3f6eb;--ok-ink:#11643c;--wn-bg:#fff4df;--wn-ink:#8a5300;--er-bg:#fde8e8;--er-ink:#991b1b;--wa:#1d7f46;--r:14px;--sh:0 2px 10px rgba(18,33,43,.08)}
+    :root{--bg:#f3f6f8;--card:#fff;--alt:#eef3f5;--ink:#12212b;--muted:#526572;--line:#d5e0e6;--pri:#0f4c5c;--pri2:#09333e;--soft:#e0f0f4;--ok-bg:#e3f6eb;--ok-ink:#11643c;--wn-bg:#fff4df;--wn-ink:#8a5300;--er-bg:#fde8e8;--er-ink:#991b1b;--wa:#1d7f46;--wa-soft:#e6f6ec;--r:14px;--sh:0 2px 10px rgba(18,33,43,.08)}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;padding-bottom:36px}
     .shell{max-width:680px;margin:0 auto}
     header{background:var(--pri);color:#fff;padding:16px 14px 18px;border-radius:0 0 18px 18px;box-shadow:var(--sh)}
     .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-    .top h1{margin:0;font-size:1.2rem}.top p{margin:2px 0 0;font-size:.78rem;opacity:.85}
-    .lock-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer}
+    .top h1{margin:0;font-size:1.18rem}.top p{margin:2px 0 0;font-size:.76rem;opacity:.85}
+    .hdr-acts{display:flex;gap:6px;flex-shrink:0}
+    .hdr-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:7px 10px;font-size:.8rem;font-weight:700;cursor:pointer}
+    .hdr-btn.wa{background:var(--wa);border-color:rgba(255,255,255,.35)}
     .sums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .sum{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:9px 6px;text-align:center}
     .sum .l{font-size:.68rem;text-transform:uppercase;opacity:.88}.sum .v{font-size:1rem;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.sum .s{font-size:.66rem;opacity:.85}
@@ -31,10 +33,16 @@
     .f{margin-bottom:12px}.f label,.fl{display:block;font-size:.84rem;font-weight:700;margin-bottom:5px}.h{font-weight:400;color:var(--muted);font-size:.76rem}
     input,textarea{width:100%;padding:11px;font-size:.98rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
     textarea{resize:vertical;line-height:1.45}input:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(15,76,92,.14)}
+    .inp-row{display:flex;gap:8px;align-items:stretch}.inp-row input{flex:1 1 auto;min-width:0}
+    .wa-side{flex:0 0 auto;white-space:nowrap;padding:0 13px;min-width:84px}
+    .wa-hint{font-size:.76rem;color:var(--muted);margin-top:4px;min-height:16px}.wa-hint.ok{color:var(--ok-ink);font-weight:700}.wa-hint.err{color:var(--er-ink);font-weight:600}
+    .wa-pill{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:4px 9px;border-radius:999px;background:var(--wa-soft);color:var(--ok-ink);border:1px solid #b5e4c8;font-size:.78rem;font-weight:700;text-decoration:none}
     .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .chips{display:flex;flex-wrap:wrap;gap:7px}.chip{flex:1 1 auto;min-width:92px;padding:10px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--alt);color:var(--ink);font-size:.85rem;font-weight:600;cursor:pointer}
     .chips-size{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.chips-size .chip{min-width:0;padding:11px 6px;font-size:.94rem}
     .chip.on{background:var(--soft);border-color:var(--pri);color:var(--pri2)}
+    .party-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .pchip{border:1px solid #b5e4c8;background:var(--wa-soft);color:var(--ok-ink);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:700;cursor:pointer}
     .prev{border-radius:11px;padding:11px 13px;background:var(--alt);border:1.5px solid var(--line);margin-bottom:12px}
     .pl{display:flex;justify-content:space-between;align-items:center;font-size:.92rem;margin-bottom:4px;font-variant-numeric:tabular-nums}.pl:last-child{margin-bottom:0}.pt{font-size:1.08rem;font-weight:800}
     .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.73rem;font-weight:800;white-space:nowrap}
@@ -56,7 +64,7 @@
     .onote{font-size:.8rem;color:var(--muted);margin:0 0 9px;padding:6px 9px;background:#f8fafb;border-left:3px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
     .acts{display:flex;gap:7px;flex-wrap:wrap}.note{font-size:.82rem;color:var(--muted);margin:0 0 10px}
     .empty{text-align:center;padding:28px 14px;color:var(--muted);background:#fff;border:1.5px dashed var(--line);border-radius:var(--r)}
-    .hide{display:none}
+    .hide{display:none!important}
     .modal{display:none;position:fixed;inset:0;background:rgba(10,22,30,.58);z-index:60;padding:12px;align-items:center;justify-content:center}.modal.open{display:flex}
     .mbox{width:100%;max-width:440px;max-height:calc(100vh - 24px);overflow-y:auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
     .mbox h3{margin:0 0 6px;font-size:1.06rem}
@@ -84,7 +92,10 @@
     <header>
       <div class="top">
         <div><h1 id="brandTitle">Shop Accounts</h1><p>Printing &bull; Numbering &bull; Bookbinding</p></div>
-        <button type="button" id="quickLockBtn" class="lock-btn hide">Lock</button>
+        <div class="hdr-acts">
+          <button type="button" id="quickWaBtn" class="hdr-btn wa">WhatsApp</button>
+          <button type="button" id="quickLockBtn" class="hdr-btn hide">Lock</button>
+        </div>
       </div>
       <div class="sums">
         <div class="sum"><div class="l">Total Work</div><div id="sumWork" class="v">₹0</div><div id="sumOrders" class="s">0 orders</div></div>
@@ -110,7 +121,14 @@
               <div class="f"><label for="serialIn">Serial No. <span class="h">(optional)</span></label><input id="serialIn" type="text" placeholder="e.g. 001–100"></div>
             </div>
             <div class="f"><label for="custIn">Customer / Party Name</label><input id="custIn" type="text" placeholder="Who ordered it?" required autocomplete="off"></div>
-            <div class="f"><label for="phoneIn">Party WhatsApp / Phone <span class="h">(optional)</span></label><input id="phoneIn" type="tel" inputmode="tel" placeholder="e.g. 9876543210" autocomplete="off"></div>
+            <div class="f">
+              <label for="phoneIn">Party WhatsApp / Phone <span class="h">(optional)</span></label>
+              <div class="inp-row">
+                <input id="phoneIn" type="tel" inputmode="tel" placeholder="e.g. 9876543210" autocomplete="off">
+                <a id="formWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm wa-side">Open WA</a>
+              </div>
+              <div id="formWaHint" class="wa-hint"></div>
+            </div>
             <div class="f"><span class="fl">Item Type</span><div id="itemChips" class="chips">
               <button type="button" class="chip on" data-v="Bill Book">Bill Book</button>
               <button type="button" class="chip" data-v="Voucher Book">Voucher Book</button>
@@ -203,6 +221,31 @@
     </main>
   </div>
 
+  <!-- QUICK WHATSAPP ANY NUMBER MODAL -->
+  <div id="waModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+    <div class="mbox">
+      <h3 id="waModalTitle">Open Any WhatsApp Number</h3>
+      <p class="note">Type any phone number (no need to save it in contacts). WhatsApp opens straight to that number.</p>
+      <div class="f">
+        <label for="qWaPhoneIn">WhatsApp Number</label>
+        <input id="qWaPhoneIn" type="tel" inputmode="tel" placeholder="Enter 10-digit number (e.g. 9876543210)" autocomplete="off">
+        <div id="qWaPreview" class="wa-hint"></div>
+      </div>
+      <div id="qWaRecentWrap" class="f hide">
+        <span class="fl">Recent Saved Parties <span class="h">(tap to fill)</span></span>
+        <div id="qWaRecent" class="party-chips"></div>
+      </div>
+      <div class="f">
+        <label for="qWaMsgIn">Message <span class="h">(optional — leave blank to open chat only)</span></label>
+        <textarea id="qWaMsgIn" rows="3" placeholder="e.g. Your bill books are ready."></textarea>
+      </div>
+      <div class="brow">
+        <a id="qWaOpenLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Open WhatsApp Chat</a>
+        <button type="button" id="closeWaBtn" class="btn btn-s">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- BILL & WHATSAPP MODAL -->
   <div id="billModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="billModalTitle">
     <div class="mbox">
@@ -213,6 +256,14 @@
         <button type="button" id="dlImgBtn" class="btn btn-s">Download PNG</button>
       </div>
       <div class="f">
+        <label for="billPhoneIn">Send to WhatsApp Number <span class="h">(any number — editable)</span></label>
+        <div class="inp-row">
+          <input id="billPhoneIn" type="tel" inputmode="tel" placeholder="Enter 10-digit number" autocomplete="off">
+          <button type="button" id="saveBillPhoneBtn" class="btn btn-s btn-sm wa-side hide">Save No.</button>
+        </div>
+        <div id="billWaHint" class="wa-hint"></div>
+      </div>
+      <div class="f">
         <label for="billMsgBox">WhatsApp Text Bill <span class="h">(editable before sending)</span></label>
         <textarea id="billMsgBox" rows="7"></textarea>
       </div>
@@ -221,6 +272,7 @@
         <button type="button" id="copyMsgBtn" class="btn btn-p">Copy Text</button>
       </div>
       <div class="brow">
+        <a id="waChatOnlyLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-s">Open Chat Only</a>
         <button type="button" id="printBillBtn" class="btn btn-s">Print / PDF</button>
         <button type="button" id="closeBillBtn" class="btn btn-s">Close</button>
       </div>
@@ -258,7 +310,7 @@
       const WORKS = ["Printing", "Manual Numbering", "Bookbinding"];
       const $ = (id) => document.getElementById(id);
       let orders = [], selItem = "Bill Book", selSize = "", selWorks = ["All"], filter = "all";
-      let editId = null, payId = null, billId = null, billPhone = "", billDataUrl = "", billBlob = null, billFileName = "bill.png";
+      let editId = null, payId = null, billId = null, billDataUrl = "", billBlob = null, billFileName = "bill.png";
       let cfmFn = null, toastT = null;
 
       const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
@@ -275,6 +327,25 @@
         if (diff > 0) return { total, due: diff, over: 0, st: "pending", lbl: `PENDING (${inr(diff)} left)` };
         const over = r2(p - total); return { total, due: 0, over, st: "check", lbl: `CHECK AMOUNT! (+${inr(over)})` };
       };
+      const normWa = (raw) => {
+        const d = String(raw || "").replace(/\D/g, "");
+        if (d.length === 10) return "91" + d;
+        if (d.length === 11 && d[0] === "0") return "91" + d.slice(1);
+        if (d.length === 12 && d.startsWith("91")) return d;
+        if (d.length >= 11 && d.length <= 15) return d;
+        return "";
+      };
+      const fmtPhone = (raw) => {
+        const n = normWa(raw);
+        if (!n) return "";
+        if (n.length === 12 && n.startsWith("91")) return `+91 ${n.slice(2, 7)} ${n.slice(7)}`;
+        return "+" + n;
+      };
+      const waUrl = (phone, text) => {
+        const n = normWa(phone);
+        const base = n ? `https://wa.me/${n}` : "https://wa.me/";
+        return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+      };
       const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "toast show" + (err ? " err" : ""); clearTimeout(toastT); toastT = setTimeout(() => t.className = "toast", 2600); };
       const save = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); return true; } catch { toast("Storage full or blocked. Download a backup!", true); return false; } };
       const loadOrders = () => { try { const p = JSON.parse(localStorage.getItem(K_ORDERS) || "[]"); orders = Array.isArray(p) ? p : []; } catch { orders = []; } ensureBillNos(); };
@@ -290,11 +361,6 @@
       };
       const parseWork = (s) => { const p = String(s || "").split(",").map((x) => x.trim()).filter(Boolean); if (!p.length || p.includes("All")) return ["All"]; const m = p.filter((x) => WORKS.includes(x)); return m.length ? m : ["All"]; };
       const workLabel = (w) => w === "All" ? "Printing, Manual Numbering & Bookbinding" : w;
-      const waUrl = (phone, text) => {
-        const d = String(phone || "").replace(/\D/g, "");
-        const n = d.length === 11 && d[0] === "0" ? "91" + d.slice(1) : (d.length === 10 ? "91" + d : (d.length >= 11 && d.length <= 15 ? d : ""));
-        return (n ? `https://wa.me/${n}` : "https://wa.me/") + `?text=${encodeURIComponent(text)}`;
-      };
       const dlUrl = (name, url) => { const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
       const dlFile = (name, content, type) => { const u = URL.createObjectURL(new Blob([content], { type })); dlUrl(name, u); setTimeout(() => URL.revokeObjectURL(u), 1000); };
 
@@ -303,6 +369,48 @@
         const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
         document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
         let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); return ok;
+      }
+
+      function syncFormWa() {
+        const raw = $("phoneIn").value.trim(), fmt = fmtPhone(raw), hint = $("formWaHint");
+        $("formWaBtn").href = waUrl(raw, "");
+        if (!raw) { hint.textContent = ""; hint.className = "wa-hint"; }
+        else if (fmt) { hint.textContent = `WhatsApp ready: ${fmt}`; hint.className = "wa-hint ok"; }
+        else { hint.textContent = "Enter 10 digits (or include country code)."; hint.className = "wa-hint err"; }
+      }
+
+      function syncQuickWa() {
+        const raw = $("qWaPhoneIn").value.trim(), msg = $("qWaMsgIn").value.trim(), fmt = fmtPhone(raw), prev = $("qWaPreview");
+        $("qWaOpenLink").href = waUrl(raw, msg);
+        if (!raw) { prev.textContent = "10-digit Indian numbers automatically use +91."; prev.className = "wa-hint"; }
+        else if (fmt) { prev.textContent = `Will open WhatsApp for: ${fmt}`; prev.className = "wa-hint ok"; }
+        else { prev.textContent = "Enter at least 10 digits (or include country code)."; prev.className = "wa-hint err"; }
+      }
+
+      function openWa() {
+        $("qWaPhoneIn").value = ""; $("qWaMsgIn").value = "";
+        const seen = new Set(), recent = [];
+        orders.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).forEach((o) => {
+          const n = normWa(o.phone);
+          if (n && !seen.has(n) && recent.length < 6) { seen.add(n); recent.push({ name: o.customer, phone: o.phone }); }
+        });
+        $("qWaRecentWrap").classList.toggle("hide", !recent.length);
+        $("qWaRecent").innerHTML = recent.map((p) => `<button type="button" class="pchip" data-p="${esc(p.phone)}">${esc(p.name)} (${esc(fmtPhone(p.phone))})</button>`).join("");
+        syncQuickWa();
+        $("waModal").classList.add("open");
+        setTimeout(() => $("qWaPhoneIn").focus(), 60);
+      }
+      const closeWa = () => $("waModal").classList.remove("open");
+
+      function syncBillWa() {
+        const raw = $("billPhoneIn").value.trim(), fmt = fmtPhone(raw), hint = $("billWaHint");
+        const order = orders.find((x) => x.id === billId), orig = order ? String(order.phone || "").trim() : "";
+        $("waLink").href = waUrl(raw, $("billMsgBox").value);
+        $("waChatOnlyLink").href = waUrl(raw, "");
+        if (!raw) { hint.textContent = "Leave blank to choose a contact in WhatsApp, or type a number."; hint.className = "wa-hint"; }
+        else if (fmt) { hint.textContent = `Will open WhatsApp for: ${fmt}`; hint.className = "wa-hint ok"; }
+        else { hint.textContent = "Enter 10 digits (or include country code)."; hint.className = "wa-hint err"; }
+        $("saveBillPhoneBtn").classList.toggle("hide", !(order && raw !== orig && (raw === "" || Boolean(fmt))));
       }
 
       function wrapLines(ctx, text, maxW) {
@@ -358,7 +466,7 @@
         y += 34; ctx.fillStyle = "#526572"; ctx.font = "700 17px system-ui,-apple-system,Roboto,sans-serif"; ctx.fillText("BILL TO PARTY", P, y);
         y += 32; ctx.fillStyle = "#12212b"; ctx.font = "700 25px system-ui,-apple-system,Roboto,sans-serif";
         custLines.forEach((l) => { ctx.fillText(l, P, y); y += 32; });
-        if (o.phone) { ctx.fillStyle = "#526572"; ctx.font = "500 20px system-ui,-apple-system,Roboto,sans-serif"; ctx.fillText(`Phone: ${o.phone}`, P, y); y += 28; }
+        if (o.phone) { ctx.fillStyle = "#526572"; ctx.font = "500 20px system-ui,-apple-system,Roboto,sans-serif"; ctx.fillText(`Phone: ${fmtPhone(o.phone) || o.phone}`, P, y); y += 28; }
 
         y += 8; ctx.fillStyle = "#f3f6f8"; ctx.fillRect(P, y, IW, detailH);
         ctx.strokeStyle = "#d5e0e6"; ctx.lineWidth = 1.5; ctx.strokeRect(P, y, IW, detailH);
@@ -391,9 +499,16 @@
         return cv;
       }
 
+      function renderBillImage(o) {
+        const cv = drawBillCanvas(o);
+        billDataUrl = cv.toDataURL("image/png"); billBlob = null;
+        cv.toBlob((b) => { billBlob = b; }, "image/png");
+        $("billPreviewImg").src = billDataUrl; $("printImg").src = billDataUrl;
+      }
+
       function buildBillText(o) {
         const c = calc(o.quantity, o.rate, o.paid), shop = getShop();
-        const L = [
+        return [
           `*${shop.name || "Shop Accounts"}*${shop.addr ? " — " + shop.addr : ""}`,
           shop.phone ? `Phone: ${shop.phone}` : "",
           `Bill No.: ${fmtBill(o.billNo)}  |  Date: ${fmtDate(o.date)}`,
@@ -411,23 +526,20 @@
           o.notes ? `Notes: ${o.notes}` : "",
           "--------------------",
           "Thank you!"
-        ].filter((x) => x !== "");
-        return L.join("\n");
+        ].filter((x) => x !== "").join("\n");
       }
 
       function openBill(id) {
         const o = orders.find((x) => x.id === id); if (!o) return;
-        billId = o.id; billPhone = o.phone || ""; billFileName = `${fmtBill(o.billNo)}_${o.customer.replace(/[^a-z0-9]+/gi, "_")}.png`;
-        const cv = drawBillCanvas(o);
-        billDataUrl = cv.toDataURL("image/png"); billBlob = null;
-        cv.toBlob((b) => { billBlob = b; }, "image/png");
-        $("billPreviewImg").src = billDataUrl; $("printImg").src = billDataUrl;
+        billId = o.id; billFileName = `${fmtBill(o.billNo)}_${o.customer.replace(/[^a-z0-9]+/gi, "_")}.png`;
+        renderBillImage(o);
         $("billModalTitle").textContent = `${fmtBill(o.billNo)} — ${o.customer}`;
+        $("billPhoneIn").value = o.phone || "";
         $("billMsgBox").value = buildBillText(o);
-        $("waLink").href = waUrl(billPhone, $("billMsgBox").value);
+        syncBillWa();
         $("billModal").classList.add("open");
       }
-      const closeBill = () => { billId = null; billPhone = ""; $("billModal").classList.remove("open"); };
+      const closeBill = () => { billId = null; $("billModal").classList.remove("open"); };
 
       const tab = (name) => {
         document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
@@ -472,17 +584,20 @@
           const c = calc(o.quantity, o.rate, o.paid);
           if (filter !== "all" && c.st !== filter) return false;
           if (!q) return true;
-          return `${fmtBill(o.billNo)} ${o.customer} ${o.phone || ""} ${o.item} ${o.size || ""} ${o.work} ${o.serial || ""} ${o.date} ${fmtDate(o.date)} ${o.notes || ""}`.toLowerCase().includes(q);
+          return `${fmtBill(o.billNo)} ${o.customer} ${o.phone || ""} ${fmtPhone(o.phone)} ${o.item} ${o.size || ""} ${o.work} ${o.serial || ""} ${o.date} ${fmtDate(o.date)} ${o.notes || ""}`.toLowerCase().includes(q);
         }).sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
 
         if (!list.length) { $("ordersList").innerHTML = `<div class="empty">${orders.length ? "No orders match your search or filter." : "No orders yet. Tap <strong>+ New Order</strong> to create your first bill."}</div>`; return; }
         $("ordersList").innerHTML = list.map((o) => {
           const c = calc(o.quantity, o.rate, o.paid);
+          const waTag = o.phone ? (normWa(o.phone)
+            ? `<br><a class="wa-pill" href="${esc(waUrl(o.phone, ""))}" target="_blank" rel="noopener noreferrer">WhatsApp: ${esc(fmtPhone(o.phone))} ↗</a>`
+            : `<br>Phone: ${esc(o.phone)}`) : "";
           return `<article class="ord">
             <div class="ord-top">
               <div>
                 <h3>${esc(o.customer)}<span class="btag">${esc(fmtBill(o.billNo))}</span></h3>
-                <div class="meta">${esc(o.item)}${o.size ? ` &bull; Size: ${esc(o.size)}` : ""} &bull; ${esc(o.work)}<br>${esc(fmtDate(o.date))} &bull; ${esc(o.quantity)} &times; ${esc(inr(o.rate))}${o.serial ? ` &bull; Serial: ${esc(o.serial)}` : ""}${o.phone ? `<br>Phone: ${esc(o.phone)}` : ""}</div>
+                <div class="meta">${esc(o.item)}${o.size ? ` &bull; Size: ${esc(o.size)}` : ""} &bull; ${esc(o.work)}<br>${esc(fmtDate(o.date))} &bull; ${esc(o.quantity)} &times; ${esc(inr(o.rate))}${o.serial ? ` &bull; Serial: ${esc(o.serial)}` : ""}${waTag}</div>
               </div>
               <span class="badge b-${c.st}">${esc(c.lbl)}</span>
             </div>
@@ -506,7 +621,8 @@
         editId = null; $("orderForm").reset(); $("dateIn").value = today();
         selItem = "Bill Book"; selSize = ""; selWorks = ["All"];
         setItemChip(selItem); setSizeChip(selSize); renderWorkChips();
-        $("formTitle").textContent = "Add New Order"; $("saveBtn").textContent = "Save Order"; $("editBanner").classList.remove("on"); updatePreview();
+        $("formTitle").textContent = "Add New Order"; $("saveBtn").textContent = "Save Order"; $("editBanner").classList.remove("on");
+        syncFormWa(); updatePreview();
       }
       function startEdit(id) {
         const o = orders.find((x) => x.id === id); if (!o) return;
@@ -517,7 +633,7 @@
         setItemChip(selItem); setSizeChip(selSize); renderWorkChips();
         $("formTitle").textContent = `Edit ${fmtBill(o.billNo)}`; $("saveBtn").textContent = "Update Order";
         $("editBannerText").textContent = `Editing: ${o.customer}`; $("editBanner").classList.add("on");
-        updatePreview(); tab("add"); window.scrollTo({ top: 0, behavior: "smooth" });
+        syncFormWa(); updatePreview(); tab("add"); window.scrollTo({ top: 0, behavior: "smooth" });
       }
       const openPay = (id) => {
         const o = orders.find((x) => x.id === id); if (!o) return; const c = calc(o.quantity, o.rate, o.paid); if (c.st !== "pending") return;
@@ -554,6 +670,24 @@
           renderWorkChips();
         });
         ["qtyIn", "rateIn", "paidIn"].forEach((id) => $(id).addEventListener("input", updatePreview));
+        $("phoneIn").addEventListener("input", syncFormWa);
+        $("formWaBtn").addEventListener("click", (e) => {
+          if (!normWa($("phoneIn").value)) { e.preventDefault(); toast("Enter a valid 10-digit WhatsApp number first.", true); $("phoneIn").focus(); }
+        });
+
+        $("quickWaBtn").addEventListener("click", openWa);
+        $("closeWaBtn").addEventListener("click", closeWa);
+        $("waModal").addEventListener("click", (e) => { if (e.target === $("waModal")) closeWa(); });
+        $("qWaPhoneIn").addEventListener("input", syncQuickWa);
+        $("qWaMsgIn").addEventListener("input", syncQuickWa);
+        $("qWaRecent").addEventListener("click", (e) => {
+          const btn = e.target.closest(".pchip"); if (!btn) return;
+          $("qWaPhoneIn").value = btn.dataset.p || ""; syncQuickWa();
+        });
+        $("qWaOpenLink").addEventListener("click", (e) => {
+          if (!normWa($("qWaPhoneIn").value)) { e.preventDefault(); toast("Enter a valid 10-digit WhatsApp number first.", true); $("qWaPhoneIn").focus(); }
+        });
+
         $("cancelEditBtn").addEventListener("click", resetForm);
 
         $("orderForm").addEventListener("submit", (e) => {
@@ -592,7 +726,18 @@
           }
         });
 
-        $("billMsgBox").addEventListener("input", () => { $("waLink").href = waUrl(billPhone, $("billMsgBox").value); });
+        $("billPhoneIn").addEventListener("input", syncBillWa);
+        $("billMsgBox").addEventListener("input", syncBillWa);
+        $("waChatOnlyLink").addEventListener("click", (e) => {
+          if (!normWa($("billPhoneIn").value)) { e.preventDefault(); toast("Enter a valid 10-digit WhatsApp number first.", true); $("billPhoneIn").focus(); }
+        });
+        $("saveBillPhoneBtn").addEventListener("click", () => {
+          const o = orders.find((x) => x.id === billId); if (!o) return;
+          const raw = $("billPhoneIn").value.trim();
+          if (raw && !normWa(raw)) { toast("Enter a valid 10-digit number.", true); return; }
+          o.phone = raw;
+          if (save(K_ORDERS, orders)) { renderBillImage(o); renderOrders(); syncBillWa(); toast(raw ? "WhatsApp number saved to order." : "Number removed from order."); }
+        });
         $("closeBillBtn").addEventListener("click", closeBill);
         $("billModal").addEventListener("click", (e) => { if (e.target === $("billModal")) closeBill(); });
         $("dlImgBtn").addEventListener("click", () => { if (!billDataUrl) return; dlUrl(billFileName, billDataUrl); toast("Bill PNG downloaded."); });
@@ -634,7 +779,7 @@
           const rows = orders.map((o) => { const c = calc(o.quantity, o.rate, o.paid); return [csvCell(fmtBill(o.billNo)),csvCell(fmtDate(o.date)),csvCell(o.customer),csvCell(o.phone||""),csvCell(o.item),csvCell(o.size||""),csvCell(o.work),csvCell(o.serial||""),o.quantity,o.rate,c.total,o.paid,c.due,csvCell(c.lbl),csvCell(o.notes||"")].join(","); });
           dlFile(`shop_accounts_${today()}.csv`, "\uFEFF" + [hdr.join(","), ...rows].join("\n"), "text/csv;charset=utf-8"); toast("CSV downloaded.");
         });
-        $("expJsonBtn").addEventListener("click", () => { dlFile(`shop_accounts_backup_${today()}.json`, JSON.stringify({ version: 3, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
+        $("expJsonBtn").addEventListener("click", () => { dlFile(`shop_accounts_backup_${today()}.json`, JSON.stringify({ version: 4, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
         $("impJsonBtn").addEventListener("click", () => { $("impJsonIn").value = ""; $("impJsonIn").click(); });
         $("impJsonIn").addEventListener("change", (e) => {
           const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -676,10 +821,10 @@
             orders = []; resetForm(); if (save(K_ORDERS, orders)) { renderSummary(); renderOrders(); toast("All orders cleared."); }
           });
         });
-        document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeBill(); closePay(); closeConfirm(); } });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeWa(); closeBill(); closePay(); closeConfirm(); } });
       }
 
-      loadOrders(); $("dateIn").value = today(); bind(); refreshShopUI(); refreshPinUI(); renderSummary(); renderOrders(); updatePreview();
+      loadOrders(); $("dateIn").value = today(); bind(); refreshShopUI(); refreshPinUI(); renderSummary(); renderOrders(); syncFormWa(); updatePreview();
       if (orders.length) tab("records");
       showLock();
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
