@@ -1,13 +1,13 @@
 {
   "name": "Debnath Enterprise",
   "short_name": "Debnath Enterprise",
-  "description": "Track printing, manual numbering, and bookbinding orders for bill books, vouchers, and challans.",
+  "description": "Printing, Numbering, Binding & Cutting ledger and WhatsApp bill app for Debnath Enterprise.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6f8",
   "theme_color": "#0f4c5c",
-  "orientation": "portrait-primary",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "./icon.svg",

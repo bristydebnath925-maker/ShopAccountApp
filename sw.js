@@ -1,4 +1,4 @@
-const CACHE_NAME = "shop-accounts-v5";
+const CACHE_NAME = "debnath-enterprise-v8";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
