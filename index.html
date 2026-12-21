@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4c5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Shop Accounts">
+  <title>Shop Accounts — Print &amp; Binding Ledger</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-alt: #eef3f5;
+      --ink: #12212b;
+      --muted: #526572;
+      --border: #d5e0e6;
+      --primary: #0f4c5c;
+      --primary-dark: #09333e;
+      --primary-soft: #e0f0f4;
+      --paid-bg: #e3f6eb;
+      --paid-ink: #11643c;
+      --pending-bg: #fff4df;
+      --pending-ink: #8a5300;
+      --check-bg: #fde8e8;
+      --check-ink: #991b1b;
+      --shadow: 0 2px 10px rgba(18, 33, 43, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.4;
+      padding-bottom: 40px;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header.topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 16px 18px;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .summary-card {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .summary-card .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      opacity: 0.88;
+    }
+
+    .summary-card .value {
+      margin-top: 4px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .summary-card .sub {
+      margin-top: 2px;
+      font-size: 0.68rem;
+      opacity: 0.85;
+    }
+
+    nav.tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 12px 12px 8px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 11px 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    main {
+      padding: 4px 12px 16px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label,
+    .field .field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field .hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.14);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      flex: 1 1 auto;
+      min-width: 96px;
+      padding: 11px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .preview-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .preview-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.94rem;
+      margin-bottom: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .preview-total {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      white-space: nowrap;
+    }
+
+    .badge-paid {
+      background: var(--paid-bg);
+      color: var(--paid-ink);
+    }
+
+    .badge-pending {
+      background: var(--pending-bg);
+      color: var(--pending-ink);
+    }
+
+    .badge-check {
+      background: var(--check-bg);
+      color: var(--check-ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 11px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--check-bg);
+      color: var(--check-ink);
+      border: 1.5px solid #f4bebe;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row > .btn {
+      flex: 1 1 130px;
+    }
+
+    .edit-banner {
+      display: none;
+      background: #fff4df;
+      color: #8a5300;
+      border: 1px solid #f0cf89;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .edit-banner.visible {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .pill {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .order-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .order-meta {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .order-nums {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 9px 8px;
+      margin: 10px 0;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .order-nums .n-lbl {
+      font-size: 0.69rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .order-nums .n-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .order-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+      padding: 6px 9px;
+      background: #f8fafb;
+      border-left: 3px solid var(--border);
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .order-actions .btn-pay {
+      background: var(--paid-bg);
+      color: var(--paid-ink);
+      border: 1px solid #b5e4c8;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .note-text {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 30, 0.56);
+      z-index: 60;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .lock-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lock-screen.open {
+      display: flex;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 340px;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .lock-card h2 {
+      margin: 0 0 6px;
+    }
+
+    .lock-error {
+      color: var(--check-ink);
+      font-size: 0.85rem;
+      min-height: 20px;
+      margin: 8px 0 10px;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(90px);
+      background: #12212b;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      max-width: calc(100vw - 24px);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      background: #991b1b;
+    }
+
+    @media (max-width: 380px) {
+      .row-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .summary-card .value {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen" aria-modal="true" role="dialog">
+    <div class="lock-card">
+      <h2>Shop Accounts Locked</h2>
+      <p class="note-text">Enter your 4-digit PIN to open the ledger.</p>
+      <form id="unlockForm">
+        <input id="unlockPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" autocomplete="off">
+        <div id="unlockError" class="lock-error"></div>
+        <button type="submit" class="btn btn-primary">Unlock</button>
+      </form>
+      <p class="note-text" style="margin: 12px 0 0; font-size: 0.74rem;">Starter privacy lock stored locally on this phone.</p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <h1>Shop Accounts</h1>
+          <p>Printing &bull; Numbering &bull; Bookbinding</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="quickLockBtn" class="icon-btn" style="display: none;">Lock</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="label">Total Work</div>
+          <div id="sumWork" class="value">₹0</div>
+          <div id="sumOrders" class="sub">0 orders</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Received</div>
+          <div id="sumReceived" class="value">₹0</div>
+          <div class="sub">Collected</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Pending</div>
+          <div id="sumPending" class="value">₹0</div>
+          <div id="sumPendingCount" class="sub">0 due</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button type="button" class="tab-btn active" data-tab="add">+ New Order</button>
+      <button type="button" class="tab-btn" data-tab="records">Records (<span id="recordsTabCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="backup">Backup / PIN</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: NEW / EDIT ORDER -->
+      <section id="tab-add" class="panel active">
+        <div class="card">
+          <h2 id="formHeading">Add New Order</h2>
+
+          <div id="editBanner" class="edit-banner">
+            <span id="editBannerText">Editing order</span>
+            <button type="button" id="cancelEditBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          </div>
+
+          <form id="orderForm" novalidate>
+            <div class="row-2">
+              <div class="field">
+                <label for="dateInput">Date</label>
+                <input id="dateInput" type="date" required>
+              </div>
+              <div class="field">
+                <label for="serialInput">Serial No. <span class="hint">(optional)</span></label>
+                <input id="serialInput" type="text" placeholder="e.g. 001–100">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="customerInput">Customer Name</label>
+              <input id="customerInput" type="text" placeholder="Who ordered it?" required autocomplete="off">
+            </div>
+
+            <div class="field">
+              <span class="field-label">Item Type</span>
+              <div id="itemChips" class="chip-group">
+                <button type="button" class="chip selected" data-value="Bill Book">Bill Book</button>
+                <button type="button" class="chip" data-value="Voucher Book">Voucher Book</button>
+                <button type="button" class="chip" data-value="Challan Book">Challan Book</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Work Done</span>
+              <div id="workChips" class="chip-group">
+                <button type="button" class="chip selected" data-value="All">All</button>
+                <button type="button" class="chip" data-value="Printing">Printing</button>
+                <button type="button" class="chip" data-value="Manual Numbering">Manual Numbering</button>
+                <button type="button" class="chip" data-value="Bookbinding">Bookbinding</button>
+              </div>
+            </div>
+
+            <div class="row-3">
+              <div class="field">
+                <label for="qtyInput">Quantity</label>
+                <input id="qtyInput" type="number" inputmode="numeric" min="1" step="1" placeholder="0" required>
+              </div>
+              <div class="field">
+                <label for="rateInput">Rate (₹)</label>
+                <input id="rateInput" type="number" inputmode="decimal" min="0" step="any" placeholder="0" required>
+              </div>
+              <div class="field">
+                <label for="paidInput">Paid (₹)</label>
+                <input id="paidInput" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+              </div>
+            </div>
+
+            <div class="preview-box" aria-live="polite">
+              <div class="preview-line preview-total">
+                <span>Total Bill</span>
+                <span id="previewTotal">₹0</span>
+              </div>
+              <div class="preview-line">
+                <span id="previewDueLabel">Pending (Due)</span>
+                <span id="previewDue">₹0</span>
+              </div>
+              <div class="preview-line">
+                <span>Payment Status</span>
+                <span id="previewStatus" class="badge badge-paid">ENTER AMOUNT</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notesInput">Notes <span class="hint">(optional)</span></label>
+              <input id="notesInput" type="text" placeholder="e.g. Size, paper color, delivery day">
+            </div>
+
+            <button type="submit" id="saveBtn" class="btn btn-primary">Save Order</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: RECORDS / LEDGER -->
+      <section id="tab-records" class="panel">
+        <div class="card">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="searchInput">Search Orders</label>
+            <input id="searchInput" type="text" placeholder="Search customer, item, serial or date...">
+          </div>
+          <div id="filterPills" class="filter-pills">
+            <button type="button" class="pill active" data-filter="all">All</button>
+            <button type="button" class="pill" data-filter="pending">Pending</button>
+            <button type="button" class="pill" data-filter="paid">Paid</button>
+            <button type="button" class="pill" data-filter="check">Check Amount</button>
+          </div>
+        </div>
+
+        <div id="ordersList"></div>
+      </section>
+
+      <!-- TAB 3: BACKUP & PIN -->
+      <section id="tab-backup" class="panel">
+        <div class="card">
+          <h2>Save &amp; Backup</h2>
+          <p class="note-text">
+            Orders are stored privately inside this phone's browser (<code>localStorage</code>).
+            If browser data is cleared or you switch phones, records are lost unless you save a backup file.
+          </p>
+          <div class="btn-row" style="margin-bottom: 10px;">
+            <button type="button" id="exportCsvBtn" class="btn btn-primary">Export CSV (Excel)</button>
+            <button type="button" id="exportJsonBtn" class="btn btn-secondary">Download Backup</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="importJsonBtn" class="btn btn-secondary">Restore Backup</button>
+            <input id="importJsonInput" class="hidden-input" type="file" accept=".json,application/json">
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>4-Digit PIN Lock <span id="pinStateBadge" class="badge badge-pending" style="margin-left: 6px;">OFF</span></h2>
+          <p class="note-text">
+            Optional starter privacy lock so nobody opens the shop accounts by mistake.
+            (Browser-side PIN is for casual privacy, not bank-level encryption.)
+          </p>
+          <form id="pinForm" novalidate>
+            <div id="currentPinField" class="field" style="display: none;">
+              <label for="currentPinInput">Current PIN</label>
+              <input id="currentPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Enter current 4-digit PIN" autocomplete="off">
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="newPinInput">New 4-Digit PIN</label>
+                <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 4829" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="confirmPinInput">Confirm PIN</label>
+                <input id="confirmPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Repeat PIN" autocomplete="off">
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" id="savePinBtn" class="btn btn-primary">Enable PIN</button>
+              <button type="button" id="removePinBtn" class="btn btn-danger" style="display: none;">Remove PIN</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Reset Shop Data</h2>
+          <p class="note-text">Download a backup first before clearing saved orders on this phone.</p>
+          <button type="button" id="clearAllBtn" class="btn btn-danger">Clear All Orders</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- QUICK PAYMENT MODAL -->
+  <div id="payModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+    <div class="modal-box">
+      <h3 id="payModalTitle">Add Payment Received</h3>
+      <p id="payModalInfo" class="note-text"></p>
+      <form id="payForm">
+        <div class="field">
+          <label for="payAmountInput">Amount Received Now (₹)</label>
+          <input id="payAmountInput" type="number" inputmode="decimal" min="0.01" step="any" placeholder="Enter amount" required>
+        </div>
+        <button type="button" id="fillFullDueBtn" class="btn btn-secondary" style="margin-bottom: 10px;"></button>
+        <div class="btn-row">
+          <button type="button" id="closePayModalBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p id="confirmMessage" class="note-text"></p>
+      <div class="btn-row">
+        <button type="button" id="confirmCancelBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const ORDERS_KEY = "shop_accounts_orders_v1";
+      const PIN_KEY = "shop_accounts_pin_v1";
+
+      let orders = [];
+      let selectedItem = "Bill Book";
+      let selectedWork = "All";
+      let activeFilter = "all";
+      let editingId = null;
+      let payOrderId = null;
+      let pendingConfirm = null;
+      let toastTimer = null;
+
+      const el = (id) => document.getElementById(id);
+
+      function todayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function round2(n) {
+        const val = Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+        return Object.is(val, -0) ? 0 : val;
+      }
+
+      function formatINR(num) {
+        const val = round2(num || 0);
+        const hasDecimals = Math.abs(val - Math.round(val)) >= 0.005;
+        return "₹" + new Intl.NumberFormat("en-IN", {
+          minimumFractionDigits: hasDecimals ? 2 : 0,
+          maximumFractionDigits: 2
+        }).format(val);
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "-";
+        const [y, m, d] = iso.split("-");
+        return `${d}-${m}-${y}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function csvText(value) {
+        let s = String(value ?? "");
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return `"${s.replace(/"/g, '""')}"`;
+      }
+
+      function calcOrder(qty, rate, paid) {
+        const total = round2(qty * rate);
+        const diff = round2(total - paid);
+        if (Math.abs(diff) < 0.005) {
+          return { total, due: 0, over: 0, status: "paid", label: "PAID" };
+        }
+        if (diff > 0) {
+          return { total, due: diff, over: 0, status: "pending", label: `PENDING (${formatINR(diff)} left)` };
+        }
+        const over = round2(paid - total);
+        return { total, due: 0, over, status: "check", label: `CHECK AMOUNT! (+${formatINR(over)})` };
+      }
+
+      function makeId() {
+        return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+      }
+
+      function showToast(msg, isError) {
+        const toast = el("toast");
+        toast.textContent = msg;
+        toast.className = "toast show" + (isError ? " error" : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.className = "toast";
+        }, 2600);
+      }
+
+      function loadOrders() {
+        try {
+          const raw = localStorage.getItem(ORDERS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          orders = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          orders = [];
+          showToast("Could not read saved orders from this browser.", true);
+        }
+      }
+
+      function saveOrders() {
+        try {
+          localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+          return true;
+        } catch (err) {
+          showToast("Storage full or blocked. Please export a backup!", true);
+          return false;
+        }
+      }
+
+      function getSavedPin() {
+        try {
+          const pin = localStorage.getItem(PIN_KEY) || "";
+          return /^\d{4}$/.test(pin) ? pin : "";
+        } catch (err) {
+          return "";
+        }
+      }
+
+      function setSavedPin(pin) {
+        try {
+          if (pin) {
+            localStorage.setItem(PIN_KEY, pin);
+          } else {
+            localStorage.removeItem(PIN_KEY);
+          }
+          return true;
+        } catch (err) {
+          showToast("Could not save PIN setting.", true);
+          return false;
+        }
+      }
+
+      function setChipSelection(containerId, value) {
+        const buttons = el(containerId).querySelectorAll(".chip");
+        buttons.forEach((btn) => {
+          btn.classList.toggle("selected", btn.dataset.value === value);
+        });
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+        });
+        if (tabName === "records") {
+          renderOrders();
+        }
+      }
+
+      function updatePreview() {
+        const qtyVal = el("qtyInput").value.trim();
+        const rateVal = el("rateInput").value.trim();
+        const paidVal = el("paidInput").value.trim();
+
+        const statusEl = el("previewStatus");
+        if (qtyVal === "" || rateVal === "") {
+          el("previewTotal").textContent = "₹0";
+          el("previewDueLabel").textContent = "Pending (Due)";
+          el("previewDue").textContent = "₹0";
+          statusEl.textContent = "ENTER AMOUNT";
+          statusEl.className = "badge badge-paid";
+          return;
+        }
+
+        const qty = Number(qtyVal);
+        const rate = Number(rateVal);
+        const paid = paidVal === "" ? 0 : Number(paidVal);
+
+        if (!Number.isFinite(qty) || !Number.isFinite(rate) || !Number.isFinite(paid) || qty <= 0 || rate < 0 || paid < 0) {
+          el("previewTotal").textContent = "-";
+          el("previewDueLabel").textContent = "Check inputs";
+          el("previewDue").textContent = "-";
+          statusEl.textContent = "INVALID NUMBER";
+          statusEl.className = "badge badge-check";
+          return;
+        }
+
+        const calc = calcOrder(qty, rate, paid);
+        el("previewTotal").textContent = formatINR(calc.total);
+        if (calc.status === "check") {
+          el("previewDueLabel").textContent = "Extra Entered";
+          el("previewDue").textContent = formatINR(calc.over);
+          statusEl.textContent = calc.label;
+          statusEl.className = "badge badge-check";
+        } else {
+          el("previewDueLabel").textContent = "Pending (Due)";
+          el("previewDue").textContent = formatINR(calc.due);
+          statusEl.textContent = calc.status === "paid" ? "PAID" : calc.label;
+          statusEl.className = calc.status === "paid" ? "badge badge-paid" : "badge badge-pending";
+        }
+      }
+
+      function renderSummary() {
+        let totalWork = 0;
+        let totalReceived = 0;
+        let totalPending = 0;
+        let pendingCount = 0;
+
+        for (const o of orders) {
+          const calc = calcOrder(o.quantity, o.rate, o.paid);
+          totalWork = round2(totalWork + calc.total);
+          totalReceived = round2(totalReceived + o.paid);
+          if (calc.status === "pending") {
+            totalPending = round2(totalPending + calc.due);
+            pendingCount += 1;
+          }
+        }
+
+        el("sumWork").textContent = formatINR(totalWork);
+        el("sumReceived").textContent = formatINR(totalReceived);
+        el("sumPending").textContent = formatINR(totalPending);
+        el("sumOrders").textContent = `${orders.length} ${orders.length === 1 ? "order" : "orders"}`;
+        el("sumPendingCount").textContent = `${pendingCount} due`;
+        el("recordsTabCount").textContent = String(orders.length);
+      }
+
+      function renderOrders() {
+        const listEl = el("ordersList");
+        const query = el("searchInput").value.trim().toLowerCase();
+
+        const filtered = orders
+          .filter((o) => {
+            const calc = calcOrder(o.quantity, o.rate, o.paid);
+            if (activeFilter !== "all" && calc.status !== activeFilter) return false;
+            if (!query) return true;
+            const hay = `${o.customer} ${o.item} ${o.work} ${o.serial || ""} ${o.date} ${formatDisplayDate(o.date)} ${o.notes || ""}`.toLowerCase();
+            return hay.includes(query);
+          })
+          .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">${
+            orders.length === 0
+              ? "No orders yet. Tap <strong>+ New Order</strong> to add your first entry."
+              : "No orders match this search or filter."
+          }</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((o) => {
+          const calc = calcOrder(o.quantity, o.rate, o.paid);
+          const badgeClass =
+            calc.status === "paid" ? "badge-paid" :
+            calc.status === "pending" ? "badge-pending" : "badge-check";
+          const dueLabel = calc.status === "check" ? "Extra" : "Pending";
+          const dueValue = calc.status === "check" ? formatINR(calc.over) : formatINR(calc.due);
+          const serialPart = o.serial ? ` &bull; Serial: ${escapeHtml(o.serial)}` : "";
+          const noteHtml = o.notes ? `<p class="order-note">${escapeHtml(o.notes)}</p>` : "";
+          const payBtnHtml = calc.status === "pending"
+            ? `<button type="button" class="btn btn-sm btn-pay" data-action="pay" data-id="${escapeHtml(o.id)}">+ Pay</button>`
+            : "";
+
+          return `
+            <article class="order-card">
+              <div class="order-top">
+                <div>
+                  <h3 class="order-title">${escapeHtml(o.customer)}</h3>
+                  <div class="order-meta">
+                    ${escapeHtml(o.item)} &bull; ${escapeHtml(o.work)}<br>
+                    ${escapeHtml(formatDisplayDate(o.date))} &bull; ${escapeHtml(o.quantity)} &times; ${escapeHtml(formatINR(o.rate))}${serialPart}
+                  </div>
+                </div>
+                <span class="badge ${badgeClass}">${escapeHtml(calc.label)}</span>
+              </div>
+              <div class="order-nums">
+                <div>
+                  <div class="n-lbl">Total</div>
+                  <div class="n-val">${escapeHtml(formatINR(calc.total))}</div>
+                </div>
+                <div>
+                  <div class="n-lbl">Paid</div>
+                  <div class="n-val">${escapeHtml(formatINR(o.paid))}</div>
+                </div>
+                <div>
+                  <div class="n-lbl">${dueLabel}</div>
+                  <div class="n-val">${escapeHtml(dueValue)}</div>
+                </div>
+              </div>
+              ${noteHtml}
+              <div class="order-actions">
+                ${payBtnHtml}
+                <button type="button" class="btn btn-secondary btn-sm" data-action="edit" data-id="${escapeHtml(o.id)}">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="delete" data-id="${escapeHtml(o.id)}">Delete</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function resetForm() {
+        editingId = null;
+        el("orderForm").reset();
+        el("dateInput").value = todayISO();
+        selectedItem = "Bill Book";
+        selectedWork = "All";
+        setChipSelection("itemChips", selectedItem);
+        setChipSelection("workChips", selectedWork);
+        el("formHeading").textContent = "Add New Order";
+        el("saveBtn").textContent = "Save Order";
+        el("editBanner").classList.remove("visible");
+        updatePreview();
+      }
+
+      function startEdit(orderId) {
+        const order = orders.find((o) => o.id === orderId);
+        if (!order) return;
+        editingId = order.id;
+        el("dateInput").value = order.date || todayISO();
+        el("serialInput").value = order.serial || "";
+        el("customerInput").value = order.customer || "";
+        el("qtyInput").value = order.quantity;
+        el("rateInput").value = order.rate;
+        el("paidInput").value = order.paid;
+        el("notesInput").value = order.notes || "";
+        selectedItem = order.item || "Bill Book";
+        selectedWork = order.work || "All";
+        setChipSelection("itemChips", selectedItem);
+        setChipSelection("workChips", selectedWork);
+        el("formHeading").textContent = "Edit Order";
+        el("saveBtn").textContent = "Update Order";
+        el("editBannerText").textContent = `Editing: ${order.customer}`;
+        el("editBanner").classList.add("visible");
+        updatePreview();
+        switchTab("add");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openPayModal(orderId) {
+        const order = orders.find((o) => o.id === orderId);
+        if (!order) return;
+        const calc = calcOrder(order.quantity, order.rate, order.paid);
+        if (calc.status !== "pending") return;
+        payOrderId = order.id;
+        el("payModalInfo").textContent = `${order.customer} — Total: ${formatINR(calc.total)}, Paid: ${formatINR(order.paid)}, Due: ${formatINR(calc.due)}`;
+        el("payAmountInput").value = "";
+        el("fillFullDueBtn").textContent = `Fill Full Due (${formatINR(calc.due)})`;
+        el("payModal").classList.add("open");
+        setTimeout(() => el("payAmountInput").focus(), 60);
+      }
+
+      function closePayModal() {
+        payOrderId = null;
+        el("payModal").classList.remove("open");
+      }
+
+      function openConfirm(title, message, okLabel, onConfirm) {
+        el("confirmTitle").textContent = title;
+        el("confirmMessage").textContent = message;
+        el("confirmOkBtn").textContent = okLabel;
+        pendingConfirm = onConfirm;
+        el("confirmModal").classList.add("open");
+      }
+
+      function closeConfirm() {
+        pendingConfirm = null;
+        el("confirmModal").classList.remove("open");
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function refreshPinUI() {
+        const hasPin = Boolean(getSavedPin());
+        el("pinStateBadge").textContent = hasPin ? "ON" : "OFF";
+        el("pinStateBadge").className = "badge " + (hasPin ? "badge-paid" : "badge-pending");
+        el("currentPinField").style.display = hasPin ? "block" : "none";
+        el("savePinBtn").textContent = hasPin ? "Change PIN" : "Enable PIN";
+        el("removePinBtn").style.display = hasPin ? "inline-flex" : "none";
+        el("quickLockBtn").style.display = hasPin ? "inline-flex" : "none";
+      }
+
+      function showLockScreen() {
+        if (!getSavedPin()) return;
+        el("unlockPinInput").value = "";
+        el("unlockError").textContent = "";
+        el("lockScreen").classList.add("open");
+        setTimeout(() => el("unlockPinInput").focus(), 80);
+      }
+
+      function validateImportedOrder(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const customer = String(raw.customer || "").trim();
+        const qty = Number(raw.quantity);
+        const rate = Number(raw.rate);
+        const paid = Number(raw.paid);
+        if (!customer || !Number.isFinite(qty) || qty <= 0 || !Number.isFinite(rate) || rate < 0 || !Number.isFinite(paid) || paid < 0) {
+          return null;
+        }
+        return {
+          id: typeof raw.id === "string" && raw.id ? raw.id : makeId(),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(String(raw.date || "")) ? String(raw.date) : todayISO(),
+          customer,
+          item: String(raw.item || "Bill Book").trim() || "Bill Book",
+          work: String(raw.work || "All").trim() || "All",
+          serial: String(raw.serial || "").trim(),
+          quantity: round2(qty),
+          rate: round2(rate),
+          paid: round2(paid),
+          notes: String(raw.notes || "").trim(),
+          createdAt: Number.isFinite(Number(raw.createdAt)) ? Number(raw.createdAt) : Date.now()
+        };
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        el("itemChips").addEventListener("click", (e) => {
+          const btn = e.target.closest(".chip");
+          if (!btn) return;
+          selectedItem = btn.dataset.value;
+          setChipSelection("itemChips", selectedItem);
+        });
+
+        el("workChips").addEventListener("click", (e) => {
+          const btn = e.target.closest(".chip");
+          if (!btn) return;
+          selectedWork = btn.dataset.value;
+          setChipSelection("workChips", selectedWork);
+        });
+
+        ["qtyInput", "rateInput", "paidInput"].forEach((id) => {
+          el(id).addEventListener("input", updatePreview);
+        });
+
+        el("cancelEditBtn").addEventListener("click", resetForm);
+
+        el("orderForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const date = el("dateInput").value || todayISO();
+          const serial = el("serialInput").value.trim();
+          const customer = el("customerInput").value.trim();
+          const qtyRaw = el("qtyInput").value.trim();
+          const rateRaw = el("rateInput").value.trim();
+          const paidRaw = el("paidInput").value.trim();
+          const notes = el("notesInput").value.trim();
+
+          if (!customer) {
+            showToast("Please enter customer name.", true);
+            el("customerInput").focus();
+            return;
+          }
+
+          const quantity = Number(qtyRaw);
+          const rate = Number(rateRaw);
+          const paid = paidRaw === "" ? 0 : Number(paidRaw);
+
+          if (!qtyRaw || !Number.isFinite(quantity) || quantity <= 0) {
+            showToast("Quantity must be at least 1.", true);
+            el("qtyInput").focus();
+            return;
+          }
+          if (rateRaw === "" || !Number.isFinite(rate) || rate < 0) {
+            showToast("Please enter a valid rate.", true);
+            el("rateInput").focus();
+            return;
+          }
+          if (!Number.isFinite(paid) || paid < 0) {
+            showToast("Paid amount cannot be negative.", true);
+            el("paidInput").focus();
+            return;
+          }
+
+          if (editingId) {
+            const idx = orders.findIndex((o) => o.id === editingId);
+            if (idx >= 0) {
+              orders[idx] = {
+                ...orders[idx],
+                date,
+                serial,
+                customer,
+                item: selectedItem,
+                work: selectedWork,
+                quantity: round2(quantity),
+                rate: round2(rate),
+                paid: round2(paid),
+                notes
+              };
+            }
+          } else {
+            orders.push({
+              id: makeId(),
+              date,
+              serial,
+              customer,
+              item: selectedItem,
+              work: selectedWork,
+              quantity: round2(quantity),
+              rate: round2(rate),
+              paid: round2(paid),
+              notes,
+              createdAt: Date.now()
+            });
+          }
+
+          if (!saveOrders()) return;
+          const wasEditing = Boolean(editingId);
+          resetForm();
+          renderSummary();
+          renderOrders();
+          switchTab("records");
+          showToast(wasEditing ? "Order updated." : "Order saved.");
+        });
+
+        el("searchInput").addEventListener("input", renderOrders);
+
+        el("filterPills").addEventListener("click", (e) => {
+          const btn = e.target.closest(".pill");
+          if (!btn) return;
+          activeFilter = btn.dataset.filter;
+          el("filterPills").querySelectorAll(".pill").forEach((p) => {
+            p.classList.toggle("active", p === btn);
+          });
+          renderOrders();
+        });
+
+        el("ordersList").addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-action]");
+          if (!btn) return;
+          const { action, id } = btn.dataset;
+          if (action === "pay") openPayModal(id);
+          if (action === "edit") startEdit(id);
+          if (action === "delete") {
+            const order = orders.find((o) => o.id === id);
+            if (!order) return;
+            const calc = calcOrder(order.quantity, order.rate, order.paid);
+            openConfirm(
+              "Delete this order?",
+              `Remove ${order.customer} (${order.item}, ${formatINR(calc.total)})? This cannot be undone.`,
+              "Delete",
+              () => {
+                orders = orders.filter((o) => o.id !== id);
+                if (editingId === id) resetForm();
+                if (saveOrders()) {
+                  renderSummary();
+                  renderOrders();
+                  showToast("Order deleted.");
+                }
+              }
+            );
+          }
+        });
+
+        el("fillFullDueBtn").addEventListener("click", () => {
+          const order = orders.find((o) => o.id === payOrderId);
+          if (!order) return;
+          const calc = calcOrder(order.quantity, order.rate, order.paid);
+          el("payAmountInput").value = calc.due;
+        });
+
+        el("closePayModalBtn").addEventListener("click", closePayModal);
+        el("payModal").addEventListener("click", (e) => {
+          if (e.target === el("payModal")) closePayModal();
+        });
+
+        el("payForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const order = orders.find((o) => o.id === payOrderId);
+          if (!order) return;
+          const addAmt = Number(el("payAmountInput").value);
+          if (!Number.isFinite(addAmt) || addAmt <= 0) {
+            showToast("Enter a payment amount above 0.", true);
+            return;
+          }
+          order.paid = round2(order.paid + addAmt);
+          if (!saveOrders()) return;
+          closePayModal();
+          renderSummary();
+          renderOrders();
+          showToast(`Added ${formatINR(addAmt)} payment.`);
+        });
+
+        el("confirmCancelBtn").addEventListener("click", closeConfirm);
+        el("confirmModal").addEventListener("click", (e) => {
+          if (e.target === el("confirmModal")) closeConfirm();
+        });
+        el("confirmOkBtn").addEventListener("click", () => {
+          const fn = pendingConfirm;
+          closeConfirm();
+          if (fn) fn();
+        });
+
+        el("exportCsvBtn").addEventListener("click", () => {
+          if (orders.length === 0) {
+            showToast("No orders to export yet.", true);
+            return;
+          }
+          const header = ["Date", "Customer", "Item", "Work Done", "Serial No.", "Quantity", "Rate", "Total", "Paid", "Due", "Status", "Notes"];
+          const rows = orders.map((o) => {
+            const calc = calcOrder(o.quantity, o.rate, o.paid);
+            return [
+              csvText(formatDisplayDate(o.date)),
+              csvText(o.customer),
+              csvText(o.item),
+              csvText(o.work),
+              csvText(o.serial || ""),
+              o.quantity,
+              o.rate,
+              calc.total,
+              o.paid,
+              calc.due,
+              csvText(calc.label),
+              csvText(o.notes || "")
+            ].join(",");
+          });
+          downloadFile(`shop_accounts_${todayISO()}.csv`, "\uFEFF" + [header.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
+          showToast("CSV file downloaded.");
+        });
+
+        el("exportJsonBtn").addEventListener("click", () => {
+          const payload = JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), orders }, null, 2);
+          downloadFile(`shop_accounts_backup_${todayISO()}.json`, payload, "application/json");
+          showToast("Backup JSON downloaded.");
+        });
+
+        el("importJsonBtn").addEventListener("click", () => {
+          el("importJsonInput").value = "";
+          el("importJsonInput").click();
+        });
+
+        el("importJsonInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result || ""));
+              const incoming = Array.isArray(data) ? data : (Array.isArray(data.orders) ? data.orders : null);
+              if (!incoming) throw new Error("Invalid format");
+              const existingIds = new Set(orders.map((o) => o.id));
+              let added = 0;
+              let skipped = 0;
+              for (const raw of incoming) {
+                const valid = validateImportedOrder(raw);
+                if (!valid || existingIds.has(valid.id)) {
+                  skipped += 1;
+                  continue;
+                }
+                existingIds.add(valid.id);
+                orders.push(valid);
+                added += 1;
+              }
+              if (saveOrders()) {
+                renderSummary();
+                renderOrders();
+                showToast(`Restored ${added} order(s), skipped ${skipped}.`);
+              }
+            } catch (err) {
+              showToast("Invalid backup JSON file.", true);
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        el("pinForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const saved = getSavedPin();
+          const cur = el("currentPinInput").value.trim();
+          const next = el("newPinInput").value.trim();
+          const confirm = el("confirmPinInput").value.trim();
+
+          if (saved && cur !== saved) {
+            showToast("Current PIN is incorrect.", true);
+            return;
+          }
+          if (!/^\d{4}$/.test(next)) {
+            showToast("PIN must be exactly 4 digits.", true);
+            return;
+          }
+          if (next !== confirm) {
+            showToast("New PIN and confirm PIN do not match.", true);
+            return;
+          }
+          if (setSavedPin(next)) {
+            el("pinForm").reset();
+            refreshPinUI();
+            showToast(saved ? "PIN updated." : "PIN lock enabled.");
+          }
+        });
+
+        el("removePinBtn").addEventListener("click", () => {
+          const saved = getSavedPin();
+          const cur = el("currentPinInput").value.trim();
+          if (cur !== saved) {
+            showToast("Enter your current PIN first to remove it.", true);
+            el("currentPinInput").focus();
+            return;
+          }
+          if (setSavedPin("")) {
+            el("pinForm").reset();
+            refreshPinUI();
+            showToast("PIN lock removed.");
+          }
+        });
+
+        el("quickLockBtn").addEventListener("click", showLockScreen);
+
+        el("unlockForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const typed = el("unlockPinInput").value.trim();
+          if (typed === getSavedPin()) {
+            el("lockScreen").classList.remove("open");
+            el("unlockError").textContent = "";
+          } else {
+            el("unlockError").textContent = "Wrong PIN. Please try again.";
+            el("unlockPinInput").value = "";
+            el("unlockPinInput").focus();
+          }
+        });
+
+        el("clearAllBtn").addEventListener("click", () => {
+          if (orders.length === 0) {
+            showToast("No orders to clear.", true);
+            return;
+          }
+          openConfirm(
+            "Clear ALL orders?",
+            `This will delete all ${orders.length} saved orders from this phone. Make sure you downloaded a backup first.`,
+            "Clear All",
+            () => {
+              orders = [];
+              resetForm();
+              if (saveOrders()) {
+                renderSummary();
+                renderOrders();
+                showToast("All orders cleared.");
+              }
+            }
+          );
+        });
+      }
+
+      function registerServiceWorker() {
+        if (!("serviceWorker" in navigator)) return;
+        const okProtocol = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+        if (!okProtocol) return;
+        navigator.serviceWorker.register("./sw.js").catch(() => {
+          // App continues working normally even if service worker registration fails.
+        });
+      }
+
+      // Boot
+      loadOrders();
+      el("dateInput").value = todayISO();
+      bindEvents();
+      refreshPinUI();
+      renderSummary();
+      renderOrders();
+      updatePreview();
+      if (orders.length > 0) switchTab("records");
+      showLockScreen();
+      registerServiceWorker();
+    })();
+  </script>
+</body>
+</html>
