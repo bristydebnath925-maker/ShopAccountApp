@@ -42,8 +42,9 @@
     .unit-hint.err{background:var(--er-bg);border-color:#f4bebe;color:var(--er-ink);font-weight:700}
     .wa-pill{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:4px 9px;border-radius:999px;background:var(--wa-soft);color:var(--ok-ink);border:1px solid #b5e4c8;font-size:.78rem;font-weight:700;text-decoration:none}
     .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-    .chips{display:flex;flex-wrap:wrap;gap:7px}.chip{flex:1 1 auto;min-width:92px;padding:10px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--alt);color:var(--ink);font-size:.85rem;font-weight:600;cursor:pointer}
+    .chips{display:flex;flex-wrap:wrap;gap:7px}.chip{flex:1 1 auto;min-width:92px;padding:10px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--alt);color:var(--ink);font-size:.85rem;font-weight:600;line-height:1.25;cursor:pointer}
     .chips-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.chips-grid2 .chip{min-width:0}
+    .chips-grid2 .chip-wide{grid-column:1 / -1}
     .chips-size{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.chips-size .chip{min-width:0;padding:11px 6px;font-size:.94rem}
     .chip.on{background:var(--soft);border-color:var(--pri);color:var(--pri2)}
     .party-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -141,8 +142,12 @@
               <button type="button" class="chip" data-v="Voucher Book">Voucher Book</button>
               <button type="button" class="chip" data-v="Challan Book">Challan Book</button>
               <button type="button" class="chip" data-v="Pad">Pad</button>
+              <button type="button" class="chip" data-v="Underboard Binding">Underboard Binding</button>
+              <button type="button" class="chip" data-v="Spring">Spring</button>
+              <button type="button" class="chip" data-v="Spring Dala Binding">Spring Dala Binding</button>
+              <button type="button" class="chip" data-v="Ledger">Ledger</button>
             </div></div>
-            <div class="f"><span class="fl">Size <span class="h">(optional — tap again to clear)</span></span><div id="sizeChips" class="chips chips-size">
+            <div class="f"><span class="fl">Size <span class="h">(same for all items &amp; bindings — optional, tap again to clear)</span></span><div id="sizeChips" class="chips chips-size">
               <button type="button" class="chip" data-v="1/2">1/2</button>
               <button type="button" class="chip" data-v="1/4">1/4</button>
               <button type="button" class="chip" data-v="1/6">1/6</button>
@@ -156,7 +161,8 @@
               <button type="button" class="chip" data-v="Manual Numbering">Manual Numbering</button>
               <button type="button" class="chip" data-v="Bookbinding">Bookbinding</button>
               <button type="button" class="chip" data-v="Pad Binding">Pad Binding</button>
-              <button type="button" class="chip" data-v="All">All</button>
+              <button type="button" class="chip" data-v="Underboard Binding">Underboard Binding</button>
+              <button type="button" class="chip chip-wide" data-v="All">All</button>
             </div></div>
             <div class="f"><span class="fl">Rate Type <span class="h">(auto for Cutting &amp; Numbering)</span></span><div id="unitChips" class="chips">
               <button type="button" class="chip on" data-v="pcs">Per Piece / Book</button>
@@ -331,7 +337,7 @@
     (function () {
       const DEFAULT_APP_NAME = "Debnath Enterprise";
       const K_ORDERS = "shop_accounts_orders_v1", K_PIN = "shop_accounts_pin_v1", K_SHOP = "shop_accounts_shop_v1";
-      const WORKS = ["Cutting", "Printing", "Manual Numbering", "Bookbinding", "Pad Binding"];
+      const WORKS = ["Cutting", "Printing", "Manual Numbering", "Bookbinding", "Pad Binding", "Underboard Binding"];
       const $ = (id) => document.getElementById(id);
       let orders = [], selItem = "", selSize = "", selWorks = [], selUnit = "pcs", unitManual = false, filter = "all";
       let editId = null, payId = null, billId = null, billDataUrl = "", billBlob = null, billFileName = "bill.png";
@@ -466,6 +472,13 @@
         return p.filter((x) => WORKS.includes(x));
       };
       const workLabel = (w) => w === "All" ? "Printing, Manual Numbering & Bookbinding" : String(w || "").trim();
+      const clearQtyRate = () => {
+        const had = $("qtyIn").value.trim() !== "" || $("rateIn").value.trim() !== "";
+        if (!had) return false;
+        $("qtyIn").value = "";
+        $("rateIn").value = "";
+        return true;
+      };
       const dlUrl = (name, url) => { const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
       const dlFile = (name, content, type) => { const u = URL.createObjectURL(new Blob([content], { type })); dlUrl(name, u); setTimeout(() => URL.revokeObjectURL(u), 1000); };
 
@@ -873,26 +886,44 @@
 
       function bind() {
         document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => tab(b.dataset.tab)));
-        $("itemChips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; selItem = selItem === b.dataset.v ? "" : b.dataset.v; setItemChip(selItem); });
+        $("itemChips").addEventListener("click", (e) => {
+          const b = e.target.closest(".chip"); if (!b) return;
+          const prev = selItem, next = selItem === b.dataset.v ? "" : b.dataset.v;
+          selItem = next;
+          setItemChip(selItem);
+          if (prev && next && prev !== next && clearQtyRate()) {
+            updatePreview();
+            toast("Quantity & Rate cleared for new item.");
+          }
+        });
         $("sizeChips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; selSize = selSize === b.dataset.v ? "" : b.dataset.v; setSizeChip(selSize); });
         $("workChips").addEventListener("click", (e) => {
-          const b = e.target.closest(".chip"); if (!b) return; const v = b.dataset.v;
-          if (v === "All") selWorks = selWorks.includes("All") ? [] : ["All"];
+          const b = e.target.closest(".chip"); if (!b) return;
+          const v = b.dataset.v;
+          const prevLen = selWorks.length;
+          const wasSelected = selWorks.includes(v);
+          if (v === "All") selWorks = wasSelected ? [] : ["All"];
           else {
             selWorks = selWorks.filter((x) => x !== "All");
-            selWorks = selWorks.includes(v) ? selWorks.filter((x) => x !== v) : [...selWorks, v];
+            selWorks = wasSelected ? selWorks.filter((x) => x !== v) : [...selWorks, v];
           }
           renderWorkChips();
+          const switchedWork = !wasSelected && prevLen > 0;
+          const cleared = switchedWork ? clearQtyRate() : false;
+          if (switchedWork) unitManual = false;
           if (!unitManual) {
             if (selWorks.length === 1 && selWorks[0] === "Cutting") {
               selUnit = "flat";
-            } else if (selWorks.includes("Manual Numbering") && !selWorks.includes("Bookbinding") && !selWorks.includes("Pad Binding") && !selWorks.includes("All")) {
+            } else if (selWorks.includes("Manual Numbering") && !selWorks.includes("Bookbinding") && !selWorks.includes("Pad Binding") && !selWorks.includes("Underboard Binding") && !selWorks.includes("All")) {
               selUnit = "thousand";
             } else {
               selUnit = "pcs";
             }
             renderUnitUI();
+          } else if (cleared) {
+            updatePreview();
           }
+          if (cleared) toast("Quantity & Rate cleared for new item.");
         });
         $("unitChips").addEventListener("click", (e) => {
           const b = e.target.closest(".chip"); if (!b) return;
@@ -1021,7 +1052,7 @@
           });
           dlFile(`debnath_enterprise_${today()}.csv`, "\uFEFF" + [hdr.join(","), ...rows].join("\n"), "text/csv;charset=utf-8"); toast("CSV downloaded.");
         });
-        $("expJsonBtn").addEventListener("click", () => { dlFile(`debnath_enterprise_backup_${today()}.json`, JSON.stringify({ version: 9, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
+        $("expJsonBtn").addEventListener("click", () => { dlFile(`debnath_enterprise_backup_${today()}.json`, JSON.stringify({ version: 11, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
         $("impJsonBtn").addEventListener("click", () => { $("impJsonIn").value = ""; $("impJsonIn").click(); });
         $("impJsonIn").addEventListener("change", (e) => {
           const f = e.target.files && e.target.files[0]; if (!f) return;
