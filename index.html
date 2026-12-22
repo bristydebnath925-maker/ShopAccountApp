@@ -37,12 +37,26 @@
     .phone-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
     .btn-pick{background:var(--soft);color:var(--pri2);border:1.5px solid #b5d5df}
     .wa-hint{font-size:.76rem;color:var(--muted);margin-top:5px;min-height:16px}.wa-hint.ok{color:var(--ok-ink);font-weight:700}.wa-hint.err{color:var(--er-ink);font-weight:600}
-    .unit-hint{font-size:.79rem;color:var(--muted);background:var(--alt);border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:-4px 0 12px;font-weight:600}
+    .unit-hint{font-size:.79rem;color:var(--muted);background:var(--alt);border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:-4px 0 10px;font-weight:600}
     .unit-hint.ok{background:var(--soft);border-color:#b5d5df;color:var(--pri2);font-weight:700}
     .unit-hint.err{background:var(--er-bg);border-color:#f4bebe;color:var(--er-ink);font-weight:700}
+    .row-subprev{font-size:.84rem;font-weight:700;color:var(--pri2);margin:-2px 0 8px;display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}
+    .btn-add-row{background:var(--soft);color:var(--pri2);border:1.5px dashed var(--pri);margin-bottom:12px}
+    .btn-add-row:active{background:#cee6ee}
+    .draft-box{border:1.5px solid #b5d5df;border-radius:11px;overflow:hidden;margin-bottom:12px;background:#fff}
+    .draft-hdr{background:var(--soft);color:var(--pri2);padding:8px 11px;font-size:.82rem;font-weight:800;display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}
+    .draft-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:9px 11px;border-top:1px solid var(--line)}
+    .dr-main{min-width:0;flex:1}.dr-title{font-size:.88rem;font-weight:700;overflow-wrap:anywhere}.dr-meta{font-size:.76rem;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+    .dr-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+    .dr-amt{font-size:.92rem;font-weight:800;font-variant-numeric:tabular-nums}
+    .dr-acts{display:flex;gap:5px}
+    .dr-btn{border:1px solid var(--line);background:var(--alt);color:var(--ink);border-radius:6px;padding:3px 8px;font-size:.72rem;font-weight:700;cursor:pointer}
+    .dr-btn.dr-del{background:var(--er-bg);color:var(--er-ink);border-color:#f4bebe}
+    .item-box{border:1px solid var(--line);border-radius:12px;padding:12px 11px 2px;background:#f9fbfc;margin-bottom:12px}
+    .item-box-hdr{font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;font-weight:800;color:var(--pri);margin:0 0 10px}
     .wa-pill{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:4px 9px;border-radius:999px;background:var(--wa-soft);color:var(--ok-ink);border:1px solid #b5e4c8;font-size:.78rem;font-weight:700;text-decoration:none}
-    .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-    .chips{display:flex;flex-wrap:wrap;gap:7px}.chip{flex:1 1 auto;min-width:92px;padding:10px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--alt);color:var(--ink);font-size:.85rem;font-weight:600;line-height:1.25;cursor:pointer}
+    .g1{display:grid;grid-template-columns:1fr;gap:9px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .chips{display:flex;flex-wrap:wrap;gap:7px}.chip{flex:1 1 auto;min-width:92px;padding:10px 8px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:.85rem;font-weight:600;line-height:1.25;cursor:pointer}
     .chips-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.chips-grid2 .chip{min-width:0}
     .chips-grid2 .chip-wide{grid-column:1 / -1}
     .chips-size{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.chips-size .chip{min-width:0;padding:11px 6px;font-size:.94rem}
@@ -65,6 +79,11 @@
     .ord-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.ord-top h3{margin:0;font-size:1.02rem;overflow-wrap:anywhere}
     .btag{font-size:.7rem;font-weight:800;color:var(--pri);background:var(--soft);padding:2px 7px;border-radius:6px;margin-left:5px;vertical-align:middle}
     .meta{margin-top:3px;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+    .ord-items{margin:8px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f9fbfc}
+    .ord-item-line{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 9px;font-size:.8rem;border-top:1px solid var(--line)}
+    .ord-item-line:first-child{border-top:none}
+    .oi-sub{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+    .oi-amt{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
     .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--alt);border-radius:9px;padding:8px 6px;margin:9px 0;text-align:center;font-variant-numeric:tabular-nums}
     .nums .nl{font-size:.66rem;color:var(--muted);text-transform:uppercase}.nums .nv{font-size:.92rem;font-weight:800;overflow-wrap:anywhere}
     .onote{font-size:.8rem;color:var(--muted);margin:0 0 9px;padding:6px 9px;background:#f8fafb;border-left:3px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
@@ -80,7 +99,7 @@
     .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(90px);background:#12212b;color:#fff;padding:10px 16px;border-radius:999px;font-size:.86rem;font-weight:600;z-index:90;opacity:0;transition:.2s;max-width:calc(100vw - 24px);text-align:center;pointer-events:none}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.err{background:var(--er-ink)}
     #printArea{display:none}
-    @media(max-width:380px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.sum .v{font-size:.9rem}}
+    @media(max-width:380px){.sum .v{font-size:.9rem}}
     @media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;text-align:center}#printArea img{max-width:100%;height:auto}}
   </style>
 </head>
@@ -137,45 +156,63 @@
               <div id="formMultiNums" class="party-chips hide"></div>
               <div id="formWaHint" class="wa-hint">Tap Pick Contact (Android Chrome) to auto-fill number &amp; name, or type a number.</div>
             </div>
-            <div class="f"><span class="fl">Item Type <span class="h">(optional — tap again to clear)</span></span><div id="itemChips" class="chips chips-grid2">
-              <button type="button" class="chip" data-v="Bill Book">Bill Book</button>
-              <button type="button" class="chip" data-v="Voucher Book">Voucher Book</button>
-              <button type="button" class="chip" data-v="Challan Book">Challan Book</button>
-              <button type="button" class="chip" data-v="Pad">Pad</button>
-              <button type="button" class="chip" data-v="Underboard Binding">Underboard Binding</button>
-              <button type="button" class="chip" data-v="Spring Dala Binding">Spring Dala Binding</button>
-              <button type="button" class="chip chip-wide" data-v="Ledger">Ledger</button>
-            </div></div>
-            <div class="f"><span class="fl">Size <span class="h">(same for all items &amp; bindings — optional, tap again to clear)</span></span><div id="sizeChips" class="chips chips-size">
-              <button type="button" class="chip" data-v="1/2">1/2</button>
-              <button type="button" class="chip" data-v="1/4">1/4</button>
-              <button type="button" class="chip" data-v="1/6">1/6</button>
-              <button type="button" class="chip" data-v="1/8">1/8</button>
-              <button type="button" class="chip" data-v="1/12">1/12</button>
-              <button type="button" class="chip" data-v="1/16">1/16</button>
-            </div></div>
-            <div class="f"><span class="fl">Work Done <span class="h">(optional — tap one or more)</span></span><div id="workChips" class="chips chips-grid2">
-              <button type="button" class="chip" data-v="Cutting">Cutting</button>
-              <button type="button" class="chip" data-v="Printing">Printing</button>
-              <button type="button" class="chip" data-v="Manual Numbering">Manual Numbering</button>
-              <button type="button" class="chip" data-v="Bookbinding">Bookbinding</button>
-              <button type="button" class="chip" data-v="Pad Binding">Pad Binding</button>
-              <button type="button" class="chip" data-v="Underboard Binding">Underboard Binding</button>
-              <button type="button" class="chip chip-wide" data-v="All">All</button>
-            </div></div>
-            <div class="f"><span class="fl">Rate Type <span class="h">(auto for Cutting &amp; Numbering)</span></span><div id="unitChips" class="chips">
-              <button type="button" class="chip on" data-v="pcs">Per Piece / Book</button>
-              <button type="button" class="chip" data-v="thousand">Per 1,000 (Numbering)</button>
-              <button type="button" class="chip" data-v="flat">Cutting (Rate Only)</button>
-            </div></div>
-            <div id="amtRow" class="g3">
-              <div id="qtyWrap" class="f"><label id="qtyLbl" for="qtyIn">Quantity</label><input id="qtyIn" type="number" inputmode="numeric" min="1" step="1" placeholder="0" required></div>
-              <div class="f"><label id="rateLbl" for="rateIn">Rate (₹)</label><input id="rateIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0" required></div>
-              <div class="f"><label for="paidIn">Paid (₹)</label><input id="paidIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+
+            <div class="item-box">
+              <div class="item-box-hdr">Add / Enter Item Row</div>
+              <div class="f"><span class="fl">Item Type <span class="h">(tap another item to save previous row &amp; add next)</span></span><div id="itemChips" class="chips chips-grid2">
+                <button type="button" class="chip" data-v="Bill Book">Bill Book</button>
+                <button type="button" class="chip" data-v="Voucher Book">Voucher Book</button>
+                <button type="button" class="chip" data-v="Challan Book">Challan Book</button>
+                <button type="button" class="chip" data-v="Pad">Pad</button>
+                <button type="button" class="chip" data-v="Underboard Binding">Underboard Binding</button>
+                <button type="button" class="chip" data-v="Spring Dala Binding">Spring Dala Binding</button>
+                <button type="button" class="chip chip-wide" data-v="Ledger">Ledger</button>
+              </div></div>
+              <div class="f"><span class="fl">Size <span class="h">(same for all items &amp; bindings — optional, tap again to clear)</span></span><div id="sizeChips" class="chips chips-size">
+                <button type="button" class="chip" data-v="1/2">1/2</button>
+                <button type="button" class="chip" data-v="1/4">1/4</button>
+                <button type="button" class="chip" data-v="1/6">1/6</button>
+                <button type="button" class="chip" data-v="1/8">1/8</button>
+                <button type="button" class="chip" data-v="1/12">1/12</button>
+                <button type="button" class="chip" data-v="1/16">1/16</button>
+              </div></div>
+              <div class="f"><span class="fl">Work Done <span class="h">(optional — tap one or more)</span></span><div id="workChips" class="chips chips-grid2">
+                <button type="button" class="chip" data-v="Cutting">Cutting</button>
+                <button type="button" class="chip" data-v="Printing">Printing</button>
+                <button type="button" class="chip" data-v="Manual Numbering">Manual Numbering</button>
+                <button type="button" class="chip" data-v="Bookbinding">Bookbinding</button>
+                <button type="button" class="chip" data-v="Pad Binding">Pad Binding</button>
+                <button type="button" class="chip" data-v="Underboard Binding">Underboard Binding</button>
+                <button type="button" class="chip chip-wide" data-v="All">All</button>
+              </div></div>
+              <div class="f"><span class="fl">Rate Type <span class="h">(auto for Cutting &amp; Numbering)</span></span><div id="unitChips" class="chips">
+                <button type="button" class="chip on" data-v="pcs">Per Piece / Book</button>
+                <button type="button" class="chip" data-v="thousand">Per 1,000 (Numbering)</button>
+                <button type="button" class="chip" data-v="flat">Cutting (Rate Only)</button>
+              </div></div>
+              <div id="amtRow" class="g2">
+                <div id="qtyWrap" class="f"><label id="qtyLbl" for="qtyIn">Quantity</label><input id="qtyIn" type="number" inputmode="numeric" min="1" step="1" placeholder="0"></div>
+                <div class="f"><label id="rateLbl" for="rateIn">Rate (₹)</label><input id="rateIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+              </div>
+              <div id="unitHint" class="unit-hint hide"></div>
+              <div id="rowSubPrev" class="row-subprev hide"><span>This item</span><span id="rowSubAmt">₹0</span></div>
+              <button type="button" id="addItemBtn" class="btn btn-add-row">+ Add Item to Bill</button>
             </div>
-            <div id="unitHint" class="unit-hint hide"></div>
+
+            <div id="draftRowsBox" class="draft-box hide">
+              <div class="draft-hdr">
+                <span>Bill Items (<span id="draftCount">0</span>)</span>
+                <span id="draftSubtotal">₹0</span>
+              </div>
+              <div id="draftRowsList"></div>
+            </div>
+
+            <div class="f"><label for="paidIn">Paid (₹) <span class="h">(total paid for this whole bill)</span></label><input id="paidIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+
             <div class="prev" aria-live="polite">
               <div id="prevNumRow" class="pl hide"><span>Total Numbers</span><span id="prevNums">-</span></div>
+              <div id="prevAddedRow" class="pl hide"><span id="prevAddedLbl">Added Items</span><span id="prevAddedAmt">₹0</span></div>
+              <div id="prevCurRow" class="pl hide"><span>Current Item</span><span id="prevCurAmt">₹0</span></div>
               <div class="pl pt"><span>Total Bill</span><span id="prevTotal">₹0</span></div>
               <div class="pl"><span id="prevDueLbl">Pending (Due)</span><span id="prevDue">₹0</span></div>
               <div class="pl"><span>Payment Status</span><span id="prevStatus" class="badge b-paid">ENTER AMOUNT</span></div>
@@ -293,7 +330,7 @@
       </div>
       <div class="f">
         <label for="billMsgBox">WhatsApp Text Bill <span class="h">(editable before sending)</span></label>
-        <textarea id="billMsgBox" rows="7"></textarea>
+        <textarea id="billMsgBox" rows="8"></textarea>
       </div>
       <div class="brow" style="margin-bottom:8px">
         <a id="waLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Send Text on WhatsApp</a>
@@ -337,8 +374,9 @@
       const DEFAULT_APP_NAME = "Debnath Enterprise";
       const K_ORDERS = "shop_accounts_orders_v1", K_PIN = "shop_accounts_pin_v1", K_SHOP = "shop_accounts_shop_v1";
       const WORKS = ["Cutting", "Printing", "Manual Numbering", "Bookbinding", "Pad Binding", "Underboard Binding"];
+      const DISTINCT_WORKS = ["Cutting", "Manual Numbering", "Bookbinding", "Pad Binding", "Underboard Binding"];
       const $ = (id) => document.getElementById(id);
-      let orders = [], selItem = "", selSize = "", selWorks = [], selUnit = "pcs", unitManual = false, filter = "all";
+      let orders = [], draftItems = [], selItem = "", selSize = "", selWorks = [], selUnit = "pcs", unitManual = false, filter = "all";
       let editId = null, payId = null, billId = null, billDataUrl = "", billBlob = null, billFileName = "bill.png";
       let cfmFn = null, toastT = null;
 
@@ -361,12 +399,59 @@
       const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
       const csvCell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g,'""')}"`; };
       const uid = () => Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
-      const calc = (q, r, p) => {
-        const total = r2(q * r), diff = r2(total - p);
-        if (Math.abs(diff) < .005) return { total, due: 0, over: 0, st: "paid", lbl: "PAID" };
-        if (diff > 0) return { total, due: diff, over: 0, st: "pending", lbl: `PENDING (${inr(diff)} left)` };
-        const over = r2(p - total); return { total, due: 0, over, st: "check", lbl: `CHECK AMOUNT! (+${inr(over)})` };
+
+      const workLabel = (w) => w === "All" ? "Printing, Manual Numbering & Bookbinding" : String(w || "").trim();
+      const autoUnitForWorks = (ws) => {
+        if (ws.length === 1 && ws[0] === "Cutting") return "flat";
+        if (ws.includes("Manual Numbering") && !ws.includes("Bookbinding") && !ws.includes("Pad Binding") && !ws.includes("Underboard Binding") && !ws.includes("All")) return "thousand";
+        return "pcs";
       };
+      const normRow = (it) => {
+        const unit = it && it.unit === "thousand" ? "thousand" : (it && it.unit === "flat" ? "flat" : "pcs");
+        const q = unit === "flat" ? 1 : Number(it && it.quantity);
+        const rt = Number(it && it.rate);
+        return {
+          item: String((it && it.item) || "").trim(),
+          size: String((it && it.size) || "").trim(),
+          work: String((it && it.work) || "").trim(),
+          unit,
+          quantity: unit === "flat" ? 1 : (unit === "thousand" ? r3(q || 0) : r2(q || 0)),
+          rate: r2(rt || 0)
+        };
+      };
+      const getOrderItems = (o) => {
+        if (o && Array.isArray(o.items) && o.items.length) return o.items.map(normRow);
+        return [normRow(o || {})];
+      };
+      const calcRow = (it) => {
+        const q = it.unit === "flat" ? 1 : Number(it.quantity);
+        return r2(q * Number(it.rate));
+      };
+      const calcStatus = (total, paid) => {
+        const t = r2(total), p = r2(paid), diff = r2(t - p);
+        if (Math.abs(diff) < .005) return { total: t, due: 0, over: 0, st: "paid", lbl: "PAID" };
+        if (diff > 0) return { total: t, due: diff, over: 0, st: "pending", lbl: `PENDING (${inr(diff)} left)` };
+        const over = r2(p - t);
+        return { total: t, due: 0, over, st: "check", lbl: `CHECK AMOUNT! (+${inr(over)})` };
+      };
+      const calcOrder = (o) => {
+        const items = getOrderItems(o);
+        const total = r2(items.reduce((s, it) => s + calcRow(it), 0));
+        return calcStatus(total, Number(o.paid) || 0);
+      };
+      const rowShortTitle = (it) => {
+        const parts = [];
+        if (it.item) parts.push(it.item);
+        if (it.size) parts.push(`(${it.size})`);
+        if (it.work && it.work !== it.item) parts.push(workLabel(it.work));
+        return parts.length ? parts.join(" ") : "Order Item";
+      };
+      const rowQtyRateText = (it) => {
+        if (it.unit === "thousand") return `${fmtNumShort(it.quantity)} × ${inr(it.rate)}/1,000`;
+        if (it.unit === "flat") return `Rate: ${inr(it.rate)}`;
+        return `${it.quantity} × ${inr(it.rate)}`;
+      };
+
       const normWa = (raw) => {
         let d = String(raw || "").replace(/\D/g, "");
         if (d.startsWith("00") && d.length >= 12) d = d.slice(2);
@@ -470,14 +555,67 @@
         if (p.includes("All")) return ["All"];
         return p.filter((x) => WORKS.includes(x));
       };
-      const workLabel = (w) => w === "All" ? "Printing, Manual Numbering & Bookbinding" : String(w || "").trim();
-      const clearQtyRate = () => {
-        const had = $("qtyIn").value.trim() !== "" || $("rateIn").value.trim() !== "";
-        if (!had) return false;
+      const draftHasAnyInput = () => {
+        const qS = $("qtyIn").value.trim(), rS = $("rateIn").value.trim();
+        return selUnit === "flat" ? rS !== "" : (qS !== "" || rS !== "");
+      };
+      function readDraft(allowZeroRate) {
+        const isTh = selUnit === "thousand", isFlat = selUnit === "flat";
+        const qS = $("qtyIn").value.trim(), rS = $("rateIn").value.trim();
+        if (!isFlat && !qS) return { ok: false, err: isTh ? "Enter thousand count (e.g. 12 for 12,000)." : "Enter quantity.", focus: "qtyIn" };
+        if (rS === "") return { ok: false, err: "Enter a rate.", focus: "rateIn" };
+        const q = isFlat ? 1 : Number(qS), r = Number(rS);
+        if (!Number.isFinite(q) || (!isFlat && q <= 0)) return { ok: false, err: isTh ? "Enter a valid thousand count." : "Quantity must be at least 1.", focus: "qtyIn" };
+        if (!Number.isFinite(r) || (allowZeroRate ? r < 0 : r <= 0)) return { ok: false, err: allowZeroRate ? "Enter a valid rate." : "Rate must be above 0.", focus: "rateIn" };
+        return {
+          ok: true,
+          row: {
+            item: selItem,
+            size: selSize,
+            work: selWorks.join(", "),
+            unit: selUnit,
+            quantity: isFlat ? 1 : (isTh ? r3(q) : r2(q)),
+            rate: r2(r)
+          }
+        };
+      }
+      function pushDraftRow(row, keepSize, nextItem, nextWorks) {
+        draftItems.push(row);
         $("qtyIn").value = "";
         $("rateIn").value = "";
-        return true;
-      };
+        selItem = nextItem || "";
+        if (!keepSize) selSize = "";
+        selWorks = Array.isArray(nextWorks) ? nextWorks : [];
+        unitManual = false;
+        selUnit = autoUnitForWorks(selWorks);
+        setItemChip(selItem);
+        setSizeChip(selSize);
+        renderWorkChips();
+        renderDraftRows();
+        renderUnitUI();
+      }
+      function renderDraftRows() {
+        const box = $("draftRowsBox");
+        if (!draftItems.length) { box.classList.add("hide"); $("draftRowsList").innerHTML = ""; return; }
+        box.classList.remove("hide");
+        const sum = r2(draftItems.reduce((s, it) => s + calcRow(it), 0));
+        $("draftCount").textContent = String(draftItems.length);
+        $("draftSubtotal").textContent = inr(sum);
+        $("draftRowsList").innerHTML = draftItems.map((it, idx) => `<div class="draft-row">
+          <div class="dr-main">
+            <div class="dr-title">${idx + 1}. ${esc(rowShortTitle(it))}</div>
+            <div class="dr-meta">${esc(rowQtyRateText(it))}</div>
+          </div>
+          <div class="dr-right">
+            <div class="dr-amt">${esc(inr(calcRow(it)))}</div>
+            <div class="dr-acts">
+              <button type="button" class="dr-btn" data-ra="editrow" data-i="${idx}">Edit</button>
+              <button type="button" class="dr-btn dr-del" data-ra="rmrow" data-i="${idx}">×</button>
+            </div>
+          </div>
+        </div>`).join("");
+      }
+
       const dlUrl = (name, url) => { const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
       const dlFile = (name, content, type) => { const u = URL.createObjectURL(new Blob([content], { type })); dlUrl(name, u); setTimeout(() => URL.revokeObjectURL(u), 1000); };
 
@@ -563,36 +701,53 @@
       }
 
       function drawBillCanvas(o) {
-        const c = calc(o.quantity, o.rate, o.paid), shop = getShop();
-        const isTh = o.unit === "thousand", isFlat = o.unit === "flat";
+        const items = getOrderItems(o), c = calcOrder(o), shop = getShop();
+        const isMulti = items.length > 1;
         const W = 720, P = 40, IW = W - P * 2;
         const mCanvas = document.createElement("canvas"), mCtx = mCanvas.getContext("2d");
-        const details = [];
-        if (o.item) details.push(["Item", o.item]);
-        if (o.size) details.push(["Size", o.size]);
-        if (o.work) details.push(["Work Done", workLabel(o.work)]);
-        if (o.serial) details.push(["Serial No.", o.serial]);
-        if (isTh) {
-          details.push(["Numbers", fmtNumShort(o.quantity)]);
-          details.push(["Rate", `${inr(o.rate)} / 1,000`]);
-        } else if (isFlat) {
-          details.push(["Rate", inr(o.rate)]);
-        } else {
-          details.push(["Qty × Rate", `${o.quantity} × ${inr(o.rate)}`]);
-        }
-        if (o.notes) details.push(["Notes", o.notes]);
 
-        mCtx.font = "600 22px system-ui,-apple-system,Roboto,sans-serif";
-        const wrapped = details.map(([k, v]) => [k, wrapLines(mCtx, v, IW - 205)]);
-        const detailH = wrapped.reduce((s, [, ls]) => s + Math.max(36, ls.length * 30 + 10), 26);
         const shopSub = [shop.addr, shop.phone ? `Ph: ${shop.phone}` : ""].filter(Boolean).join(" • ");
         const headerH = shopSub ? 156 : 128;
         mCtx.font = "700 25px system-ui,-apple-system,Roboto,sans-serif";
         const custLines = wrapLines(mCtx, o.customer, IW - 20);
         const billToH = 38 + custLines.length * 32 + (o.phone ? 28 : 0);
+
+        let wrapped = [], lineRows = [], extraWrapped = [], detailH = 0;
+        const tableHdrH = 38;
+        if (!isMulti) {
+          const it = items[0], isTh = it.unit === "thousand", isFlat = it.unit === "flat";
+          const details = [];
+          if (it.item) details.push(["Item", it.item]);
+          if (it.size) details.push(["Size", it.size]);
+          if (it.work && it.work !== it.item) details.push(["Work Done", workLabel(it.work)]);
+          if (o.serial) details.push(["Serial No.", o.serial]);
+          if (isTh) { details.push(["Numbers", fmtNumShort(it.quantity)]); details.push(["Rate", `${inr(it.rate)} / 1,000`]); }
+          else if (isFlat) { details.push(["Rate", inr(it.rate)]); }
+          else { details.push(["Qty × Rate", `${it.quantity} × ${inr(it.rate)}`]); }
+          if (o.notes) details.push(["Notes", o.notes]);
+          mCtx.font = "600 22px system-ui,-apple-system,Roboto,sans-serif";
+          wrapped = details.map(([k, v]) => [k, wrapLines(mCtx, v, IW - 205)]);
+          detailH = wrapped.reduce((s, [, ls]) => s + Math.max(36, ls.length * 30 + 10), 26);
+        } else {
+          lineRows = items.map((it, idx) => {
+            mCtx.font = "700 21px system-ui,-apple-system,Roboto,sans-serif";
+            const tLines = wrapLines(mCtx, `${idx + 1}. ${rowShortTitle(it)}`, IW - 165);
+            mCtx.font = "500 18px system-ui,-apple-system,Roboto,sans-serif";
+            const sLines = wrapLines(mCtx, rowQtyRateText(it), IW - 165);
+            const rh = 14 + tLines.length * 27 + sLines.length * 24 + 12;
+            return { tLines, sLines, amt: inr(calcRow(it)), rh };
+          });
+          const extraMeta = [];
+          if (o.serial) extraMeta.push(`Serial No.: ${o.serial}`);
+          if (o.notes) extraMeta.push(`Notes: ${o.notes}`);
+          mCtx.font = "500 18px system-ui,-apple-system,Roboto,sans-serif";
+          extraWrapped = extraMeta.map((txt) => wrapLines(mCtx, txt, IW - 32));
+          const extraH = extraWrapped.length ? 16 + extraWrapped.reduce((s, ls) => s + ls.length * 24 + 4, 0) : 0;
+          detailH = tableHdrH + lineRows.reduce((s, r) => s + r.rh, 0) + extraH;
+        }
+
         const totalBoxH = 198;
         const H = headerH + 62 + billToH + detailH + totalBoxH + 88;
-
         const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
         const ctx = cv.getContext("2d");
         ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
@@ -618,15 +773,42 @@
         custLines.forEach((l) => { ctx.fillText(l, P, y); y += 32; });
         if (o.phone) { ctx.fillStyle = "#526572"; ctx.font = "500 20px system-ui,-apple-system,Roboto,sans-serif"; ctx.fillText(`Phone: ${fmtPhone(o.phone) || o.phone}`, P, y); y += 28; }
 
-        y += 8; ctx.fillStyle = "#f3f6f8"; ctx.fillRect(P, y, IW, detailH);
-        ctx.strokeStyle = "#d5e0e6"; ctx.lineWidth = 1.5; ctx.strokeRect(P, y, IW, detailH);
-        let dy = y + 36;
-        wrapped.forEach(([k, ls]) => {
-          ctx.fillStyle = "#526572"; ctx.font = "700 20px system-ui,-apple-system,Roboto,sans-serif"; ctx.textAlign = "left"; ctx.fillText(k, P + 18, dy);
-          ctx.fillStyle = "#12212b"; ctx.font = "600 22px system-ui,-apple-system,Roboto,sans-serif";
-          ls.forEach((l, i) => ctx.fillText(l, P + 190, dy + i * 30));
-          dy += Math.max(36, ls.length * 30 + 10);
-        });
+        y += 8;
+        if (!isMulti) {
+          ctx.fillStyle = "#f3f6f8"; ctx.fillRect(P, y, IW, detailH);
+          ctx.strokeStyle = "#d5e0e6"; ctx.lineWidth = 1.5; ctx.strokeRect(P, y, IW, detailH);
+          let dy = y + 36;
+          wrapped.forEach(([k, ls]) => {
+            ctx.fillStyle = "#526572"; ctx.font = "700 20px system-ui,-apple-system,Roboto,sans-serif"; ctx.textAlign = "left"; ctx.fillText(k, P + 18, dy);
+            ctx.fillStyle = "#12212b"; ctx.font = "600 22px system-ui,-apple-system,Roboto,sans-serif";
+            ls.forEach((l, i) => ctx.fillText(l, P + 190, dy + i * 30));
+            dy += Math.max(36, ls.length * 30 + 10);
+          });
+        } else {
+          ctx.fillStyle = "#f8fafb"; ctx.fillRect(P, y, IW, detailH);
+          ctx.fillStyle = "#e0f0f4"; ctx.fillRect(P, y, IW, tableHdrH);
+          ctx.fillStyle = "#09333e"; ctx.font = "800 17px system-ui,-apple-system,Roboto,sans-serif";
+          ctx.textAlign = "left"; ctx.fillText("ITEM / DETAILS", P + 16, y + 25);
+          ctx.textAlign = "right"; ctx.fillText("AMOUNT", W - P - 16, y + 25);
+          let ry = y + tableHdrH;
+          lineRows.forEach((r, i) => {
+            if (i > 0) { ctx.strokeStyle = "#d5e0e6"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(P, ry); ctx.lineTo(W - P, ry); ctx.stroke(); }
+            ctx.textAlign = "left"; ctx.fillStyle = "#12212b"; ctx.font = "700 21px system-ui,-apple-system,Roboto,sans-serif";
+            r.tLines.forEach((l, j) => ctx.fillText(l, P + 16, ry + 28 + j * 27));
+            ctx.textAlign = "right"; ctx.fillText(r.amt, W - P - 16, ry + 28);
+            ctx.textAlign = "left"; ctx.fillStyle = "#526572"; ctx.font = "500 18px system-ui,-apple-system,Roboto,sans-serif";
+            const sBase = ry + 28 + r.tLines.length * 27;
+            r.sLines.forEach((l, j) => ctx.fillText(l, P + 16, sBase + j * 24));
+            ry += r.rh;
+          });
+          if (extraWrapped.length) {
+            ctx.strokeStyle = "#d5e0e6"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(P, ry); ctx.lineTo(W - P, ry); ctx.stroke();
+            let ey = ry + 26;
+            ctx.textAlign = "left"; ctx.fillStyle = "#526572"; ctx.font = "500 18px system-ui,-apple-system,Roboto,sans-serif";
+            extraWrapped.forEach((ls) => { ls.forEach((l) => { ctx.fillText(l, P + 16, ey); ey += 24; }); ey += 4; });
+          }
+          ctx.strokeStyle = "#d5e0e6"; ctx.lineWidth = 1.5; ctx.strokeRect(P, y, IW, detailH);
+        }
 
         y += detailH + 26;
         const row = (lbl, val, bold, col) => {
@@ -657,20 +839,31 @@
       }
 
       function buildBillText(o) {
-        const c = calc(o.quantity, o.rate, o.paid), shop = getShop();
-        const isTh = o.unit === "thousand", isFlat = o.unit === "flat";
+        const items = getOrderItems(o), c = calcOrder(o), shop = getShop();
+        const itemLines = [];
+        if (items.length === 1) {
+          const it = items[0], isTh = it.unit === "thousand", isFlat = it.unit === "flat";
+          if (it.item) itemLines.push(`Item: ${it.item}`);
+          if (it.size) itemLines.push(`Size: ${it.size}`);
+          if (it.work && it.work !== it.item) itemLines.push(`Work Done: ${workLabel(it.work)}`);
+          if (o.serial) itemLines.push(`Serial No.: ${o.serial}`);
+          if (isTh) { itemLines.push(`Numbers: ${fmtNumShort(it.quantity)}`); itemLines.push(`Rate: ${inr(it.rate)} / 1,000`); }
+          else if (isFlat) { itemLines.push(`Rate: ${inr(it.rate)}`); }
+          else { itemLines.push(`Quantity: ${it.quantity} × ${inr(it.rate)}`); }
+        } else {
+          if (o.serial) itemLines.push(`Serial No.: ${o.serial}`);
+          items.forEach((it, idx) => {
+            itemLines.push(`${idx + 1}. ${rowShortTitle(it)} — ${rowQtyRateText(it)} = ${inr(calcRow(it))}`);
+          });
+          itemLines.push("--------------------");
+        }
         return [
           `*${shop.name || DEFAULT_APP_NAME}*${shop.addr ? " — " + shop.addr : ""}`,
           shop.phone ? `Phone: ${shop.phone}` : "",
           `Bill No.: ${fmtBill(o.billNo)}  |  Date: ${fmtDate(o.date)}`,
           `Party: ${o.customer}`,
           "--------------------",
-          o.item ? `Item: ${o.item}` : "",
-          o.size ? `Size: ${o.size}` : "",
-          o.work ? `Work Done: ${workLabel(o.work)}` : "",
-          o.serial ? `Serial No.: ${o.serial}` : "",
-          isTh ? `Numbers: ${fmtNumShort(o.quantity)}` : (isFlat ? `Rate: ${inr(o.rate)}` : `Quantity: ${o.quantity} × ${inr(o.rate)}`),
-          isTh ? `Rate: ${inr(o.rate)} / 1,000` : "",
+          ...itemLines,
           `*Total Bill: ${inr(c.total)}*`,
           `Paid: ${inr(o.paid)}`,
           c.st === "pending" ? `Pending Due: ${inr(c.due)}` : (c.st === "check" ? `Extra Entered: ${inr(c.over)}` : ""),
@@ -706,11 +899,8 @@
         const isTh = selUnit === "thousand", isFlat = selUnit === "flat";
         $("unitChips").querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b.dataset.v === selUnit));
         $("qtyWrap").classList.toggle("hide", isFlat);
-        $("amtRow").className = isFlat ? "g2" : "g3";
-        if (isFlat) {
-          $("qtyIn").removeAttribute("required");
-        } else {
-          $("qtyIn").setAttribute("required", "");
+        $("amtRow").className = isFlat ? "g1" : "g2";
+        if (!isFlat) {
           $("qtyLbl").textContent = isTh ? "In Thousand" : "Quantity";
           $("qtyIn").setAttribute("inputmode", isTh ? "decimal" : "numeric");
           $("qtyIn").setAttribute("min", isTh ? "0.001" : "1");
@@ -762,7 +952,7 @@
           }
         } else if (isFlat) {
           uHint.classList.remove("hide");
-          uHint.textContent = "Cutting mode: only Rate and Paid (no quantity). Total Bill = Rate.";
+          uHint.textContent = "Cutting mode: only Rate (no quantity).";
           uHint.className = "unit-hint ok";
           $("prevNumRow").classList.add("hide");
         } else {
@@ -770,19 +960,70 @@
           $("prevNumRow").classList.add("hide");
         }
 
-        if ((!isFlat && !qS) || rS === "") { $("prevTotal").textContent = "₹0"; $("prevDueLbl").textContent = "Pending (Due)"; $("prevDue").textContent = "₹0"; st.textContent = "ENTER AMOUNT"; st.className = "badge b-paid"; return; }
-        const q = isFlat ? 1 : Number(qS), r = Number(rS), p = pS === "" ? 0 : Number(pS);
-        if (!Number.isFinite(q) || !Number.isFinite(r) || !Number.isFinite(p) || (!isFlat && q <= 0) || r < 0 || p < 0) { $("prevTotal").textContent = "-"; $("prevDueLbl").textContent = "Check inputs"; $("prevDue").textContent = "-"; st.textContent = "INVALID NUMBER"; st.className = "badge b-check"; return; }
-        const c = calc(q, r, p);
+        const draftSum = r2(draftItems.reduce((s, it) => s + calcRow(it), 0));
+        const hasCur = draftHasAnyInput();
+        let curValid = false, curInvalid = false, curAmt = 0;
+        if (hasCur) {
+          if ((!isFlat && !qS) || rS === "") {
+            curValid = false;
+          } else {
+            const q = isFlat ? 1 : Number(qS), r = Number(rS);
+            if (!Number.isFinite(q) || !Number.isFinite(r) || (!isFlat && q <= 0) || r < 0) curInvalid = true;
+            else { curValid = true; curAmt = r2(q * r); }
+          }
+        }
+        $("rowSubPrev").classList.toggle("hide", !curValid);
+        if (curValid) $("rowSubAmt").textContent = inr(curAmt);
+
+        const p = pS === "" ? 0 : Number(pS);
+        const pValid = Number.isFinite(p) && p >= 0;
+        if (curInvalid || !pValid) {
+          $("prevAddedRow").classList.add("hide");
+          $("prevCurRow").classList.add("hide");
+          $("prevTotal").textContent = "-";
+          $("prevDueLbl").textContent = "Check inputs";
+          $("prevDue").textContent = "-";
+          st.textContent = "INVALID NUMBER";
+          st.className = "badge b-check";
+          return;
+        }
+
+        if (!draftItems.length && !curValid) {
+          $("prevAddedRow").classList.add("hide");
+          $("prevCurRow").classList.add("hide");
+          $("prevTotal").textContent = "₹0";
+          $("prevDueLbl").textContent = "Pending (Due)";
+          $("prevDue").textContent = "₹0";
+          st.textContent = "ENTER AMOUNT";
+          st.className = "badge b-paid";
+          return;
+        }
+
+        const total = r2(draftSum + curAmt);
+        $("prevAddedRow").classList.toggle("hide", !draftItems.length);
+        if (draftItems.length) {
+          $("prevAddedLbl").textContent = `Added Items (${draftItems.length})`;
+          $("prevAddedAmt").textContent = inr(draftSum);
+        }
+        $("prevCurRow").classList.toggle("hide", !(draftItems.length && curValid));
+        if (draftItems.length && curValid) $("prevCurAmt").textContent = inr(curAmt);
+
+        const c = calcStatus(total, p);
         $("prevTotal").textContent = inr(c.total);
         $("prevDueLbl").textContent = c.st === "check" ? "Extra Entered" : "Pending (Due)";
         $("prevDue").textContent = inr(c.st === "check" ? c.over : c.due);
-        st.textContent = c.lbl; st.className = `badge b-${c.st}`;
+        st.textContent = c.lbl;
+        st.className = `badge b-${c.st}`;
       }
 
       function renderSummary() {
         let work = 0, rec = 0, pend = 0, pCnt = 0;
-        orders.forEach((o) => { const c = calc(o.quantity, o.rate, o.paid); work = r2(work + c.total); rec = r2(rec + o.paid); if (c.st === "pending") { pend = r2(pend + c.due); pCnt++; } });
+        orders.forEach((o) => {
+          const c = calcOrder(o);
+          work = r2(work + c.total);
+          rec = r2(rec + (Number(o.paid) || 0));
+          if (c.st === "pending") { pend = r2(pend + c.due); pCnt++; }
+        });
         $("sumWork").textContent = inr(work); $("sumReceived").textContent = inr(rec); $("sumPending").textContent = inr(pend);
         $("sumOrders").textContent = `${orders.length} ${orders.length === 1 ? "order" : "orders"}`;
         $("sumPendingCount").textContent = `${pCnt} due`; $("recCount").textContent = String(orders.length);
@@ -791,33 +1032,44 @@
       function renderOrders() {
         const q = $("searchIn").value.trim().toLowerCase();
         const list = orders.filter((o) => {
-          const c = calc(o.quantity, o.rate, o.paid);
+          const c = calcOrder(o);
           if (filter !== "all" && c.st !== filter) return false;
           if (!q) return true;
-          const extraNum = o.unit === "thousand" ? `${Math.round(o.quantity * 1000)} ${fmtNumShort(o.quantity)} thousand lakh` : "";
-          return `${fmtBill(o.billNo)} ${o.customer} ${o.phone || ""} ${fmtPhone(o.phone)} ${o.item || ""} ${o.size || ""} ${o.work || ""} ${o.serial || ""} ${extraNum} ${o.date} ${fmtDate(o.date)} ${o.notes || ""}`.toLowerCase().includes(q);
+          const items = getOrderItems(o);
+          const itemHay = items.map((it) => {
+            const extraNum = it.unit === "thousand" ? `${Math.round(it.quantity * 1000)} ${fmtNumShort(it.quantity)} thousand lakh` : "";
+            return `${it.item} ${it.size} ${it.work} ${extraNum}`;
+          }).join(" ");
+          return `${fmtBill(o.billNo)} ${o.customer} ${o.phone || ""} ${fmtPhone(o.phone)} ${itemHay} ${o.serial || ""} ${o.date} ${fmtDate(o.date)} ${o.notes || ""}`.toLowerCase().includes(q);
         }).sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
 
         if (!list.length) { $("ordersList").innerHTML = `<div class="empty">${orders.length ? "No orders match your search or filter." : "No orders yet. Tap <strong>+ New Order</strong> to create your first bill."}</div>`; return; }
         $("ordersList").innerHTML = list.map((o) => {
-          const c = calc(o.quantity, o.rate, o.paid);
-          const isTh = o.unit === "thousand", isFlat = o.unit === "flat";
-          const qtyText = isTh
-            ? `${esc(fmtNumShort(o.quantity))} &times; ${esc(inr(o.rate))}/1,000`
-            : (isFlat ? `Rate: ${esc(inr(o.rate))}` : `${esc(o.quantity)} &times; ${esc(inr(o.rate))}`);
-          const parts1 = [o.item, o.size ? `Size: ${o.size}` : "", o.work].filter(Boolean);
-          const line1 = parts1.length ? `${parts1.map(esc).join(" &bull; ")}<br>` : "";
+          const c = calcOrder(o), items = getOrderItems(o);
           const waTag = o.phone ? (normWa(o.phone)
             ? `<br><a class="wa-pill" href="${esc(waUrl(o.phone, ""))}" target="_blank" rel="noopener noreferrer">WhatsApp: ${esc(fmtPhone(o.phone))} ↗</a>`
             : `<br>Phone: ${esc(o.phone)}`) : "";
+          let metaHtml = "";
+          if (items.length === 1) {
+            const it = items[0];
+            const parts1 = [it.item, it.size ? `Size: ${it.size}` : "", it.work && it.work !== it.item ? it.work : ""].filter(Boolean);
+            const line1 = parts1.length ? `${parts1.map(esc).join(" &bull; ")}<br>` : "";
+            metaHtml = `${line1}${esc(fmtDate(o.date))} &bull; ${esc(rowQtyRateText(it))}${o.serial ? ` &bull; Serial: ${esc(o.serial)}` : ""}${waTag}`;
+          } else {
+            metaHtml = `${esc(fmtDate(o.date))} &bull; ${items.length} items${o.serial ? ` &bull; Serial: ${esc(o.serial)}` : ""}${waTag}`;
+          }
+          const rowsBlock = items.length > 1
+            ? `<div class="ord-items">${items.map((it, idx) => `<div class="ord-item-line"><div><strong>${idx + 1}. ${esc(rowShortTitle(it))}</strong><div class="oi-sub">${esc(rowQtyRateText(it))}</div></div><span class="oi-amt">${esc(inr(calcRow(it)))}</span></div>`).join("")}</div>`
+            : "";
           return `<article class="ord">
             <div class="ord-top">
               <div>
                 <h3>${esc(o.customer)}<span class="btag">${esc(fmtBill(o.billNo))}</span></h3>
-                <div class="meta">${line1}${esc(fmtDate(o.date))} &bull; ${qtyText}${o.serial ? ` &bull; Serial: ${esc(o.serial)}` : ""}${waTag}</div>
+                <div class="meta">${metaHtml}</div>
               </div>
               <span class="badge b-${c.st}">${esc(c.lbl)}</span>
             </div>
+            ${rowsBlock}
             <div class="nums">
               <div><div class="nl">Total</div><div class="nv">${esc(inr(c.total))}</div></div>
               <div><div class="nl">Paid</div><div class="nv">${esc(inr(o.paid))}</div></div>
@@ -835,9 +1087,9 @@
       }
 
       function resetForm() {
-        editId = null; $("orderForm").reset(); $("dateIn").value = today();
+        editId = null; draftItems = []; $("orderForm").reset(); $("dateIn").value = today();
         selItem = ""; selSize = ""; selWorks = []; selUnit = "pcs"; unitManual = false;
-        setItemChip(selItem); setSizeChip(selSize); renderWorkChips();
+        setItemChip(selItem); setSizeChip(selSize); renderWorkChips(); renderDraftRows();
         renderMultiNums("formMultiNums", [], "phoneIn", syncFormWa);
         $("formTitle").textContent = "Add New Order"; $("saveBtn").textContent = "Save Order"; $("editBanner").classList.remove("on");
         syncFormWa(); renderUnitUI();
@@ -846,84 +1098,125 @@
         const o = orders.find((x) => x.id === id); if (!o) return;
         editId = o.id; $("dateIn").value = o.date || today(); $("serialIn").value = o.serial || "";
         $("custIn").value = o.customer || ""; $("phoneIn").value = o.phone || "";
-        selUnit = o.unit === "thousand" ? "thousand" : (o.unit === "flat" ? "flat" : "pcs"); unitManual = true;
-        $("qtyIn").value = selUnit === "flat" ? "" : o.quantity;
-        $("rateIn").value = o.rate; $("paidIn").value = o.paid; $("notesIn").value = o.notes || "";
-        selItem = o.item || ""; selSize = o.size || ""; selWorks = parseWork(o.work);
-        setItemChip(selItem); setSizeChip(selSize); renderWorkChips();
+        $("paidIn").value = o.paid; $("notesIn").value = o.notes || "";
+        const items = getOrderItems(o);
+        if (items.length === 1) {
+          draftItems = [];
+          const it = items[0];
+          selItem = it.item || ""; selSize = it.size || ""; selWorks = parseWork(it.work);
+          selUnit = it.unit === "thousand" ? "thousand" : (it.unit === "flat" ? "flat" : "pcs");
+          unitManual = true;
+          $("qtyIn").value = selUnit === "flat" ? "" : it.quantity;
+          $("rateIn").value = it.rate;
+        } else {
+          draftItems = items.map((it) => ({ ...it }));
+          selItem = ""; selSize = ""; selWorks = []; selUnit = "pcs"; unitManual = false;
+          $("qtyIn").value = ""; $("rateIn").value = "";
+        }
+        setItemChip(selItem); setSizeChip(selSize); renderWorkChips(); renderDraftRows();
         renderMultiNums("formMultiNums", [], "phoneIn", syncFormWa);
         $("formTitle").textContent = `Edit ${fmtBill(o.billNo)}`; $("saveBtn").textContent = "Update Order";
         $("editBannerText").textContent = `Editing: ${o.customer}`; $("editBanner").classList.add("on");
         syncFormWa(); renderUnitUI(); tab("add"); window.scrollTo({ top: 0, behavior: "smooth" });
       }
       const openPay = (id) => {
-        const o = orders.find((x) => x.id === id); if (!o) return; const c = calc(o.quantity, o.rate, o.paid); if (c.st !== "pending") return;
+        const o = orders.find((x) => x.id === id); if (!o) return; const c = calcOrder(o); if (c.st !== "pending") return;
         payId = o.id; $("payInfo").textContent = `${o.customer} (${fmtBill(o.billNo)}) — Total: ${inr(c.total)}, Paid: ${inr(o.paid)}, Due: ${inr(c.due)}`;
         $("payAmtIn").value = ""; $("fillDueBtn").textContent = `Fill Full Due (${inr(c.due)})`; $("payModal").classList.add("open"); setTimeout(() => $("payAmtIn").focus(), 60);
       };
       const closePay = () => { payId = null; $("payModal").classList.remove("open"); };
       const openConfirm = (t, m, ok, fn) => { $("cfmTitle").textContent = t; $("cfmMsg").textContent = m; $("cfmOkBtn").textContent = ok; cfmFn = fn; $("cfmModal").classList.add("open"); };
       const closeConfirm = () => { cfmFn = null; $("cfmModal").classList.remove("open"); };
+
       const validImported = (r) => {
         if (!r || typeof r !== "object") return null;
-        const cust = String(r.customer || "").trim();
-        const unit = r.unit === "thousand" ? "thousand" : (r.unit === "flat" ? "flat" : "pcs");
-        const q = unit === "flat" ? 1 : Number(r.quantity), rt = Number(r.rate), pd = Number(r.paid);
-        if (!cust || !Number.isFinite(q) || q <= 0 || !Number.isFinite(rt) || rt < 0 || !Number.isFinite(pd) || pd < 0) return null;
+        const cust = String(r.customer || "").trim(), pd = Number(r.paid);
+        if (!cust || !Number.isFinite(pd) || pd < 0) return null;
+        let items = [];
+        const src = Array.isArray(r.items) && r.items.length ? r.items : [r];
+        for (const raw of src) {
+          if (!raw || typeof raw !== "object") continue;
+          const unit = raw.unit === "thousand" ? "thousand" : (raw.unit === "flat" ? "flat" : "pcs");
+          const q = unit === "flat" ? 1 : Number(raw.quantity), rt = Number(raw.rate);
+          if (!Number.isFinite(q) || q <= 0 || !Number.isFinite(rt) || rt < 0) continue;
+          items.push({
+            item: String(raw.item || "").trim(),
+            size: String(raw.size || "").trim(),
+            work: String(raw.work || "").trim(),
+            unit,
+            quantity: unit === "flat" ? 1 : (unit === "thousand" ? r3(q) : r2(q)),
+            rate: r2(rt)
+          });
+        }
+        if (!items.length) return null;
+        const first = items[0], grandTotal = r2(items.reduce((s, it) => s + calcRow(it), 0));
         return {
           id: typeof r.id === "string" && r.id ? r.id : uid(),
           billNo: Number.isFinite(Number(r.billNo)) && Number(r.billNo) > 0 ? Math.floor(Number(r.billNo)) : 0,
           date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) ? String(r.date) : today(),
-          customer: cust, phone: String(r.phone || "").trim(), item: String(r.item || "").trim(),
-          size: String(r.size || "").trim(),
-          work: String(r.work || "").trim(), serial: String(r.serial || "").trim(),
-          unit,
-          quantity: unit === "flat" ? 1 : (unit === "thousand" ? r3(q) : r2(q)), rate: r2(rt), paid: r2(pd), notes: String(r.notes || "").trim(),
+          customer: cust, phone: String(r.phone || "").trim(),
+          items,
+          item: items.length === 1 ? first.item : items.map((x) => x.item || x.work || "Item").join(", "),
+          size: items.length === 1 ? first.size : [...new Set(items.map((x) => x.size).filter(Boolean))].join(", "),
+          work: items.length === 1 ? first.work : [...new Set(items.map((x) => x.work).filter(Boolean))].join(", "),
+          unit: items.length === 1 ? first.unit : "flat",
+          quantity: items.length === 1 ? first.quantity : 1,
+          rate: items.length === 1 ? first.rate : grandTotal,
+          serial: String(r.serial || "").trim(),
+          paid: r2(pd), notes: String(r.notes || "").trim(),
           createdAt: Number.isFinite(Number(r.createdAt)) ? Number(r.createdAt) : Date.now()
         };
       };
 
       function bind() {
         document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => tab(b.dataset.tab)));
+
         $("itemChips").addEventListener("click", (e) => {
           const b = e.target.closest(".chip"); if (!b) return;
           const prev = selItem, next = selItem === b.dataset.v ? "" : b.dataset.v;
+          const cur = readDraft(false);
+          const shouldAutoAdd = next && cur.ok && ((prev && prev !== next) || (!prev && selUnit === "flat"));
+          if (shouldAutoAdd) {
+            const addedAmt = calcRow(cur.row);
+            const addedName = cur.row.item || cur.row.work || "Item";
+            pushDraftRow(cur.row, true, next, []);
+            toast(`Added ${addedName} (${inr(addedAmt)}) as Row ${draftItems.length}. Now enter ${next}.`);
+            return;
+          }
           selItem = next;
           setItemChip(selItem);
-          if (prev && next && prev !== next && clearQtyRate()) {
-            updatePreview();
-            toast("Quantity & Rate cleared for new item.");
-          }
+          updatePreview();
         });
+
         $("sizeChips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; selSize = selSize === b.dataset.v ? "" : b.dataset.v; setSizeChip(selSize); });
+
         $("workChips").addEventListener("click", (e) => {
           const b = e.target.closest(".chip"); if (!b) return;
-          const v = b.dataset.v;
-          const prevLen = selWorks.length;
-          const wasSelected = selWorks.includes(v);
+          const v = b.dataset.v, wasSelected = selWorks.includes(v);
+          if (!wasSelected && v !== "All" && DISTINCT_WORKS.includes(v) && selWorks.some((x) => DISTINCT_WORKS.includes(x))) {
+            const cur = readDraft(false);
+            if (cur.ok) {
+              const addedAmt = calcRow(cur.row);
+              const addedName = cur.row.item || cur.row.work || "Item";
+              pushDraftRow(cur.row, true, "", [v]);
+              toast(`Added ${addedName} (${inr(addedAmt)}) as Row ${draftItems.length}. Now enter ${v}.`);
+              return;
+            }
+          }
           if (v === "All") selWorks = wasSelected ? [] : ["All"];
           else {
             selWorks = selWorks.filter((x) => x !== "All");
             selWorks = wasSelected ? selWorks.filter((x) => x !== v) : [...selWorks, v];
           }
           renderWorkChips();
-          const switchedWork = !wasSelected && prevLen > 0;
-          const cleared = switchedWork ? clearQtyRate() : false;
-          if (switchedWork) unitManual = false;
           if (!unitManual) {
-            if (selWorks.length === 1 && selWorks[0] === "Cutting") {
-              selUnit = "flat";
-            } else if (selWorks.includes("Manual Numbering") && !selWorks.includes("Bookbinding") && !selWorks.includes("Pad Binding") && !selWorks.includes("Underboard Binding") && !selWorks.includes("All")) {
-              selUnit = "thousand";
-            } else {
-              selUnit = "pcs";
-            }
+            selUnit = autoUnitForWorks(selWorks);
             renderUnitUI();
-          } else if (cleared) {
+          } else {
             updatePreview();
           }
-          if (cleared) toast("Quantity & Rate cleared for new item.");
         });
+
         $("unitChips").addEventListener("click", (e) => {
           const b = e.target.closest(".chip"); if (!b) return;
           const v = b.dataset.v;
@@ -931,6 +1224,42 @@
           unitManual = true;
           renderUnitUI();
         });
+
+        $("addItemBtn").addEventListener("click", () => {
+          const cur = readDraft(true);
+          if (!cur.ok) { toast(cur.err, true); $(cur.focus).focus(); return; }
+          const addedAmt = calcRow(cur.row);
+          const addedName = cur.row.item || cur.row.work || "Item";
+          pushDraftRow(cur.row, true, "", []);
+          toast(`Added ${addedName} (${inr(addedAmt)}) as Row ${draftItems.length}.`);
+        });
+
+        $("draftRowsList").addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-ra]"); if (!b) return;
+          const idx = Number(b.dataset.i);
+          if (!Number.isInteger(idx) || idx < 0 || idx >= draftItems.length) return;
+          if (b.dataset.ra === "rmrow") {
+            draftItems.splice(idx, 1);
+            renderDraftRows();
+            updatePreview();
+            toast("Row removed.");
+          } else if (b.dataset.ra === "editrow") {
+            const cur = readDraft(false), row = draftItems[idx];
+            draftItems.splice(idx, 1);
+            if (cur.ok) {
+              draftItems.push(cur.row);
+              toast("Previous entry saved as a row; selected row loaded to edit.");
+            }
+            selItem = row.item || ""; selSize = row.size || ""; selWorks = parseWork(row.work);
+            selUnit = row.unit === "thousand" ? "thousand" : (row.unit === "flat" ? "flat" : "pcs");
+            unitManual = true;
+            $("qtyIn").value = selUnit === "flat" ? "" : row.quantity;
+            $("rateIn").value = row.rate;
+            setItemChip(selItem); setSizeChip(selSize); renderWorkChips(); renderDraftRows(); renderUnitUI();
+            $("rateIn").focus();
+          }
+        });
+
         ["qtyIn", "rateIn", "paidIn"].forEach((id) => $(id).addEventListener("input", updatePreview));
         $("phoneIn").addEventListener("input", syncFormWa);
         $("pickFormContactBtn").addEventListener("click", () => pickContact({ phoneId: "phoneIn", nameId: "custIn", multiId: "formMultiNums", onPicked: syncFormWa }));
@@ -959,20 +1288,40 @@
         $("orderForm").addEventListener("submit", (e) => {
           e.preventDefault();
           const date = $("dateIn").value || today(), serial = $("serialIn").value.trim(), customer = $("custIn").value.trim(), phone = $("phoneIn").value.trim();
-          const qS = $("qtyIn").value.trim(), rS = $("rateIn").value.trim(), pS = $("paidIn").value.trim(), notes = $("notesIn").value.trim(), work = selWorks.join(", ");
-          const isTh = selUnit === "thousand", isFlat = selUnit === "flat";
+          const pS = $("paidIn").value.trim(), notes = $("notesIn").value.trim();
           if (!customer) { toast("Please enter party name.", true); $("custIn").focus(); return; }
-          const quantity = isFlat ? 1 : Number(qS), rate = Number(rS), paid = pS === "" ? 0 : Number(pS);
-          if (!isFlat && (!qS || !Number.isFinite(quantity) || quantity <= 0)) { toast(isTh ? "Enter thousand count (e.g. 12 for 12,000)." : "Quantity must be at least 1.", true); $("qtyIn").focus(); return; }
-          if (rS === "" || !Number.isFinite(rate) || rate < 0) { toast("Enter a valid rate.", true); $("rateIn").focus(); return; }
+          const itemsToSave = draftItems.map(normRow);
+          if (draftHasAnyInput()) {
+            const cur = readDraft(true);
+            if (!cur.ok) { toast(cur.err, true); $(cur.focus).focus(); return; }
+            itemsToSave.push(cur.row);
+          }
+          if (!itemsToSave.length) {
+            toast(selUnit === "thousand" ? "Enter thousand count & rate." : (selUnit === "flat" ? "Enter rate for Cutting." : "Enter quantity & rate."), true);
+            $(selUnit === "flat" ? "rateIn" : "qtyIn").focus();
+            return;
+          }
+          const paid = pS === "" ? 0 : Number(pS);
           if (!Number.isFinite(paid) || paid < 0) { toast("Paid amount cannot be negative.", true); $("paidIn").focus(); return; }
-          const cleanQty = isFlat ? 1 : (isTh ? r3(quantity) : r2(quantity));
+
+          const first = itemsToSave[0], grandTotal = r2(itemsToSave.reduce((s, it) => s + calcRow(it), 0));
+          const orderFields = {
+            date, serial, customer, phone,
+            items: itemsToSave,
+            item: itemsToSave.length === 1 ? first.item : itemsToSave.map((x) => x.item || x.work || "Item").join(", "),
+            size: itemsToSave.length === 1 ? first.size : [...new Set(itemsToSave.map((x) => x.size).filter(Boolean))].join(", "),
+            work: itemsToSave.length === 1 ? first.work : [...new Set(itemsToSave.map((x) => x.work).filter(Boolean))].join(", "),
+            unit: itemsToSave.length === 1 ? first.unit : "flat",
+            quantity: itemsToSave.length === 1 ? first.quantity : 1,
+            rate: itemsToSave.length === 1 ? first.rate : grandTotal,
+            paid: r2(paid), notes
+          };
           const wasEdit = Boolean(editId);
           if (wasEdit) {
             const i = orders.findIndex((x) => x.id === editId);
-            if (i >= 0) orders[i] = { ...orders[i], date, serial, customer, phone, item: selItem, size: selSize, work, unit: selUnit, quantity: cleanQty, rate: r2(rate), paid: r2(paid), notes };
+            if (i >= 0) orders[i] = { ...orders[i], ...orderFields };
           } else {
-            orders.push({ id: uid(), billNo: nextBillNo(), date, serial, customer, phone, item: selItem, size: selSize, work, unit: selUnit, quantity: cleanQty, rate: r2(rate), paid: r2(paid), notes, createdAt: Date.now() });
+            orders.push({ id: uid(), billNo: nextBillNo(), ...orderFields, createdAt: Date.now() });
           }
           if (!save(K_ORDERS, orders)) return;
           resetForm(); renderSummary(); renderOrders(); tab("records"); toast(wasEdit ? "Order updated." : "Order saved.");
@@ -987,7 +1336,7 @@
           if (a === "edit") startEdit(id);
           if (a === "del") {
             const o = orders.find((x) => x.id === id); if (!o) return;
-            openConfirm("Delete this order?", `Remove ${o.customer} (${fmtBill(o.billNo)}, ${inr(calc(o.quantity, o.rate, o.paid).total)})?`, "Delete", () => {
+            openConfirm("Delete this order?", `Remove ${o.customer} (${fmtBill(o.billNo)}, ${inr(calcOrder(o).total)})?`, "Delete", () => {
               orders = orders.filter((x) => x.id !== id); if (editId === id) resetForm();
               if (save(K_ORDERS, orders)) { renderSummary(); renderOrders(); toast("Order deleted."); }
             });
@@ -1023,13 +1372,13 @@
           if (billDataUrl) { dlUrl(billFileName, billDataUrl); toast("PNG saved — attach it in WhatsApp."); }
         });
 
-        $("fillDueBtn").addEventListener("click", () => { const o = orders.find((x) => x.id === payId); if (o) $("payAmtIn").value = calc(o.quantity, o.rate, o.paid).due; });
+        $("fillDueBtn").addEventListener("click", () => { const o = orders.find((x) => x.id === payId); if (o) $("payAmtIn").value = calcOrder(o).due; });
         $("closePayBtn").addEventListener("click", closePay);
         $("payModal").addEventListener("click", (e) => { if (e.target === $("payModal")) closePay(); });
         $("payForm").addEventListener("submit", (e) => {
           e.preventDefault(); const o = orders.find((x) => x.id === payId); if (!o) return;
           const add = Number($("payAmtIn").value); if (!Number.isFinite(add) || add <= 0) { toast("Enter an amount above 0.", true); return; }
-          o.paid = r2(o.paid + add); if (!save(K_ORDERS, orders)) return;
+          o.paid = r2((Number(o.paid) || 0) + add); if (!save(K_ORDERS, orders)) return;
           closePay(); renderSummary(); renderOrders(); toast(`Added ${inr(add)} payment.`);
         });
 
@@ -1044,14 +1393,24 @@
         });
         $("expCsvBtn").addEventListener("click", () => {
           if (!orders.length) { toast("No orders to export.", true); return; }
-          const hdr = ["Bill No","Date","Party","Phone","Item","Size","Work Done","Serial","Unit","Qty / Thousand","Total Numbers","Rate","Total","Paid","Due","Status","Notes"];
-          const rows = orders.map((o) => {
-            const c = calc(o.quantity, o.rate, o.paid), isTh = o.unit === "thousand", isFlat = o.unit === "flat";
-            return [csvCell(fmtBill(o.billNo)),csvCell(fmtDate(o.date)),csvCell(o.customer),csvCell(o.phone||""),csvCell(o.item||""),csvCell(o.size||""),csvCell(o.work||""),csvCell(o.serial||""),csvCell(isTh?"Per 1,000":(isFlat?"Cutting (Rate Only)":"Per Piece")),isFlat?"":o.quantity,isTh?Math.round(o.quantity*1000):"",o.rate,c.total,o.paid,c.due,csvCell(c.lbl),csvCell(o.notes||"")].join(",");
+          const hdr = ["Bill No","Date","Party","Phone","Item","Size","Work Done","Serial","Unit","Qty / Thousand","Total Numbers","Rate","Item Total","Bill Total","Paid","Due","Status","Notes"];
+          const rows = [];
+          orders.forEach((o) => {
+            const c = calcOrder(o), items = getOrderItems(o);
+            items.forEach((it, idx) => {
+              const isTh = it.unit === "thousand", isFlat = it.unit === "flat", first = idx === 0;
+              rows.push([
+                csvCell(fmtBill(o.billNo)), csvCell(fmtDate(o.date)), csvCell(o.customer), csvCell(o.phone || ""),
+                csvCell(it.item || ""), csvCell(it.size || ""), csvCell(it.work || ""), csvCell(o.serial || ""),
+                csvCell(isTh ? "Per 1,000" : (isFlat ? "Cutting (Rate Only)" : "Per Piece")),
+                isFlat ? "" : it.quantity, isTh ? Math.round(it.quantity * 1000) : "", it.rate, calcRow(it),
+                first ? c.total : "", first ? o.paid : "", first ? c.due : "", first ? csvCell(c.lbl) : "", first ? csvCell(o.notes || "") : ""
+              ].join(","));
+            });
           });
           dlFile(`debnath_enterprise_${today()}.csv`, "\uFEFF" + [hdr.join(","), ...rows].join("\n"), "text/csv;charset=utf-8"); toast("CSV downloaded.");
         });
-        $("expJsonBtn").addEventListener("click", () => { dlFile(`debnath_enterprise_backup_${today()}.json`, JSON.stringify({ version: 12, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
+        $("expJsonBtn").addEventListener("click", () => { dlFile(`debnath_enterprise_backup_${today()}.json`, JSON.stringify({ version: 13, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
         $("impJsonBtn").addEventListener("click", () => { $("impJsonIn").value = ""; $("impJsonIn").click(); });
         $("impJsonIn").addEventListener("change", (e) => {
           const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -1096,7 +1455,7 @@
         document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeWa(); closeBill(); closePay(); closeConfirm(); } });
       }
 
-      loadOrders(); $("dateIn").value = today(); bind(); refreshShopUI(); refreshPinUI(); renderSummary(); renderOrders(); syncFormWa(); renderUnitUI();
+      loadOrders(); $("dateIn").value = today(); bind(); refreshShopUI(); refreshPinUI(); renderSummary(); renderOrders(); syncFormWa(); renderDraftRows(); renderUnitUI();
       if (orders.length) tab("records");
       showLock();
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
