@@ -1,4 +1,4 @@
-const CACHE_NAME = "debnath-enterprise-v17";
+const CACHE_NAME = "debnath-enterprise-v15";
 const ASSETS = [
   "./",
   "./index.html",
