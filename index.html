@@ -6,55 +6,124 @@
   <title>Debnath Enterprise — Billing</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="theme-color" content="#0f4c5c" />
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-dark: #172554;
-      --accent: #0f766e;
-      --danger: #b91c1c;
-      --bg: #f1f5f9;
+      --bg: #f3f6f8;
       --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
+      --primary: #0f4c5c;
+      --primary-dark: #0b3946;
+      --ink: #12212b;
+      --muted: #526673;
+      --border: #d5e0e6;
+      --r: 14px;
+      --sh: 0 2px 10px rgba(18, 33, 43, 0.08);
+      --paid-bg: #e3f6eb;
+      --paid-ink: #11643c;
+      --pending-bg: #fff4df;
+      --pending-ink: #8a5300;
+      --check-bg: #fde8e8;
+      --check-ink: #991b1b;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      padding-bottom: 32px;
+      color: var(--ink);
+      padding-bottom: 36px;
     }
+
     header {
       background: var(--primary);
-      color: #fff;
-      padding: 12px 16px;
+      color: #ffffff;
+      padding: 16px 16px 14px;
+      border-radius: 0 0 18px 18px;
+      box-shadow: var(--sh);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0.2px;
+    }
+    header small {
+      display: block;
+      opacity: 0.85;
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    /* 3-Tab Navigation */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--sh);
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--sh);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--primary);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    header h1 { margin: 0; font-size: 1.15rem; }
-    header small { display: block; opacity: 0.85; font-size: 0.78rem; }
-    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .container { max-width: 1120px; margin: 14px auto; padding: 0 12px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .grid-2, .grid-3, .grid-4 {
+
+    .grid-2, .grid-4 {
       display: grid;
       gap: 10px;
     }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+
     label {
       display: block;
       font-size: 0.78rem;
@@ -62,36 +131,59 @@
       color: var(--muted);
       margin-bottom: 4px;
     }
-    input, select, textarea {
+    input, select {
       width: 100%;
-      padding: 8px 9px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.92rem;
-      background: #fff;
-      color: var(--text);
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
     }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid #93c5fd;
+    input:focus, select:focus {
+      outline: 2px solid rgba(15, 76, 92, 0.25);
       border-color: var(--primary);
     }
+
     .phone-row { display: flex; gap: 6px; }
     .phone-row input { flex: 1; }
+
     button {
       border: none;
-      border-radius: 6px;
-      padding: 8px 12px;
+      border-radius: 9px;
+      padding: 9px 13px;
       font-size: 0.88rem;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-whatsapp { background: #15803d; color: #fff; }
-    .btn-light { background: #e2e8f0; color: var(--text); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-header { background: rgba(255,255,255,0.16); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-whatsapp { background: #15803d; color: #ffffff; }
+    .btn-light { background: #e6eef2; color: var(--ink); }
+    .btn-danger { background: #b91c1c; color: #ffffff; }
+    .btn-header {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-paid { background: var(--paid-bg); color: var(--paid-ink); }
+    .b-pending { background: var(--pending-bg); color: var(--pending-ink); }
+    .b-check { background: var(--check-bg); color: var(--check-ink); }
+
+    /* Table */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table {
       width: 100%;
@@ -105,37 +197,93 @@
       text-align: left;
       vertical-align: middle;
     }
-    th { background: #e2e8f0; font-weight: 700; font-size: 0.8rem; }
+    th {
+      background: #eaf0f4;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
     td.num { text-align: right; font-variant-numeric: tabular-nums; }
     td input, td select { padding: 6px; font-size: 0.85rem; min-width: 72px; }
     .row-amt { font-weight: 700; white-space: nowrap; }
+
+    /* Summary */
     .totals-box {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
       align-items: end;
     }
     .summary-stat {
-      background: #f8fafc;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
+      border-radius: 10px;
+      padding: 9px 11px;
     }
-    .summary-stat span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .summary-stat span { display: block; font-size: 0.75rem; color: var(--muted); }
     .summary-stat strong { font-size: 1.08rem; }
-    .summary-stat.due { background: #fef2f2; border-color: #fecaca; }
+
     .action-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 12px;
     }
-    .status-msg { font-size: 0.82rem; color: var(--accent); margin-top: 6px; min-height: 18px; }
+    .status-msg {
+      font-size: 0.82rem;
+      color: var(--paid-ink);
+      margin-top: 8px;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    /* Records Search & Filter */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .filter-row input { flex: 1; min-width: 190px; }
+    .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .record-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .record-meta { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+    .record-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* PIN Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(18, 33, 43, 0.52);
       z-index: 1000;
       align-items: center;
       justify-content: center;
@@ -143,12 +291,11 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff;
-      border-radius: 10px;
+      background: var(--card);
+      border-radius: var(--r);
+      box-shadow: var(--sh);
       width: 100%;
-      max-width: 680px;
-      max-height: 88vh;
-      overflow-y: auto;
+      max-width: 340px;
       padding: 16px;
     }
     .modal-header {
@@ -159,195 +306,209 @@
       padding-bottom: 8px;
       margin-bottom: 12px;
     }
-    .modal-header h2 { margin: 0; font-size: 1.05rem; }
-    .history-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .modal-header h2 { margin: 0; font-size: 1.02rem; color: var(--primary); }
+
     #printArea { display: none; }
     @media print {
       header, .container, .modal-backdrop { display: none !important; }
-      body { background: #fff; padding: 0; }
-      #printArea {
-        display: block !important;
-        padding: 18px;
-        color: #000;
-      }
+      body { background: #ffffff; padding: 0; }
+      #printArea { display: block !important; padding: 18px; color: #000000; }
       #printArea table { min-width: 100%; font-size: 0.9rem; }
-      #printArea th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #printArea th { background: #eaf0f4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1 id="shopHeaderName">Debnath Enterprise</h1>
-    <small id="shopHeaderSub">Printing &amp; Binding Bill Book • v16</small>
-  </div>
-  <div class="top-actions">
-    <button class="btn-header" id="btnNewBill" type="button">New Bill</button>
-    <button class="btn-header" id="btnHistory" type="button">History</button>
-    <button class="btn-header" id="btnSettings" type="button">Settings / Backup</button>
+  <div class="header-inner">
+    <div>
+      <h1 id="shopHeaderName">Debnath Enterprise</h1>
+      <small id="shopHeaderSub">Printing &amp; Binding Bill Book • v16</small>
+    </div>
+    <button class="btn-header" id="btnNewBill" type="button">+ New Order</button>
   </div>
 </header>
 
 <main class="container">
-  <section class="card">
-    <div class="grid-4">
-      <div>
-        <label for="billNo">Bill No.</label>
-        <input id="billNo" type="text" />
+  <!-- Navigation Tabs -->
+  <nav class="tabs" aria-label="Main sections">
+    <button class="tab-btn active" type="button" data-tab="tabNew">New Order (Add)</button>
+    <button class="tab-btn" type="button" data-tab="tabRecords">Records</button>
+    <button class="tab-btn" type="button" data-tab="tabBackup">Backup / PIN</button>
+  </nav>
+
+  <!-- TAB 1: NEW ORDER -->
+  <section id="tabNew" class="tab-panel active">
+    <div class="card">
+      <div class="card-title">
+        <span>Party &amp; Bill Details</span>
+        <span class="badge b-pending" id="headerStatusBadge">Pending</span>
       </div>
-      <div>
-        <label for="billDate">Date</label>
-        <input id="billDate" type="date" />
-      </div>
-      <div>
-        <label for="customerName">Customer Name</label>
-        <input id="customerName" type="text" placeholder="Customer / Firm name" />
-      </div>
-      <div>
-        <label for="customerPhone">Customer Phone</label>
-        <div class="phone-row">
-          <input id="customerPhone" type="tel" placeholder="10-digit mobile" />
-          <button class="btn-light" id="btnPickContact" type="button" title="Pick from contacts">Pick</button>
+      <div class="grid-4">
+        <div>
+          <label for="billNo">Bill No.</label>
+          <input id="billNo" type="text" />
+        </div>
+        <div>
+          <label for="billDate">Date</label>
+          <input id="billDate" type="date" />
+        </div>
+        <div>
+          <label for="customerName">Party / Customer Name</label>
+          <input id="customerName" type="text" placeholder="Customer / Firm name" />
+        </div>
+        <div>
+          <label for="customerPhone">Customer Phone</label>
+          <div class="phone-row">
+            <input id="customerPhone" type="tel" placeholder="10-digit mobile" />
+            <button class="btn-light" id="btnPickContact" type="button" title="Pick from contacts">Pick</button>
+          </div>
         </div>
       </div>
     </div>
+
+    <div class="card">
+      <h2 class="card-title">Order Items</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32px;">#</th>
+              <th style="width:155px;">Work</th>
+              <th style="width:140px;">Item</th>
+              <th style="width:92px;">Size</th>
+              <th style="width:116px;">Rate Type</th>
+              <th style="width:82px;">Qty</th>
+              <th style="width:92px;">Rate (₹)</th>
+              <th style="width:100px; text-align:right;">Amount (₹)</th>
+              <th style="width:38px;"></th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.78rem; color:var(--muted); margin:8px 0 0;">
+        Auto rate rules: <strong>Cutting</strong> defaults to Flat Rate; <strong>Manual Numbering</strong> defaults to Per 1,000; other works default to Per Piece. You can change any row's Rate Type manually.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Total Bill Summary</span>
+        <span class="badge b-pending" id="summaryStatusBadge">Pending</span>
+      </div>
+      <div class="totals-box">
+        <div class="summary-stat">
+          <span>Subtotal</span>
+          <strong id="subtotalDisplay">₹0.00</strong>
+        </div>
+        <div>
+          <label for="discountInput">Discount (₹)</label>
+          <input id="discountInput" type="number" min="0" step="0.01" value="0" />
+        </div>
+        <div class="summary-stat">
+          <span>Net Total</span>
+          <strong id="netTotalDisplay">₹0.00</strong>
+        </div>
+        <div>
+          <label for="paidInput">Advance / Paid (₹)</label>
+          <input id="paidInput" type="number" min="0" step="0.01" value="0" />
+        </div>
+        <div class="summary-stat" id="balanceBox">
+          <span>Balance Due</span>
+          <strong id="balanceDisplay">₹0.00</strong>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label for="billNotes">Notes (optional)</label>
+        <input id="billNotes" type="text" placeholder="Delivery note, job detail, etc." />
+      </div>
+      <div class="action-bar">
+        <button class="btn-primary" id="btnSaveBill" type="button">Save Order</button>
+        <button class="btn-whatsapp" id="btnWhatsApp" type="button">Share WhatsApp</button>
+        <button class="btn-light" id="btnPrintPdf" type="button">Print / Save PDF</button>
+        <button class="btn-light" id="btnDownloadPng" type="button">Download PNG</button>
+        <button class="btn-danger" id="btnClearForm" type="button">Clear</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
   </section>
 
-  <section class="card">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th style="width:32px;">#</th>
-            <th style="width:155px;">Work</th>
-            <th style="width:140px;">Item</th>
-            <th style="width:92px;">Size</th>
-            <th style="width:116px;">Rate Type</th>
-            <th style="width:82px;">Qty</th>
-            <th style="width:92px;">Rate (₹)</th>
-            <th style="width:100px; text-align:right;">Amount (₹)</th>
-            <th style="width:38px;"></th>
-          </tr>
-        </thead>
-        <tbody id="rowsBody"></tbody>
-      </table>
+  <!-- TAB 2: RECORDS -->
+  <section id="tabRecords" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">Saved Orders &amp; Collection Tracking</h2>
+      <div class="filter-row">
+        <input id="searchRecords" type="search" placeholder="Search by party, phone, bill no., work, or item..." />
+        <div class="chip-group" id="statusFilters">
+          <button class="chip active" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="paid">Paid</button>
+          <button class="chip" type="button" data-filter="pending">Pending</button>
+          <button class="chip" type="button" data-filter="check">Check Amount</button>
+        </div>
+      </div>
+      <div id="recordsList"></div>
     </div>
-    <p style="font-size:0.78rem; color:var(--muted); margin:8px 0 0;">
-      Auto rate rules: <strong>Cutting</strong> defaults to Flat Rate; <strong>Manual Numbering</strong> defaults to Per 1,000; others default to Per Piece. You can change any row's Rate Type manually.
-    </p>
   </section>
 
-  <section class="card">
-    <div class="totals-box">
-      <div class="summary-stat">
-        <span>Subtotal</span>
-        <strong id="subtotalDisplay">₹0.00</strong>
+  <!-- TAB 3: BACKUP / PIN -->
+  <section id="tabBackup" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">Shop Settings &amp; Privacy Lock</h2>
+      <div class="grid-2">
+        <div>
+          <label for="setShopName">Shop Name</label>
+          <input id="setShopName" type="text" />
+        </div>
+        <div>
+          <label for="setShopPhone">Shop Phone (stored only in this browser)</label>
+          <input id="setShopPhone" type="tel" placeholder="Enter shop phone locally" />
+        </div>
+        <div>
+          <label for="setShopAddress">Shop Address / Tagline</label>
+          <input id="setShopAddress" type="text" placeholder="Optional address line" />
+        </div>
+        <div>
+          <label for="setPin">4-Digit PIN (leave blank to disable)</label>
+          <input id="setPin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 4 digits" />
+        </div>
       </div>
-      <div>
-        <label for="discountInput">Discount (₹)</label>
-        <input id="discountInput" type="number" min="0" step="0.01" value="0" />
+      <div class="action-bar">
+        <button class="btn-primary" id="btnSaveSettings" type="button">Save Settings</button>
       </div>
-      <div class="summary-stat">
-        <span>Net Total</span>
-        <strong id="netTotalDisplay">₹0.00</strong>
-      </div>
-      <div>
-        <label for="paidInput">Advance / Paid (₹)</label>
-        <input id="paidInput" type="number" min="0" step="0.01" value="0" />
-      </div>
-      <div class="summary-stat due">
-        <span>Balance Due</span>
-        <strong id="balanceDisplay">₹0.00</strong>
-      </div>
+      <div class="status-msg" id="settingsMsg"></div>
     </div>
-    <div style="margin-top:10px;">
-      <label for="billNotes">Notes (optional)</label>
-      <input id="billNotes" type="text" placeholder="Delivery note, job detail, etc." />
+
+    <div class="card">
+      <h2 class="card-title">Local Data Backup</h2>
+      <p style="font-size:0.84rem; color:var(--muted); margin:0 0 10px;">
+        All orders and shop details are stored locally in this browser's <code>localStorage</code>. Export a JSON backup regularly before clearing browser data or switching phones.
+      </p>
+      <div class="action-bar" style="margin-top:0;">
+        <button class="btn-primary" id="btnExportBackup" type="button">Export JSON Backup</button>
+        <button class="btn-light" id="btnImportTrigger" type="button">Import JSON Backup</button>
+        <input id="importFileInput" type="file" accept=".json,application/json" style="display:none;" />
+      </div>
+      <div class="status-msg" id="backupMsg"></div>
     </div>
-    <div class="action-bar">
-      <button class="btn-primary" id="btnSaveBill" type="button">Save Bill</button>
-      <button class="btn-whatsapp" id="btnWhatsApp" type="button">Share WhatsApp</button>
-      <button class="btn-accent" id="btnPrintPdf" type="button">Print / Save PDF</button>
-      <button class="btn-light" id="btnDownloadPng" type="button">Download PNG</button>
-      <button class="btn-danger" id="btnClearForm" type="button">Clear</button>
-    </div>
-    <div class="status-msg" id="statusMsg"></div>
   </section>
 </main>
 
 <div id="printArea"></div>
 
-<!-- History Modal -->
-<div class="modal-backdrop" id="historyModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>Saved Bills History</h2>
-      <button class="btn-light" type="button" data-close="historyModal">Close</button>
-    </div>
-    <div id="historyList"></div>
-  </div>
-</div>
-
-<!-- Settings / Backup Modal -->
-<div class="modal-backdrop" id="settingsModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>Shop Settings &amp; Local Backup</h2>
-      <button class="btn-light" type="button" data-close="settingsModal">Close</button>
-    </div>
-    <div class="grid-2">
-      <div>
-        <label for="setShopName">Shop Name</label>
-        <input id="setShopName" type="text" />
-      </div>
-      <div>
-        <label for="setShopPhone">Shop Phone (stored only in this browser)</label>
-        <input id="setShopPhone" type="tel" placeholder="Enter shop phone locally" />
-      </div>
-      <div>
-        <label for="setShopAddress">Shop Address / Tagline</label>
-        <input id="setShopAddress" type="text" placeholder="Optional address line" />
-      </div>
-      <div>
-        <label for="setPin">4-Digit PIN (leave blank to disable)</label>
-        <input id="setPin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 4 digits" />
-      </div>
-    </div>
-    <div class="action-bar">
-      <button class="btn-primary" id="btnSaveSettings" type="button">Save Settings</button>
-      <button class="btn-accent" id="btnExportBackup" type="button">Export JSON Backup</button>
-      <button class="btn-light" id="btnImportTrigger" type="button">Import JSON Backup</button>
-      <input id="importFileInput" type="file" accept=".json,application/json" style="display:none;" />
-    </div>
-    <p style="font-size:0.78rem; color:var(--muted); margin-top:10px;">
-      All bills, shop details, and settings stay in this browser's <code>localStorage</code>. Export a JSON backup regularly before clearing browser data.
-    </p>
-  </div>
-</div>
-
 <!-- PIN Modal -->
 <div class="modal-backdrop" id="pinModal">
-  <div class="modal" style="max-width:340px;">
+  <div class="modal">
     <div class="modal-header">
       <h2>Enter 4-Digit PIN</h2>
-      <button class="btn-light" type="button" data-close="pinModal">Cancel</button>
+      <button class="btn-light" type="button" id="btnPinCancel">Cancel</button>
     </div>
     <input id="pinPromptInput" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" />
     <div class="action-bar">
       <button class="btn-primary" id="btnVerifyPin" type="button" style="width:100%;">Unlock</button>
     </div>
-    <div class="status-msg" id="pinError" style="color:var(--danger);"></div>
+    <div class="status-msg" id="pinError" style="color:var(--check-ink);"></div>
   </div>
 </div>
 
@@ -355,7 +516,7 @@
 (() => {
   "use strict";
 
-  // Updated dropdown lists
+  // Updated Work & Item lists
   const WORKS = ["Cutting", "Printing", "Manual Numbering", "Binding", "All"];
   const ITEMS = ["Bill Book", "Voucher Book", "Challan Book", "Pad", "Underboard", "Spring Dala", "Ledger"];
   const SIZES = ["1/2", "1/3", "1/4", "1/5", "1/6", "1/8", "1/10", "1/12", "1/16", "A4", "A5", "Legal", "Custom"];
@@ -365,7 +526,7 @@
     { value: "flat", label: "Flat Rate" }
   ];
 
-  // Maps old labels when loading historical bills into the editor
+  // Maps legacy labels when editing previously saved orders
   const LEGACY_WORK_MAP = {
     "Bookbinding": "Binding",
     "Book Binding": "Binding"
@@ -384,6 +545,7 @@
   let editingBillId = null;
   let pinUnlocked = false;
   let pendingPinAction = null;
+  let activeFilter = "all";
 
   const $ = (id) => document.getElementById(id);
 
@@ -394,6 +556,10 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function round2(n) {
+    return Math.round((Number(n) || 0) * 100) / 100;
   }
 
   function formatMoney(n) {
@@ -481,6 +647,22 @@
     return qty * rate;
   }
 
+  function getPaymentStatus(subtotal, discount, paid, activeItems) {
+    const hasNegative = (activeItems || []).some(
+      (r) => (parseFloat(r.qty) || 0) < 0 || (parseFloat(r.rate) || 0) < 0
+    );
+    const netRaw = round2(subtotal - discount);
+    const balanceRaw = round2(netRaw - paid);
+
+    if (hasNegative || discount > subtotal + 0.009 || paid > Math.max(0, netRaw) + 0.009) {
+      return { key: "check", label: "Check Amount", cls: "b-check" };
+    }
+    if (netRaw > 0 && Math.abs(balanceRaw) <= 0.009) {
+      return { key: "paid", label: "Paid", cls: "b-paid" };
+    }
+    return { key: "pending", label: "Pending", cls: "b-pending" };
+  }
+
   function buildOptions(list, selected, placeholder) {
     const opts = [`<option value="">${escapeHtml(placeholder)}</option>`];
     const hasSelected = !selected || list.includes(selected);
@@ -497,7 +679,7 @@
     const tbody = $("rowsBody");
     tbody.innerHTML = rows.map((r, i) => {
       const amt = calcRowAmount(r);
-      const modeOpts = MODES.map(m =>
+      const modeOpts = MODES.map((m) =>
         `<option value="${m.value}" ${r.mode === m.value ? "selected" : ""}>${m.label}</option>`
       ).join("");
       const qtyPlaceholder = r.mode === "flat" ? 'placeholder="—"' : 'placeholder="0"';
@@ -518,6 +700,19 @@
     updateTotals();
   }
 
+  function getActiveRows() {
+    return rows.filter((r) => {
+      const qty = parseFloat(r.qty) || 0;
+      const rate = parseFloat(r.rate) || 0;
+      return r.work || r.item || qty !== 0 || rate !== 0;
+    }).map((r) => ({ ...r, amount: calcRowAmount(r) }));
+  }
+
+  function applyBadge(el, status) {
+    el.className = `badge ${status.cls}`;
+    el.textContent = status.label;
+  }
+
   function updateTotals() {
     let subtotal = 0;
     rows.forEach((r, i) => {
@@ -528,27 +723,37 @@
     });
     const discount = Math.max(0, parseFloat($("discountInput").value) || 0);
     const paid = Math.max(0, parseFloat($("paidInput").value) || 0);
-    const netTotal = Math.max(0, subtotal - discount);
-    const balance = netTotal - paid;
+    const netTotal = Math.max(0, round2(subtotal - discount));
+    const balance = round2(netTotal - paid);
+    const status = getPaymentStatus(subtotal, discount, paid, getActiveRows());
 
     $("subtotalDisplay").textContent = "₹" + formatMoney(subtotal);
     $("netTotalDisplay").textContent = "₹" + formatMoney(netTotal);
     $("balanceDisplay").textContent = "₹" + formatMoney(balance);
-    return { subtotal, discount, netTotal, paid, balance };
+
+    applyBadge($("headerStatusBadge"), status);
+    applyBadge($("summaryStatusBadge"), status);
+
+    const box = $("balanceBox");
+    if (status.key === "paid") {
+      box.style.background = "var(--paid-bg)";
+      box.style.borderColor = "#b7e4c7";
+    } else if (status.key === "check") {
+      box.style.background = "var(--check-bg)";
+      box.style.borderColor = "#f5c2c2";
+    } else {
+      box.style.background = "var(--pending-bg)";
+      box.style.borderColor = "#f5ddb0";
+    }
+
+    return { subtotal, discount, netTotal, paid, balance, status: status.key };
   }
 
-  function getActiveRows() {
-    return rows.filter(r => {
-      const qty = parseFloat(r.qty) || 0;
-      const rate = parseFloat(r.rate) || 0;
-      return r.work || r.item || qty > 0 || rate > 0;
-    }).map(r => ({ ...r, amount: calcRowAmount(r) }));
-  }
-
-  function showStatus(msg) {
-    $("statusMsg").textContent = msg;
+  function showStatus(elId, msg) {
+    const el = $(elId);
+    el.textContent = msg;
     setTimeout(() => {
-      if ($("statusMsg").textContent === msg) $("statusMsg").textContent = "";
+      if (el.textContent === msg) el.textContent = "";
     }, 3500);
   }
 
@@ -578,6 +783,33 @@
     setTimeout(() => $("pinPromptInput").focus(), 60);
   }
 
+  function switchTab(tabId) {
+    const activate = () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === tabId);
+      });
+      if (tabId === "tabRecords") renderRecords();
+      if (tabId === "tabBackup") loadSettingsFields();
+    };
+
+    if (tabId === "tabRecords" || tabId === "tabBackup") {
+      requirePin(activate);
+    } else {
+      activate();
+    }
+  }
+
+  function loadSettingsFields() {
+    const s = getSettings();
+    $("setShopName").value = s.shopName;
+    $("setShopPhone").value = s.shopPhone;
+    $("setShopAddress").value = s.shopAddress;
+    $("setPin").value = s.pin;
+  }
+
   function buildBillObject() {
     const totals = updateTotals();
     return {
@@ -596,11 +828,11 @@
   function saveCurrentBill() {
     const bill = buildBillObject();
     if (bill.items.length === 0) {
-      showStatus("Add at least one row before saving.");
+      showStatus("statusMsg", "Add at least one row before saving.");
       return;
     }
     const bills = getBills();
-    const idx = bills.findIndex(b => b.id === bill.id);
+    const idx = bills.findIndex((b) => b.id === bill.id);
     if (idx >= 0) {
       bills[idx] = bill;
     } else {
@@ -609,7 +841,7 @@
     }
     saveBills(bills);
     editingBillId = bill.id;
-    showStatus(`Saved bill ${bill.billNo}.`);
+    showStatus("statusMsg", `Saved order ${bill.billNo}.`);
   }
 
   function modeShortLabel(mode) {
@@ -622,7 +854,7 @@
     const s = getSettings();
     const bill = buildBillObject();
     if (bill.items.length === 0) {
-      showStatus("Add at least one row first.");
+      showStatus("statusMsg", "Add at least one row first.");
       return;
     }
     const lines = [
@@ -631,7 +863,7 @@
       s.shopPhone ? `Ph: ${s.shopPhone}` : null,
       `————————————`,
       `Bill No: ${bill.billNo} | Date: ${bill.date}`,
-      bill.customerName ? `Customer: ${bill.customerName}` : null,
+      bill.customerName ? `Party: ${bill.customerName}` : null,
       `————————————`
     ].filter(Boolean);
 
@@ -675,9 +907,9 @@
     `).join("");
 
     return `
-      <div style="display:flex; justify-content:space-between; border-bottom:2px solid #000; padding-bottom:8px; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f4c5c; padding-bottom:8px; margin-bottom:12px;">
         <div>
-          <h2 style="margin:0;">${escapeHtml(s.shopName || "Debnath Enterprise")}</h2>
+          <h2 style="margin:0; color:#0f4c5c;">${escapeHtml(s.shopName || "Debnath Enterprise")}</h2>
           ${s.shopAddress ? `<div>${escapeHtml(s.shopAddress)}</div>` : ""}
           ${s.shopPhone ? `<div>Ph: ${escapeHtml(s.shopPhone)}</div>` : ""}
         </div>
@@ -687,7 +919,7 @@
         </div>
       </div>
       <div style="margin-bottom:12px;">
-        <strong>Customer:</strong> ${escapeHtml(bill.customerName || "—")}
+        <strong>Party:</strong> ${escapeHtml(bill.customerName || "—")}
         ${bill.customerPhone ? ` &nbsp;|&nbsp; <strong>Phone:</strong> ${escapeHtml(bill.customerPhone)}` : ""}
       </div>
       <table>
@@ -715,7 +947,7 @@
   function printPdf() {
     const bill = buildBillObject();
     if (bill.items.length === 0) {
-      showStatus("Add at least one row before printing.");
+      showStatus("statusMsg", "Add at least one row before printing.");
       return;
     }
     $("printArea").innerHTML = buildPrintHtml();
@@ -726,7 +958,7 @@
     const s = getSettings();
     const bill = buildBillObject();
     if (bill.items.length === 0) {
-      showStatus("Add at least one row before downloading PNG.");
+      showStatus("statusMsg", "Add at least one row before downloading PNG.");
       return;
     }
     const W = 900;
@@ -739,11 +971,11 @@
 
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = "#cbd5e1";
+    ctx.strokeStyle = "#d5e0e6";
     ctx.lineWidth = 2;
     ctx.strokeRect(18, 18, W - 36, H - 36);
 
-    ctx.fillStyle = "#1e3a8a";
+    ctx.fillStyle = "#0f4c5c";
     ctx.fillRect(18, 18, W - 36, 78);
 
     ctx.fillStyle = "#ffffff";
@@ -760,14 +992,14 @@
     ctx.fillText(`Date: ${bill.date}`, W - 38, 78);
 
     ctx.textAlign = "left";
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = "#12212b";
     ctx.font = "bold 16px sans-serif";
-    ctx.fillText(`Customer: ${bill.customerName || "—"} ${bill.customerPhone ? "(" + bill.customerPhone + ")" : ""}`, 38, 128);
+    ctx.fillText(`Party: ${bill.customerName || "—"} ${bill.customerPhone ? "(" + bill.customerPhone + ")" : ""}`, 38, 128);
 
     let y = 152;
-    ctx.fillStyle = "#e2e8f0";
+    ctx.fillStyle = "#eaf0f4";
     ctx.fillRect(36, y, W - 72, 34);
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = "#12212b";
     ctx.font = "bold 14px sans-serif";
     ctx.fillText("#", 46, y + 22);
     ctx.fillText("Work", 78, y + 22);
@@ -781,10 +1013,10 @@
     y += 34;
     ctx.font = "14px sans-serif";
     bill.items.forEach((it, idx) => {
-      ctx.strokeStyle = "#cbd5e1";
+      ctx.strokeStyle = "#d5e0e6";
       ctx.lineWidth = 1;
       ctx.strokeRect(36, y, W - 72, rowH);
-      ctx.fillStyle = "#0f172a";
+      ctx.fillStyle = "#12212b";
       ctx.textAlign = "left";
       ctx.fillText(String(idx + 1), 46, y + 24);
       ctx.fillText((it.work || "—").slice(0, 20), 78, y + 24);
@@ -810,12 +1042,12 @@
     if (bill.paid > 0) {
       ctx.fillText(`Paid: ₹${formatMoney(bill.paid)}`, W - 46, y); y += 26;
     }
-    ctx.fillStyle = "#b91c1c";
+    ctx.fillStyle = bill.status === "paid" ? "#11643c" : (bill.status === "check" ? "#991b1b" : "#8a5300");
     ctx.font = "bold 18px sans-serif";
     ctx.fillText(`Balance Due: ₹${formatMoney(bill.balance)}`, W - 46, y);
 
     if (bill.notes) {
-      ctx.fillStyle = "#334155";
+      ctx.fillStyle = "#526673";
       ctx.textAlign = "left";
       ctx.font = "14px sans-serif";
       ctx.fillText(`Note: ${bill.notes.slice(0, 95)}`, 38, y + 28);
@@ -825,28 +1057,51 @@
     link.download = `${bill.billNo.replace(/[^a-zA-Z0-9_-]/g, "_")}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
-    showStatus("PNG downloaded.");
+    showStatus("statusMsg", "PNG downloaded.");
   }
 
-  function renderHistory() {
+  function renderRecords() {
+    const q = ($("searchRecords").value || "").trim().toLowerCase();
     const bills = getBills();
-    const list = $("historyList");
-    if (bills.length === 0) {
-      list.innerHTML = `<p style="color:var(--muted);">No saved bills yet.</p>`;
+    const filtered = bills.filter((b) => {
+      const status = getPaymentStatus(b.subtotal || 0, b.discount || 0, b.paid || 0, b.items || []);
+      if (activeFilter !== "all" && status.key !== activeFilter) return false;
+      if (!q) return true;
+      const itemText = (b.items || []).map((it) => `${it.work || ""} ${it.item || ""} ${it.size || ""}`).join(" ");
+      const hay = `${b.billNo || ""} ${b.customerName || ""} ${b.customerPhone || ""} ${b.date || ""} ${itemText}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    const list = $("recordsList");
+    if (filtered.length === 0) {
+      list.innerHTML = `<p style="color:var(--muted); margin:6px 0;">No matching orders found.</p>`;
       return;
     }
-    list.innerHTML = bills.map(b => `
-      <div class="history-item">
-        <div>
-          <strong>${escapeHtml(b.billNo)}</strong> — ${escapeHtml(b.customerName || "Walk-in")}<br />
-          <small style="color:var(--muted);">${escapeHtml(b.date)} • Net: ₹${formatMoney(b.netTotal)} • Due: ₹${formatMoney(b.balance)}</small>
+
+    list.innerHTML = filtered.map((b) => {
+      const status = getPaymentStatus(b.subtotal || 0, b.discount || 0, b.paid || 0, b.items || []);
+      return `
+        <div class="record-card">
+          <div>
+            <div>
+              <strong>${escapeHtml(b.billNo)}</strong> — ${escapeHtml(b.customerName || "Walk-in")}
+              &nbsp;<span class="badge ${status.cls}">${escapeHtml(status.label)}</span>
+            </div>
+            <div class="record-meta">
+              ${escapeHtml(b.date)}
+              ${b.customerPhone ? ` • ${escapeHtml(b.customerPhone)}` : ""}
+              • Net: ₹${formatMoney(b.netTotal)}
+              • Paid: ₹${formatMoney(b.paid)}
+              • Due: ₹${formatMoney(b.balance)}
+            </div>
+          </div>
+          <div class="record-actions">
+            <button class="btn-primary" type="button" data-load-id="${escapeHtml(b.id)}">Load</button>
+            <button class="btn-danger" type="button" data-del-id="${escapeHtml(b.id)}">Delete</button>
+          </div>
         </div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn-primary" type="button" data-load-id="${escapeHtml(b.id)}">Load</button>
-          <button class="btn-danger" type="button" data-del-id="${escapeHtml(b.id)}">Delete</button>
-        </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   function loadBillIntoEditor(bill) {
@@ -873,10 +1128,16 @@
       };
     });
     renderRows();
-    $("historyModal").classList.remove("open");
-    showStatus(`Loaded bill ${bill.billNo}.`);
+    switchTab("tabNew");
+    showStatus("statusMsg", `Loaded order ${bill.billNo}.`);
   }
 
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // Rows delegation (keeps mobile keyboard focus stable)
   $("rowsBody").addEventListener("change", (e) => {
     const tr = e.target.closest("tr");
     if (!tr) return;
@@ -921,14 +1182,18 @@
   $("btnWhatsApp").addEventListener("click", shareWhatsApp);
   $("btnPrintPdf").addEventListener("click", printPdf);
   $("btnDownloadPng").addEventListener("click", downloadPng);
-  $("btnNewBill").addEventListener("click", () => { resetForm(true); showStatus("New bill ready."); });
+  $("btnNewBill").addEventListener("click", () => {
+    resetForm(true);
+    switchTab("tabNew");
+    showStatus("statusMsg", "New order ready.");
+  });
   $("btnClearForm").addEventListener("click", () => {
     if (confirm("Clear current form entries?")) resetForm(false);
   });
 
   $("btnPickContact").addEventListener("click", async () => {
     if (!("contacts" in navigator && "ContactsManager" in window)) {
-      showStatus("Contact Picker is supported on Android Chrome only; type the number manually.");
+      showStatus("statusMsg", "Contact Picker is supported on Android Chrome only; type the number manually.");
       return;
     }
     try {
@@ -938,40 +1203,34 @@
         if (picked[0].tel?.[0]) $("customerPhone").value = picked[0].tel[0];
       }
     } catch {
-      showStatus("Contact selection cancelled.");
+      showStatus("statusMsg", "Contact selection cancelled.");
     }
   });
 
-  $("btnHistory").addEventListener("click", () => {
-    requirePin(() => {
-      renderHistory();
-      $("historyModal").classList.add("open");
+  // Records search / filter / actions
+  $("searchRecords").addEventListener("input", renderRecords);
+  $("statusFilters").addEventListener("click", (e) => {
+    if (!e.target.classList.contains("chip")) return;
+    activeFilter = e.target.dataset.filter;
+    document.querySelectorAll("#statusFilters .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.filter === activeFilter);
     });
+    renderRecords();
   });
 
-  $("historyList").addEventListener("click", (e) => {
+  $("recordsList").addEventListener("click", (e) => {
     const loadId = e.target.dataset.loadId;
     const delId = e.target.dataset.delId;
     if (loadId) {
-      const bill = getBills().find(b => b.id === loadId);
+      const bill = getBills().find((b) => b.id === loadId);
       if (bill) loadBillIntoEditor(bill);
-    } else if (delId && confirm("Delete this saved bill permanently?")) {
-      saveBills(getBills().filter(b => b.id !== delId));
-      renderHistory();
+    } else if (delId && confirm("Delete this saved order permanently?")) {
+      saveBills(getBills().filter((b) => b.id !== delId));
+      renderRecords();
     }
   });
 
-  $("btnSettings").addEventListener("click", () => {
-    requirePin(() => {
-      const s = getSettings();
-      $("setShopName").value = s.shopName;
-      $("setShopPhone").value = s.shopPhone;
-      $("setShopAddress").value = s.shopAddress;
-      $("setPin").value = s.pin;
-      $("settingsModal").classList.add("open");
-    });
-  });
-
+  // Settings & Backup
   $("btnSaveSettings").addEventListener("click", () => {
     const pinVal = $("setPin").value.trim();
     if (pinVal && !/^\d{4}$/.test(pinVal)) {
@@ -985,8 +1244,7 @@
       pin: pinVal
     });
     pinUnlocked = true;
-    $("settingsModal").classList.remove("open");
-    showStatus("Settings saved locally.");
+    showStatus("settingsMsg", "Settings saved locally.");
   });
 
   $("btnExportBackup").addEventListener("click", () => {
@@ -1002,6 +1260,7 @@
     a.download = `debnath_backup_${todayISO()}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
+    showStatus("backupMsg", "Backup JSON exported.");
   });
 
   $("btnImportTrigger").addEventListener("click", () => $("importFileInput").click());
@@ -1015,8 +1274,8 @@
         if (Array.isArray(parsed.bills)) saveBills(parsed.bills);
         if (parsed.settings && typeof parsed.settings === "object") saveSettingsObj(parsed.settings);
         if (parsed.counter) localStorage.setItem(STORAGE_COUNTER, String(parsed.counter));
-        showStatus("Backup imported successfully.");
-        $("settingsModal").classList.remove("open");
+        loadSettingsFields();
+        showStatus("backupMsg", "Backup imported successfully.");
       } catch {
         alert("Invalid backup JSON file.");
       }
@@ -1025,6 +1284,7 @@
     reader.readAsText(file);
   });
 
+  // PIN verification
   $("btnVerifyPin").addEventListener("click", () => {
     const s = getSettings();
     if ($("pinPromptInput").value.trim() === s.pin) {
@@ -1039,9 +1299,9 @@
       $("pinError").textContent = "Wrong PIN. Try again.";
     }
   });
-
-  document.querySelectorAll("[data-close]").forEach(btn => {
-    btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open"));
+  $("btnPinCancel").addEventListener("click", () => {
+    pendingPinAction = null;
+    $("pinModal").classList.remove("open");
   });
 
   if ("serviceWorker" in navigator) {
