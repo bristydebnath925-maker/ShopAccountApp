@@ -1,1532 +1,1059 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0f4c5c">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Debnath Enterprise">
-  <title>Debnath Enterprise</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="apple-touch-icon" href="./icon.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debnath Enterprise — Billing</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#1e3a8a" />
   <style>
-    :root{--bg:#f3f6f8;--card:#fff;--alt:#eef3f5;--ink:#12212b;--muted:#526572;--line:#cbd8e0;--pri:#0f4c5c;--pri2:#09333e;--soft:#e0f0f4;--ok-bg:#e3f6eb;--ok-ink:#11643c;--wn-bg:#fff4df;--wn-ink:#8a5300;--er-bg:#fde8e8;--er-ink:#991b1b;--wa:#1d7f46;--wa-soft:#e6f6ec;--r:14px;--sh:0 2px 10px rgba(18,33,43,.08)}
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35;padding-bottom:36px}
-    .shell{max-width:700px;margin:0 auto}
-    header{background:var(--pri);color:#fff;padding:15px 12px 16px;border-radius:0 0 18px 18px;box-shadow:var(--sh)}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
-    .title-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-    .top h1{margin:0;font-size:1.16rem}.top p{margin:2px 0 0;font-size:.75rem;opacity:.86}
-    .ver-badge{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.42);color:#fff;font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.03em}
-    .hdr-acts{display:flex;gap:6px;flex-shrink:0}
-    .hdr-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:7px 10px;font-size:.79rem;font-weight:700;cursor:pointer}
-    .hdr-btn.wa{background:var(--wa);border-color:rgba(255,255,255,.35)}
-    .sums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-    .sum{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:8px 5px;text-align:center}
-    .sum .l{font-size:.66rem;text-transform:uppercase;opacity:.88}.sum .v{font-size:.98rem;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.sum .s{font-size:.65rem;opacity:.85}
-    nav{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:9px 8px 7px}
-    .tab{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:11px;padding:9px 4px;font-size:.85rem;font-weight:700;cursor:pointer}
-    .tab.active{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:var(--sh)}
-    main{padding:3px 8px 16px}.panel{display:none}.panel.active{display:block}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 10px;box-shadow:var(--sh);margin-bottom:12px}
-    .card h2{margin:0 0 10px;font-size:1.02rem}
-    .f{margin-bottom:10px}.f label,.fl{display:block;font-size:.81rem;font-weight:700;margin-bottom:4px}.h{font-weight:400;color:var(--muted);font-size:.73rem}
-    input,select,textarea{width:100%;padding:9px 10px;font-size:.93rem;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-family:inherit}
-    select{cursor:pointer}
-    textarea{resize:vertical;line-height:1.45}
-    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 2px rgba(15,76,92,.14)}
-    .phone-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:6px}
-    .btn-pick{background:var(--soft);color:var(--pri2);border:1.5px solid #b5d5df}
-    .wa-hint{font-size:.74rem;color:var(--muted);margin-top:4px;min-height:15px}.wa-hint.ok{color:var(--ok-ink);font-weight:700}.wa-hint.err{color:var(--er-ink);font-weight:600}
-    .wa-pill{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:4px 9px;border-radius:999px;background:var(--wa-soft);color:var(--ok-ink);border:1px solid #b5e4c8;font-size:.78rem;font-weight:700;text-decoration:none}
-    .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .party-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-    .pchip{border:1px solid #b5e4c8;background:var(--wa-soft);color:var(--ok-ink);border-radius:999px;padding:5px 10px;font-size:.77rem;font-weight:700;cursor:pointer}
-
-    /* Paper Bill Book Sheet */
-    .bb-wrap{border:1.5px solid var(--pri);border-radius:11px;overflow:hidden;background:#fff;margin:12px 0 8px}
-    .bb-titlebar{background:var(--pri);color:#fff;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.02em}
-    .bb-titlebar .bb-count{background:rgba(255,255,255,.2);padding:2px 7px;border-radius:999px;font-size:.7rem;font-weight:700}
-    .bb-colhdr{display:flex;align-items:center;background:var(--soft);color:var(--pri2);font-size:.69rem;font-weight:800;text-transform:uppercase;border-bottom:1.5px solid var(--pri)}
-    .bb-colhdr .ch-sl{width:26px;flex-shrink:0;text-align:center;padding:5px 0;border-right:1px solid #b5d5df}
-    .bb-colhdr .ch-body{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;padding:5px 7px;gap:6px}
-    .bb-colhdr .ch-right{white-space:nowrap}
-
-    .bb-row{display:flex;align-items:stretch;border-bottom:1px solid #d7e2e8;background:#fff}
-    .bb-row:nth-child(even){background:#f5f9fb}
-    .bb-row.has-val{background:#eef7fa}
-    .bb-row.has-err{background:#fff1f1}
-    .bb-sl{width:26px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;color:var(--pri2);border-right:1px solid #d7e2e8;background:rgba(15,76,92,.04);font-variant-numeric:tabular-nums}
-    .bb-row.has-val .bb-sl{background:var(--soft);color:var(--pri)}
-    .bb-row.has-err .bb-sl{background:var(--er-bg);color:var(--er-ink)}
-    .bb-cell{flex:1;min-width:0;padding:5px 5px}
-    .bb-line1{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.72fr) minmax(0,1.25fr);gap:4px}
-    .bb-line1 select,.bb-custom{padding:5px 4px;font-size:.78rem;border:1px solid #c3d2db;border-radius:6px;background:#fff;height:30px;min-width:0}
-    .bb-custom{margin-top:4px;padding:5px 7px;font-size:.82rem}
-    .bb-line2{display:flex;align-items:center;gap:4px;margin-top:4px}
-    .bb-qty{width:58px;flex-shrink:0;padding:5px 5px;font-size:.84rem;border:1px solid #c3d2db;border-radius:6px;height:30px;text-align:center;font-variant-numeric:tabular-nums}
-    .bb-qty-dash{width:58px;flex-shrink:0;height:30px;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700;color:var(--muted);background:#edf2f5;border:1px dashed #c3d2db;border-radius:6px}
-    .bb-unit{width:54px;flex-shrink:0;padding:4px 2px;font-size:.74rem;font-weight:700;border:1px solid #c3d2db;border-radius:6px;background:#f8fbfc;height:30px;color:var(--pri2)}
-    .bb-rate{width:66px;flex-shrink:0;padding:5px 5px;font-size:.84rem;border:1px solid #c3d2db;border-radius:6px;height:30px;text-align:right;font-variant-numeric:tabular-nums}
-    .bb-amt{flex:1;min-width:48px;text-align:right;font-size:.85rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .bb-row.has-val .bb-amt{color:var(--pri)}
-    .bb-row.has-err .bb-amt{color:var(--er-ink);font-size:.76rem}
-    .bb-del{width:22px;height:24px;flex-shrink:0;border:1px solid #e7b8b8;background:#fff4f4;color:var(--er-ink);border-radius:5px;padding:0;font-size:.88rem;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-    .bb-hint{font-size:.71rem;font-weight:600;margin-top:3px;padding:2px 6px;border-radius:5px;background:#eef3f5;color:var(--muted)}
-    .bb-hint.ok{background:var(--soft);color:var(--pri2)}
-    .bb-hint.err{background:var(--er-bg);color:var(--er-ink)}
-
-    /* Add more rows strip inside/below book */
-    .bb-addbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px;background:#f3f7f9;border-bottom:1.5px solid var(--pri)}
-    .bb-addbtn{border:1.5px dashed var(--pri);background:#fff;color:var(--pri2);border-radius:8px;padding:7px 4px;font-size:.78rem;font-weight:800;cursor:pointer}
-    .bb-addbtn:active{background:var(--soft)}
-
-    /* Attached Bill Total Footer */
-    .bb-foot{background:var(--alt);padding:9px 10px}
-    .bb-fline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-variant-numeric:tabular-nums}
-    .bb-fline:last-child{margin-bottom:0}
-    .bb-ftotal{font-size:1.08rem;font-weight:900;color:var(--ink)}
-    .bb-paid-wrap{display:flex;align-items:center;gap:6px}
-    .bb-paid-wrap input{width:118px;padding:6px 8px;text-align:right;font-weight:800;font-size:.95rem;border-color:#9bb6c2;height:34px}
-    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:800;white-space:nowrap}
-    .b-paid{background:var(--ok-bg);color:var(--ok-ink)}.b-pending{background:var(--wn-bg);color:var(--wn-ink)}.b-check{background:var(--er-bg);color:var(--er-ink)}
-
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px 14px;border:none;border-radius:10px;font-size:.94rem;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
-    .btn-p{background:var(--pri);color:#fff}.btn-p:active{background:var(--pri2)}.btn-wa{background:var(--wa);color:#fff}
-    .btn-s{background:var(--alt);color:var(--ink);border:1.5px solid var(--line)}.btn-d{background:var(--er-bg);color:var(--er-ink);border:1.5px solid #f4bebe}
-    .btn-sm{width:auto;padding:8px 11px;font-size:.8rem;border-radius:8px}
-    .btn-bill{background:var(--soft);color:var(--pri2);border:1px solid #b5d5df}.btn-pay{background:var(--ok-bg);color:var(--ok-ink);border:1px solid #b5e4c8}
-    .brow{display:flex;gap:8px;flex-wrap:wrap}.brow>.btn{flex:1 1 125px}
-    .edit-bar{display:none;background:var(--wn-bg);color:var(--wn-ink);border:1px solid #f0cf89;padding:8px 10px;border-radius:9px;font-size:.83rem;font-weight:700;margin-bottom:10px;justify-content:space-between;align-items:center;gap:8px}.edit-bar.on{display:flex}
-    .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.pill{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer}.pill.active{background:var(--pri);color:#fff;border-color:var(--pri)}
-    .ord{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--sh);margin-bottom:10px}
-    .ord-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.ord-top h3{margin:0;font-size:1.02rem;overflow-wrap:anywhere}
-    .btag{font-size:.7rem;font-weight:800;color:var(--pri);background:var(--soft);padding:2px 7px;border-radius:6px;margin-left:5px;vertical-align:middle}
-    .meta{margin-top:3px;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
-    .ord-items{margin:8px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f9fbfc}
-    .ord-item-line{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:6px 9px;font-size:.8rem;border-top:1px solid var(--line)}
-    .ord-item-line:first-child{border-top:none}
-    .oi-sub{font-size:.73rem;color:var(--muted);font-variant-numeric:tabular-nums}
-    .oi-amt{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-    .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--alt);border-radius:9px;padding:8px 6px;margin:9px 0;text-align:center;font-variant-numeric:tabular-nums}
-    .nums .nl{font-size:.66rem;color:var(--muted);text-transform:uppercase}.nums .nv{font-size:.92rem;font-weight:800;overflow-wrap:anywhere}
-    .onote{font-size:.8rem;color:var(--muted);margin:0 0 9px;padding:6px 9px;background:#f8fafb;border-left:3px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
-    .acts{display:flex;gap:7px;flex-wrap:wrap}.note{font-size:.81rem;color:var(--muted);margin:0 0 10px}
-    .empty{text-align:center;padding:28px 14px;color:var(--muted);background:#fff;border:1.5px dashed var(--line);border-radius:var(--r)}
-    .hide{display:none!important}
-    .modal{display:none;position:fixed;inset:0;background:rgba(10,22,30,.58);z-index:60;padding:12px;align-items:center;justify-content:center}.modal.open{display:flex}
-    .mbox{width:100%;max-width:440px;max-height:calc(100vh - 24px);overflow-y:auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
-    .mbox h3{margin:0 0 6px;font-size:1.06rem}
-    .bill-img{display:block;width:100%;border:1px solid var(--line);border-radius:10px;margin:8px 0 10px;background:#fff}
-    .lock{display:none;position:fixed;inset:0;z-index:100;background:var(--pri);padding:20px;align-items:center;justify-content:center}.lock.open{display:flex}
-    .lbox{width:100%;max-width:340px;background:#fff;color:var(--ink);border-radius:16px;padding:20px;text-align:center}.lerr{color:var(--er-ink);font-size:.84rem;min-height:20px;margin:7px 0 9px;font-weight:700}
-    .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(90px);background:#12212b;color:#fff;padding:10px 16px;border-radius:999px;font-size:.86rem;font-weight:600;z-index:90;opacity:0;transition:.2s;max-width:calc(100vw - 24px);text-align:center;pointer-events:none}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.err{background:var(--er-ink)}
-    #printArea{display:none}
-    @media(max-width:355px){
-      .bb-qty,.bb-qty-dash{width:48px}
-      .bb-unit{width:46px;font-size:.7rem}
-      .bb-rate{width:56px}
-      .bb-line2{gap:3px}
-      .sum .v{font-size:.88rem}
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #0f766e;
+      --danger: #b91c1c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
     }
-    @media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;text-align:center}#printArea img{max-width:100%;height:auto}}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 32px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header small { display: block; opacity: 0.85; font-size: 0.78rem; }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .container { max-width: 1120px; margin: 14px auto; padding: 0 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 10px;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
+    .phone-row { display: flex; gap: 6px; }
+    .phone-row input { flex: 1; }
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-whatsapp { background: #15803d; color: #fff; }
+    .btn-light { background: #e2e8f0; color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-header { background: rgba(255,255,255,0.16); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.86rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 5px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #e2e8f0; font-weight: 700; font-size: 0.8rem; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td input, td select { padding: 6px; font-size: 0.85rem; min-width: 72px; }
+    .row-amt { font-weight: 700; white-space: nowrap; }
+    .totals-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .summary-stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .summary-stat span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .summary-stat strong { font-size: 1.08rem; }
+    .summary-stat.due { background: #fef2f2; border-color: #fecaca; }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .status-msg { font-size: 0.82rem; color: var(--accent); margin-top: 6px; min-height: 18px; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.05rem; }
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #printArea { display: none; }
+    @media print {
+      header, .container, .modal-backdrop { display: none !important; }
+      body { background: #fff; padding: 0; }
+      #printArea {
+        display: block !important;
+        padding: 18px;
+        color: #000;
+      }
+      #printArea table { min-width: 100%; font-size: 0.9rem; }
+      #printArea th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
-  <div id="lockScreen" class="lock" role="dialog" aria-modal="true">
-    <div class="lbox">
-      <h2 style="margin:0 0 6px">Debnath Enterprise Locked</h2>
-      <p class="note">Enter your 4-digit PIN to continue.</p>
-      <form id="unlockForm"><input id="unlockPinIn" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" autocomplete="off"><div id="unlockError" class="lerr"></div><button type="submit" class="btn btn-p">Unlock</button></form>
-      <p class="note" style="margin:10px 0 0;font-size:.73rem">Casual local privacy lock on this phone.</p>
-    </div>
-  </div>
 
-  <div class="shell">
-    <header>
-      <div class="top">
+<header>
+  <div>
+    <h1 id="shopHeaderName">Debnath Enterprise</h1>
+    <small id="shopHeaderSub">Printing &amp; Binding Bill Book • v16</small>
+  </div>
+  <div class="top-actions">
+    <button class="btn-header" id="btnNewBill" type="button">New Bill</button>
+    <button class="btn-header" id="btnHistory" type="button">History</button>
+    <button class="btn-header" id="btnSettings" type="button">Settings / Backup</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <div class="grid-4">
+      <div>
+        <label for="billNo">Bill No.</label>
+        <input id="billNo" type="text" />
+      </div>
+      <div>
+        <label for="billDate">Date</label>
+        <input id="billDate" type="date" />
+      </div>
+      <div>
+        <label for="customerName">Customer Name</label>
+        <input id="customerName" type="text" placeholder="Customer / Firm name" />
+      </div>
+      <div>
+        <label for="customerPhone">Customer Phone</label>
+        <div class="phone-row">
+          <input id="customerPhone" type="tel" placeholder="10-digit mobile" />
+          <button class="btn-light" id="btnPickContact" type="button" title="Pick from contacts">Pick</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32px;">#</th>
+            <th style="width:155px;">Work</th>
+            <th style="width:140px;">Item</th>
+            <th style="width:92px;">Size</th>
+            <th style="width:116px;">Rate Type</th>
+            <th style="width:82px;">Qty</th>
+            <th style="width:92px;">Rate (₹)</th>
+            <th style="width:100px; text-align:right;">Amount (₹)</th>
+            <th style="width:38px;"></th>
+          </tr>
+        </thead>
+        <tbody id="rowsBody"></tbody>
+      </table>
+    </div>
+    <p style="font-size:0.78rem; color:var(--muted); margin:8px 0 0;">
+      Auto rate rules: <strong>Cutting</strong> defaults to Flat Rate; <strong>Manual Numbering</strong> defaults to Per 1,000; others default to Per Piece. You can change any row's Rate Type manually.
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="totals-box">
+      <div class="summary-stat">
+        <span>Subtotal</span>
+        <strong id="subtotalDisplay">₹0.00</strong>
+      </div>
+      <div>
+        <label for="discountInput">Discount (₹)</label>
+        <input id="discountInput" type="number" min="0" step="0.01" value="0" />
+      </div>
+      <div class="summary-stat">
+        <span>Net Total</span>
+        <strong id="netTotalDisplay">₹0.00</strong>
+      </div>
+      <div>
+        <label for="paidInput">Advance / Paid (₹)</label>
+        <input id="paidInput" type="number" min="0" step="0.01" value="0" />
+      </div>
+      <div class="summary-stat due">
+        <span>Balance Due</span>
+        <strong id="balanceDisplay">₹0.00</strong>
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <label for="billNotes">Notes (optional)</label>
+      <input id="billNotes" type="text" placeholder="Delivery note, job detail, etc." />
+    </div>
+    <div class="action-bar">
+      <button class="btn-primary" id="btnSaveBill" type="button">Save Bill</button>
+      <button class="btn-whatsapp" id="btnWhatsApp" type="button">Share WhatsApp</button>
+      <button class="btn-accent" id="btnPrintPdf" type="button">Print / Save PDF</button>
+      <button class="btn-light" id="btnDownloadPng" type="button">Download PNG</button>
+      <button class="btn-danger" id="btnClearForm" type="button">Clear</button>
+    </div>
+    <div class="status-msg" id="statusMsg"></div>
+  </section>
+</main>
+
+<div id="printArea"></div>
+
+<!-- History Modal -->
+<div class="modal-backdrop" id="historyModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Saved Bills History</h2>
+      <button class="btn-light" type="button" data-close="historyModal">Close</button>
+    </div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<!-- Settings / Backup Modal -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Shop Settings &amp; Local Backup</h2>
+      <button class="btn-light" type="button" data-close="settingsModal">Close</button>
+    </div>
+    <div class="grid-2">
+      <div>
+        <label for="setShopName">Shop Name</label>
+        <input id="setShopName" type="text" />
+      </div>
+      <div>
+        <label for="setShopPhone">Shop Phone (stored only in this browser)</label>
+        <input id="setShopPhone" type="tel" placeholder="Enter shop phone locally" />
+      </div>
+      <div>
+        <label for="setShopAddress">Shop Address / Tagline</label>
+        <input id="setShopAddress" type="text" placeholder="Optional address line" />
+      </div>
+      <div>
+        <label for="setPin">4-Digit PIN (leave blank to disable)</label>
+        <input id="setPin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 4 digits" />
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-primary" id="btnSaveSettings" type="button">Save Settings</button>
+      <button class="btn-accent" id="btnExportBackup" type="button">Export JSON Backup</button>
+      <button class="btn-light" id="btnImportTrigger" type="button">Import JSON Backup</button>
+      <input id="importFileInput" type="file" accept=".json,application/json" style="display:none;" />
+    </div>
+    <p style="font-size:0.78rem; color:var(--muted); margin-top:10px;">
+      All bills, shop details, and settings stay in this browser's <code>localStorage</code>. Export a JSON backup regularly before clearing browser data.
+    </p>
+  </div>
+</div>
+
+<!-- PIN Modal -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal" style="max-width:340px;">
+    <div class="modal-header">
+      <h2>Enter 4-Digit PIN</h2>
+      <button class="btn-light" type="button" data-close="pinModal">Cancel</button>
+    </div>
+    <input id="pinPromptInput" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" />
+    <div class="action-bar">
+      <button class="btn-primary" id="btnVerifyPin" type="button" style="width:100%;">Unlock</button>
+    </div>
+    <div class="status-msg" id="pinError" style="color:var(--danger);"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // Updated lists per latest specification
+  const WORKS = ["Cutting", "Printing", "Manual Numbering", "Binding", "All"];
+  const ITEMS = ["Bill Book", "Voucher Book", "Challan Book", "Pad", "Underboard", "Spring Dala", "Ledger"];
+  const SIZES = ["1/2", "1/3", "1/4", "1/5", "1/6", "1/8", "1/10", "1/12", "1/16", "A4", "A5", "Legal", "Custom"];
+  const MODES = [
+    { value: "per_pc", label: "Per Piece" },
+    { value: "per_1000", label: "Per 1,000" },
+    { value: "flat", label: "Flat Rate" }
+  ];
+
+  // Maps old names when loading historical bills into the editor
+  const LEGACY_WORK_MAP = {
+    "Bookbinding": "Binding",
+    "Book Binding": "Binding"
+  };
+  const LEGACY_ITEM_MAP = {
+    "Underboard Binding": "Underboard",
+    "Spring Dala Binding": "Spring Dala"
+  };
+
+  const STORAGE_BILLS = "debnath_bills_v15";
+  const STORAGE_SETTINGS = "debnath_settings_v15";
+  const STORAGE_COUNTER = "debnath_bill_counter_v15";
+  const ROW_COUNT = 10;
+
+  let rows = createEmptyRows();
+  let editingBillId = null;
+  let pinUnlocked = false;
+  let pendingPinAction = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatMoney(n) {
+    return (Number(n) || 0).toFixed(2);
+  }
+
+  function todayISO() {
+    const d = new Date();
+    const off = d.getTimezoneOffset();
+    const local = new Date(d.getTime() - off * 60000);
+    return local.toISOString().slice(0, 10);
+  }
+
+  function createEmptyRows() {
+    return Array.from({ length: ROW_COUNT }, () => ({
+      work: "",
+      item: "",
+      size: "",
+      mode: "per_pc",
+      qty: "",
+      rate: ""
+    }));
+  }
+
+  function getSettings() {
+    const defaults = {
+      shopName: "Debnath Enterprise",
+      shopPhone: "",
+      shopAddress: "",
+      pin: ""
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_SETTINGS) || "{}");
+      return { ...defaults, ...saved };
+    } catch {
+      return defaults;
+    }
+  }
+
+  function saveSettingsObj(obj) {
+    localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(obj));
+    applyShopHeader();
+  }
+
+  function applyShopHeader() {
+    const s = getSettings();
+    $("shopHeaderName").textContent = s.shopName || "Debnath Enterprise";
+    $("shopHeaderSub").textContent = (s.shopAddress ? s.shopAddress + " • " : "") + "Printing & Binding Bill Book • v16";
+  }
+
+  function getBills() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(STORAGE_BILLS) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveBills(arr) {
+    localStorage.setItem(STORAGE_BILLS, JSON.stringify(arr));
+  }
+
+  function getNextBillNo() {
+    const c = parseInt(localStorage.getItem(STORAGE_COUNTER) || "1", 10);
+    return "DE-" + String(isNaN(c) ? 1 : c).padStart(4, "0");
+  }
+
+  function bumpBillCounter() {
+    const c = parseInt(localStorage.getItem(STORAGE_COUNTER) || "1", 10);
+    localStorage.setItem(STORAGE_COUNTER, String((isNaN(c) ? 1 : c) + 1));
+  }
+
+  function defaultModeForWork(work) {
+    if (work === "Cutting") return "flat";
+    if (work === "Manual Numbering") return "per_1000";
+    return "per_pc";
+  }
+
+  function calcRowAmount(r) {
+    const qty = parseFloat(r.qty) || 0;
+    const rate = parseFloat(r.rate) || 0;
+    if (r.mode === "flat") return rate;
+    if (r.mode === "per_1000") return (qty / 1000) * rate;
+    return qty * rate;
+  }
+
+  function buildOptions(list, selected, placeholder) {
+    const opts = [`<option value="">${escapeHtml(placeholder)}</option>`];
+    const hasSelected = !selected || list.includes(selected);
+    if (!hasSelected) {
+      opts.push(`<option value="${escapeHtml(selected)}" selected>${escapeHtml(selected)} (old)</option>`);
+    }
+    for (const val of list) {
+      opts.push(`<option value="${escapeHtml(val)}" ${val === selected ? "selected" : ""}>${escapeHtml(val)}</option>`);
+    }
+    return opts.join("");
+  }
+
+  function renderRows() {
+    const tbody = $("rowsBody");
+    tbody.innerHTML = rows.map((r, i) => {
+      const amt = calcRowAmount(r);
+      const modeOpts = MODES.map(m =>
+        `<option value="${m.value}" ${r.mode === m.value ? "selected" : ""}>${m.label}</option>`
+      ).join("");
+      const qtyDisabled = r.mode === "flat" ? 'placeholder="—"' : 'placeholder="0"';
+      return `
+        <tr data-idx="${i}">
+          <td class="num">${i + 1}</td>
+          <td><select class="work-sel">${buildOptions(WORKS, r.work, "— Work —")}</select></td>
+          <td><select class="item-sel">${buildOptions(ITEMS, r.item, "— Item —")}</select></td>
+          <td><select class="size-sel">${buildOptions(SIZES, r.size, "— Size —")}</select></td>
+          <td><select class="mode-sel">${modeOpts}</select></td>
+          <td><input class="qty-inp" type="number" min="0" step="any" value="${escapeHtml(r.qty)}" ${qtyDisabled} /></td>
+          <td><input class="rate-inp" type="number" min="0" step="0.01" value="${escapeHtml(r.rate)}" placeholder="0.00" /></td>
+          <td class="num row-amt" id="amt-${i}">${formatMoney(amt)}</td>
+          <td style="text-align:center;"><button type="button" class="btn-light clear-row-btn" style="padding:4px 8px;" title="Clear row">×</button></td>
+        </tr>
+      `;
+    }).join("");
+    updateTotals();
+  }
+
+  function updateTotals() {
+    let subtotal = 0;
+    rows.forEach((r, i) => {
+      const amt = calcRowAmount(r);
+      subtotal += amt;
+      const cell = $(`amt-${i}`);
+      if (cell) cell.textContent = formatMoney(amt);
+    });
+    const discount = Math.max(0, parseFloat($("discountInput").value) || 0);
+    const paid = Math.max(0, parseFloat($("paidInput").value) || 0);
+    const netTotal = Math.max(0, subtotal - discount);
+    const balance = netTotal - paid;
+
+    $("subtotalDisplay").textContent = "₹" + formatMoney(subtotal);
+    $("netTotalDisplay").textContent = "₹" + formatMoney(netTotal);
+    $("balanceDisplay").textContent = "₹" + formatMoney(balance);
+    return { subtotal, discount, netTotal, paid, balance };
+  }
+
+  function getActiveRows() {
+    return rows.filter(r => {
+      const qty = parseFloat(r.qty) || 0;
+      const rate = parseFloat(r.rate) || 0;
+      return r.work || r.item || qty > 0 || rate > 0;
+    }).map(r => ({ ...r, amount: calcRowAmount(r) }));
+  }
+
+  function showStatus(msg) {
+    $("statusMsg").textContent = msg;
+    setTimeout(() => {
+      if ($("statusMsg").textContent === msg) $("statusMsg").textContent = "";
+    }, 3500);
+  }
+
+  function resetForm(nextNo = true) {
+    editingBillId = null;
+    rows = createEmptyRows();
+    if (nextNo) $("billNo").value = getNextBillNo();
+    $("billDate").value = todayISO();
+    $("customerName").value = "";
+    $("customerPhone").value = "";
+    $("discountInput").value = "0";
+    $("paidInput").value = "0";
+    $("billNotes").value = "";
+    renderRows();
+  }
+
+  function requirePin(callback) {
+    const s = getSettings();
+    if (!s.pin || pinUnlocked) {
+      callback();
+      return;
+    }
+    pendingPinAction = callback;
+    $("pinPromptInput").value = "";
+    $("pinError").textContent = "";
+    $("pinModal").classList.add("open");
+    setTimeout(() => $("pinPromptInput").focus(), 60);
+  }
+
+  function buildBillObject() {
+    const totals = updateTotals();
+    return {
+      id: editingBillId || String(Date.now()),
+      billNo: $("billNo").value.trim() || getNextBillNo(),
+      date: $("billDate").value || todayISO(),
+      customerName: $("customerName").value.trim(),
+      customerPhone: $("customerPhone").value.trim(),
+      notes: $("billNotes").value.trim(),
+      items: getActiveRows(),
+      ...totals,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function saveCurrentBill() {
+    const bill = buildBillObject();
+    if (bill.items.length === 0) {
+      showStatus("Add at least one row before saving.");
+      return;
+    }
+    const bills = getBills();
+    const idx = bills.findIndex(b => b.id === bill.id);
+    if (idx >= 0) {
+      bills[idx] = bill;
+    } else {
+      bills.unshift(bill);
+      bumpBillCounter();
+    }
+    saveBills(bills);
+    editingBillId = bill.id;
+    showStatus(`Saved bill ${bill.billNo}.`);
+  }
+
+  function modeShortLabel(mode) {
+    if (mode === "flat") return "Flat";
+    if (mode === "per_1000") return "/1k";
+    return "/pc";
+  }
+
+  function shareWhatsApp() {
+    const s = getSettings();
+    const bill = buildBillObject();
+    if (bill.items.length === 0) {
+      showStatus("Add at least one row first.");
+      return;
+    }
+    const lines = [
+      `*${s.shopName || "Debnath Enterprise"}*`,
+      s.shopAddress ? s.shopAddress : null,
+      s.shopPhone ? `Ph: ${s.shopPhone}` : null,
+      `————————————`,
+      `Bill No: ${bill.billNo} | Date: ${bill.date}`,
+      bill.customerName ? `Customer: ${bill.customerName}` : null,
+      `————————————`
+    ].filter(Boolean);
+
+    bill.items.forEach((it, i) => {
+      const desc = [it.work, it.item, it.size ? `(${it.size})` : ""].filter(Boolean).join(" ") || "Item";
+      const ratePart = it.mode === "flat"
+        ? `Flat ₹${formatMoney(it.rate)}`
+        : `${it.qty || 0} × ₹${formatMoney(it.rate)}${modeShortLabel(it.mode)}`;
+      lines.push(`${i + 1}. ${desc} — ${ratePart} = ₹${formatMoney(it.amount)}`);
+    });
+
+    lines.push(`————————————`);
+    lines.push(`Subtotal: ₹${formatMoney(bill.subtotal)}`);
+    if (bill.discount > 0) lines.push(`Discount: ₹${formatMoney(bill.discount)}`);
+    lines.push(`*Net Total: ₹${formatMoney(bill.netTotal)}*`);
+    if (bill.paid > 0) lines.push(`Paid: ₹${formatMoney(bill.paid)}`);
+    lines.push(`*Balance Due: ₹${formatMoney(bill.balance)}*`);
+    if (bill.notes) lines.push(`Note: ${bill.notes}`);
+    lines.push(`Thank you!`);
+
+    const text = encodeURIComponent(lines.join("\n"));
+    let digits = bill.customerPhone.replace(/\D/g, "");
+    if (digits.length === 10) digits = "91" + digits;
+    const url = digits ? `https://wa.me/${digits}?text=${text}` : `https://wa.me/?text=${text}`;
+    window.open(url, "_blank", "noopener");
+  }
+
+  function buildPrintHtml() {
+    const s = getSettings();
+    const bill = buildBillObject();
+    const rowsHtml = bill.items.map((it, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${escapeHtml(it.work || "—")}</td>
+        <td>${escapeHtml(it.item || "—")}</td>
+        <td>${escapeHtml(it.size || "—")}</td>
+        <td class="num">${it.mode === "flat" ? "Flat" : escapeHtml(it.qty || 0)}</td>
+        <td class="num">₹${formatMoney(it.rate)}${it.mode === "per_1000" ? "/1k" : ""}</td>
+        <td class="num"><strong>₹${formatMoney(it.amount)}</strong></td>
+      </tr>
+    `).join("");
+
+    return `
+      <div style="display:flex; justify-content:space-between; border-bottom:2px solid #000; padding-bottom:8px; margin-bottom:12px;">
         <div>
-          <div class="title-row">
-            <h1 id="brandTitle">Debnath Enterprise</h1>
-            <span class="ver-badge">v15</span>
-          </div>
-          <p>Printing &bull; Numbering &bull; Binding &bull; Cutting</p>
+          <h2 style="margin:0;">${escapeHtml(s.shopName || "Debnath Enterprise")}</h2>
+          ${s.shopAddress ? `<div>${escapeHtml(s.shopAddress)}</div>` : ""}
+          ${s.shopPhone ? `<div>Ph: ${escapeHtml(s.shopPhone)}</div>` : ""}
         </div>
-        <div class="hdr-acts">
-          <button type="button" id="quickWaBtn" class="hdr-btn wa">WhatsApp</button>
-          <button type="button" id="quickLockBtn" class="hdr-btn hide">Lock</button>
+        <div style="text-align:right;">
+          <div><strong>Bill No:</strong> ${escapeHtml(bill.billNo)}</div>
+          <div><strong>Date:</strong> ${escapeHtml(bill.date)}</div>
         </div>
       </div>
-      <div class="sums">
-        <div class="sum"><div class="l">Total Work</div><div id="sumWork" class="v">₹0</div><div id="sumOrders" class="s">0 orders</div></div>
-        <div class="sum"><div class="l">Received</div><div id="sumReceived" class="v">₹0</div><div class="s">Collected</div></div>
-        <div class="sum"><div class="l">Pending</div><div id="sumPending" class="v">₹0</div><div id="sumPendingCount" class="s">0 due</div></div>
+      <div style="margin-bottom:12px;">
+        <strong>Customer:</strong> ${escapeHtml(bill.customerName || "—")}
+        ${bill.customerPhone ? ` &nbsp;|&nbsp; <strong>Phone:</strong> ${escapeHtml(bill.customerPhone)}` : ""}
       </div>
-    </header>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Work</th><th>Item</th><th>Size</th>
+            <th style="text-align:right;">Qty</th>
+            <th style="text-align:right;">Rate</th>
+            <th style="text-align:right;">Amount</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div style="margin-top:14px; text-align:right; line-height:1.6;">
+        <div>Subtotal: ₹${formatMoney(bill.subtotal)}</div>
+        ${bill.discount > 0 ? `<div>Discount: ₹${formatMoney(bill.discount)}</div>` : ""}
+        <div style="font-size:1.1rem;"><strong>Net Total: ₹${formatMoney(bill.netTotal)}</strong></div>
+        ${bill.paid > 0 ? `<div>Paid: ₹${formatMoney(bill.paid)}</div>` : ""}
+        <div style="font-size:1.05rem;"><strong>Balance Due: ₹${formatMoney(bill.balance)}</strong></div>
+      </div>
+      ${bill.notes ? `<p style="margin-top:10px;"><strong>Note:</strong> ${escapeHtml(bill.notes)}</p>` : ""}
+    `;
+  }
 
-    <nav>
-      <button type="button" class="tab active" data-tab="add">+ New Order</button>
-      <button type="button" class="tab" data-tab="records">Records (<span id="recCount">0</span>)</button>
-      <button type="button" class="tab" data-tab="backup">Backup / PIN</button>
-    </nav>
+  function printPdf() {
+    const bill = buildBillObject();
+    if (bill.items.length === 0) {
+      showStatus("Add at least one row before printing.");
+      return;
+    }
+    $("printArea").innerHTML = buildPrintHtml();
+    window.print();
+  }
 
-    <main>
-      <section id="tab-add" class="panel active">
-        <div class="card">
-          <h2 id="formTitle">New Bill</h2>
-          <div id="editBanner" class="edit-bar"><span id="editBannerText">Editing</span><button type="button" id="cancelEditBtn" class="btn btn-s btn-sm">Cancel</button></div>
-          <form id="orderForm" novalidate>
-            <div class="g2">
-              <div class="f"><label for="dateIn">Date</label><input id="dateIn" type="date" required></div>
-              <div class="f"><label for="serialIn">Serial No. <span class="h">(optional)</span></label><input id="serialIn" type="text" placeholder="e.g. 001–100"></div>
-            </div>
-            <div class="f"><label for="custIn">Customer / Party Name</label><input id="custIn" type="text" placeholder="Who ordered it?" required autocomplete="off"></div>
-            <div class="f">
-              <label for="phoneIn">Party WhatsApp / Phone <span class="h">(optional)</span></label>
-              <input id="phoneIn" type="tel" inputmode="tel" placeholder="e.g. 9876543210" autocomplete="tel">
-              <div class="phone-tools">
-                <button type="button" id="pickFormContactBtn" class="btn btn-pick btn-sm" style="width:100%">Pick Contact</button>
-                <a id="formWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm" style="width:100%">Open WA</a>
-              </div>
-              <div id="formMultiNums" class="party-chips hide"></div>
-              <div id="formWaHint" class="wa-hint">Tap Pick Contact (Android Chrome) or type a number.</div>
-            </div>
+  function downloadPng() {
+    const s = getSettings();
+    const bill = buildBillObject();
+    if (bill.items.length === 0) {
+      showStatus("Add at least one row before downloading PNG.");
+      return;
+    }
+    const W = 900;
+    const rowH = 38;
+    const H = 370 + bill.items.length * rowH + (bill.notes ? 36 : 0);
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
 
-            <!-- BILL BOOK TABLE (1, 2, 3, ..., 10+ rows) -->
-            <div class="bb-wrap">
-              <div class="bb-titlebar">
-                <span>BILL BOOK ITEMS</span>
-                <span id="filledBadge" class="bb-count">0 items filled</span>
-              </div>
-              <div class="bb-colhdr">
-                <div class="ch-sl">#</div>
-                <div class="ch-body">
-                  <span>Particulars / Qty / Rate</span>
-                  <span class="ch-right">Amount (₹)</span>
-                </div>
-              </div>
-              <div id="billRowsList"></div>
-              <div class="bb-addbar">
-                <button type="button" id="add1RowBtn" class="bb-addbtn">+ 1 Row</button>
-                <button type="button" id="add5RowsBtn" class="bb-addbtn">+ 5 Rows</button>
-                <button type="button" id="add10RowsBtn" class="bb-addbtn">+ 10 Rows</button>
-              </div>
-              <div class="bb-foot" aria-live="polite">
-                <div class="bb-fline bb-ftotal">
-                  <span>Total Bill</span>
-                  <span id="prevTotal">₹0</span>
-                </div>
-                <div class="bb-fline">
-                  <label for="paidIn" style="margin:0;font-size:.86rem;font-weight:700">Paid / Advance (₹)</label>
-                  <div class="bb-paid-wrap">
-                    <input id="paidIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
-                  </div>
-                </div>
-                <div class="bb-fline">
-                  <span id="prevDueLbl" style="font-size:.88rem;font-weight:700">Pending (Due)</span>
-                  <span id="prevDue" style="font-size:.98rem;font-weight:800">₹0</span>
-                </div>
-                <div class="bb-fline">
-                  <span style="font-size:.79rem;color:var(--muted);font-weight:700">Status</span>
-                  <span id="prevStatus" class="badge b-paid">FILL ANY ROW</span>
-                </div>
-              </div>
-            </div>
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(18, 18, W - 36, H - 36);
 
-            <div class="f" style="margin-top:10px"><label for="notesIn">Notes <span class="h">(optional)</span></label><input id="notesIn" type="text" placeholder="Paper color, binding style, delivery day"></div>
-            <button type="submit" id="saveBtn" class="btn btn-p">Save Bill</button>
-          </form>
+    ctx.fillStyle = "#1e3a8a";
+    ctx.fillRect(18, 18, W - 36, 78);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 28px sans-serif";
+    ctx.fillText(s.shopName || "Debnath Enterprise", 38, 56);
+    ctx.font = "15px sans-serif";
+    const sub = [s.shopAddress, s.shopPhone ? `Ph: ${s.shopPhone}` : ""].filter(Boolean).join(" | ");
+    ctx.fillText(sub || "Printing & Binding Bill", 38, 82);
+
+    ctx.textAlign = "right";
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillText(`Bill: ${bill.billNo}`, W - 38, 52);
+    ctx.font = "15px sans-serif";
+    ctx.fillText(`Date: ${bill.date}`, W - 38, 78);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillText(`Customer: ${bill.customerName || "—"} ${bill.customerPhone ? "(" + bill.customerPhone + ")" : ""}`, 38, 128);
+
+    let y = 152;
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(36, y, W - 72, 34);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 14px sans-serif";
+    ctx.fillText("#", 46, y + 22);
+    ctx.fillText("Work", 78, y + 22);
+    ctx.fillText("Item", 250, y + 22);
+    ctx.fillText("Size", 415, y + 22);
+    ctx.textAlign = "right";
+    ctx.fillText("Qty", 570, y + 22);
+    ctx.fillText("Rate", 700, y + 22);
+    ctx.fillText("Amount (₹)", W - 46, y + 22);
+
+    y += 34;
+    ctx.font = "14px sans-serif";
+    bill.items.forEach((it, idx) => {
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(36, y, W - 72, rowH);
+      ctx.fillStyle = "#0f172a";
+      ctx.textAlign = "left";
+      ctx.fillText(String(idx + 1), 46, y + 24);
+      ctx.fillText((it.work || "—").slice(0, 20), 78, y + 24);
+      ctx.fillText((it.item || "—").slice(0, 18), 250, y + 24);
+      ctx.fillText((it.size || "—").slice(0, 8), 415, y + 24);
+      ctx.textAlign = "right";
+      ctx.fillText(it.mode === "flat" ? "Flat" : String(it.qty || 0), 570, y + 24);
+      ctx.fillText(`₹${formatMoney(it.rate)}${it.mode === "per_1000" ? "/1k" : ""}`, 700, y + 24);
+      ctx.fillText(`₹${formatMoney(it.amount)}`, W - 46, y + 24);
+      y += rowH;
+    });
+
+    y += 28;
+    ctx.textAlign = "right";
+    ctx.font = "16px sans-serif";
+    ctx.fillText(`Subtotal: ₹${formatMoney(bill.subtotal)}`, W - 46, y); y += 26;
+    if (bill.discount > 0) {
+      ctx.fillText(`Discount: ₹${formatMoney(bill.discount)}`, W - 46, y); y += 26;
+    }
+    ctx.font = "bold 19px sans-serif";
+    ctx.fillText(`Net Total: ₹${formatMoney(bill.netTotal)}`, W - 46, y); y += 26;
+    ctx.font = "16px sans-serif";
+    if (bill.paid > 0) {
+      ctx.fillText(`Paid: ₹${formatMoney(bill.paid)}`, W - 46, y); y += 26;
+    }
+    ctx.fillStyle = "#b91c1c";
+    ctx.font = "bold 18px sans-serif";
+    ctx.fillText(`Balance Due: ₹${formatMoney(bill.balance)}`, W - 46, y);
+
+    if (bill.notes) {
+      ctx.fillStyle = "#334155";
+      ctx.textAlign = "left";
+      ctx.font = "14px sans-serif";
+      ctx.fillText(`Note: ${bill.notes.slice(0, 95)}`, 38, y + 28);
+    }
+
+    const link = document.createElement("a");
+    link.download = `${bill.billNo.replace(/[^a-zA-Z0-9_-]/g, "_")}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showStatus("PNG downloaded.");
+  }
+
+  function renderHistory() {
+    const bills = getBills();
+    const list = $("historyList");
+    if (bills.length === 0) {
+      list.innerHTML = `<p style="color:var(--muted);">No saved bills yet.</p>`;
+      return;
+    }
+    list.innerHTML = bills.map(b => `
+      <div class="history-item">
+        <div>
+          <strong>${escapeHtml(b.billNo)}</strong> — ${escapeHtml(b.customerName || "Walk-in")}<br />
+          <small style="color:var(--muted);">${escapeHtml(b.date)} • Net: ₹${formatMoney(b.netTotal)} • Due: ₹${formatMoney(b.balance)}</small>
         </div>
-      </section>
-
-      <section id="tab-records" class="panel">
-        <div class="card">
-          <div class="f" style="margin:0"><label for="searchIn">Search Orders</label><input id="searchIn" type="text" placeholder="Party, bill no, phone, item, work, size, serial or date..."></div>
-          <div id="filterPills" class="pills">
-            <button type="button" class="pill active" data-f="all">All</button>
-            <button type="button" class="pill" data-f="pending">Pending</button>
-            <button type="button" class="pill" data-f="paid">Paid</button>
-            <button type="button" class="pill" data-f="check">Check Amount</button>
-          </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-primary" type="button" data-load-id="${escapeHtml(b.id)}">Load</button>
+          <button class="btn-danger" type="button" data-del-id="${escapeHtml(b.id)}">Delete</button>
         </div>
-        <div id="ordersList"></div>
-      </section>
-
-      <section id="tab-backup" class="panel">
-        <div class="card">
-          <h2>Shop Details on Bills <span class="h">(saved on this phone only)</span></h2>
-          <p class="note">Keep personal phone numbers out of GitHub code. Save your shop phone privately here for bills (leave Short Address blank if not needed).</p>
-          <form id="shopForm">
-            <div class="f"><label for="shopNameIn">Shop Name</label><input id="shopNameIn" type="text" placeholder="Debnath Enterprise"></div>
-            <div class="g2">
-              <div class="f"><label for="shopPhoneIn">Shop Phone <span class="h">(optional)</span></label><input id="shopPhoneIn" type="tel" inputmode="tel" placeholder="10-digit number"></div>
-              <div class="f"><label for="shopAddrIn">Short Address <span class="h">(optional)</span></label><input id="shopAddrIn" type="text" placeholder="Leave blank if not needed"></div>
-            </div>
-            <button type="submit" class="btn btn-p">Save Shop Details</button>
-          </form>
-        </div>
-        <div class="card">
-          <h2>Save &amp; Backup</h2>
-          <p class="note">Data stays inside this browser (<code>localStorage</code>). Download a weekly backup so records stay safe if browser data is cleared or you change phones.</p>
-          <div class="brow" style="margin-bottom:8px">
-            <button type="button" id="expCsvBtn" class="btn btn-p">Export CSV (Excel)</button>
-            <button type="button" id="expJsonBtn" class="btn btn-s">Download Backup</button>
-          </div>
-          <button type="button" id="impJsonBtn" class="btn btn-s">Restore Backup</button>
-          <input id="impJsonIn" class="hide" type="file" accept=".json,application/json">
-        </div>
-        <div class="card">
-          <h2>4-Digit PIN Lock <span id="pinBadge" class="badge b-pending" style="margin-left:6px">OFF</span></h2>
-          <p class="note">Optional starter lock for casual privacy (not bank-level encryption).</p>
-          <form id="pinForm" novalidate>
-            <div id="curPinWrap" class="f hide"><label for="curPinIn">Current PIN</label><input id="curPinIn" type="password" inputmode="numeric" maxlength="4" placeholder="Current PIN" autocomplete="off"></div>
-            <div class="g2">
-              <div class="f"><label for="newPinIn">New PIN</label><input id="newPinIn" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" autocomplete="off"></div>
-              <div class="f"><label for="cfmPinIn">Confirm PIN</label><input id="cfmPinIn" type="password" inputmode="numeric" maxlength="4" placeholder="Repeat" autocomplete="off"></div>
-            </div>
-            <div class="brow"><button type="submit" id="savePinBtn" class="btn btn-p">Enable PIN</button><button type="button" id="remPinBtn" class="btn btn-d hide">Remove PIN</button></div>
-          </form>
-        </div>
-        <div class="card">
-          <h2>Reset Shop Data</h2>
-          <p class="note">Download a backup first before clearing saved orders.</p>
-          <button type="button" id="clearAllBtn" class="btn btn-d">Clear All Orders</button>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- QUICK WHATSAPP ANY NUMBER MODAL -->
-  <div id="waModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
-    <div class="mbox">
-      <h3 id="waModalTitle">Open Any WhatsApp Number</h3>
-      <p class="note">Pick a saved contact or type any number. WhatsApp opens straight to that chat.</p>
-      <div class="f">
-        <label for="qWaPhoneIn">WhatsApp Number</label>
-        <input id="qWaPhoneIn" type="tel" inputmode="tel" placeholder="e.g. 9876543210" autocomplete="tel">
-        <div class="phone-tools" style="grid-template-columns:1fr">
-          <button type="button" id="pickQuickContactBtn" class="btn btn-pick btn-sm" style="width:100%">Pick Contact from Phone</button>
-        </div>
-        <div id="qWaMultiNums" class="party-chips hide"></div>
-        <div id="qWaPreview" class="wa-hint"></div>
       </div>
-      <div id="qWaRecentWrap" class="f hide">
-        <span class="fl">Recent Saved Parties <span class="h">(tap to fill)</span></span>
-        <div id="qWaRecent" class="party-chips"></div>
-      </div>
-      <div class="f">
-        <label for="qWaMsgIn">Message <span class="h">(optional — leave blank to open chat only)</span></label>
-        <textarea id="qWaMsgIn" rows="3" placeholder="e.g. Your order is ready."></textarea>
-      </div>
-      <div class="brow">
-        <a id="qWaOpenLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Open WhatsApp Chat</a>
-        <button type="button" id="closeWaBtn" class="btn btn-s">Close</button>
-      </div>
-    </div>
-  </div>
+    `).join("");
+  }
 
-  <!-- BILL & WHATSAPP MODAL -->
-  <div id="billModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="billModalTitle">
-    <div class="mbox">
-      <h3 id="billModalTitle">Bill for Party</h3>
-      <img id="billPreviewImg" class="bill-img" alt="Generated bill preview">
-      <div class="brow" style="margin-bottom:8px">
-        <button type="button" id="shareImgBtn" class="btn btn-wa">Share Bill Image</button>
-        <button type="button" id="dlImgBtn" class="btn btn-s">Download PNG</button>
-      </div>
-      <div class="f">
-        <label for="billPhoneIn">Send to WhatsApp Number <span class="h">(optional — editable)</span></label>
-        <input id="billPhoneIn" type="tel" inputmode="tel" placeholder="Enter 10-digit number or pick contact" autocomplete="tel">
-        <div class="phone-tools">
-          <button type="button" id="pickBillContactBtn" class="btn btn-pick btn-sm" style="width:100%">Pick Contact</button>
-          <button type="button" id="saveBillPhoneBtn" class="btn btn-s btn-sm hide" style="width:100%">Save No.</button>
-        </div>
-        <div id="billMultiNums" class="party-chips hide"></div>
-        <div id="billWaHint" class="wa-hint"></div>
-      </div>
-      <div class="f">
-        <label for="billMsgBox">WhatsApp Text Bill <span class="h">(editable before sending)</span></label>
-        <textarea id="billMsgBox" rows="8"></textarea>
-      </div>
-      <div class="brow" style="margin-bottom:8px">
-        <a id="waLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Send Text on WhatsApp</a>
-        <button type="button" id="copyMsgBtn" class="btn btn-p">Copy Text</button>
-      </div>
-      <div class="brow">
-        <a id="waChatOnlyLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-s">Open Chat Only</a>
-        <button type="button" id="printBillBtn" class="btn btn-s">Print / PDF</button>
-        <button type="button" id="closeBillBtn" class="btn btn-s">Close</button>
-      </div>
-    </div>
-  </div>
+  function loadBillIntoEditor(bill) {
+    editingBillId = bill.id;
+    $("billNo").value = bill.billNo || getNextBillNo();
+    $("billDate").value = bill.date || todayISO();
+    $("customerName").value = bill.customerName || "";
+    $("customerPhone").value = bill.customerPhone || "";
+    $("discountInput").value = bill.discount ?? 0;
+    $("paidInput").value = bill.paid ?? 0;
+    $("billNotes").value = bill.notes || "";
 
-  <!-- QUICK PAYMENT MODAL -->
-  <div id="payModal" class="modal" role="dialog" aria-modal="true">
-    <div class="mbox">
-      <h3>Add Payment Received</h3>
-      <p id="payInfo" class="note"></p>
-      <form id="payForm">
-        <div class="f"><label for="payAmtIn">Amount Received Now (₹)</label><input id="payAmtIn" type="number" inputmode="decimal" min="0.01" step="any" required></div>
-        <button type="button" id="fillDueBtn" class="btn btn-s" style="margin-bottom:8px"></button>
-        <div class="brow"><button type="button" id="closePayBtn" class="btn btn-s">Cancel</button><button type="submit" class="btn btn-p">Save Payment</button></div>
-      </form>
-    </div>
-  </div>
-
-  <!-- CONFIRM MODAL -->
-  <div id="cfmModal" class="modal" role="dialog" aria-modal="true">
-    <div class="mbox">
-      <h3 id="cfmTitle">Are you sure?</h3>
-      <p id="cfmMsg" class="note"></p>
-      <div class="brow"><button type="button" id="cfmCancelBtn" class="btn btn-s">Cancel</button><button type="button" id="cfmOkBtn" class="btn btn-d">Delete</button></div>
-    </div>
-  </div>
-
-  <div id="printArea"><img id="printImg" alt="Printable bill"></div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    (function () {
-      const DEFAULT_APP_NAME = "Debnath Enterprise";
-      const START_ROWS = 10;
-      const K_ORDERS = "shop_accounts_orders_v1", K_PIN = "shop_accounts_pin_v1", K_SHOP = "shop_accounts_shop_v1";
-      const ITEM_LIST = ["Bill Book", "Voucher Book", "Challan Book", "Pad", "Underboard Binding", "Spring Dala Binding", "Ledger"];
-      const SIZE_LIST = ["1/2", "1/4", "1/6", "1/8", "1/12", "1/16"];
-      const WORK_LIST = ["Cutting", "Printing", "Manual Numbering", "Bookbinding", "Pad Binding", "Underboard Binding", "All"];
-      const $ = (id) => document.getElementById(id);
-
-      let orders = [], billRows = [], filter = "all";
-      let editId = null, payId = null, billId = null, billDataUrl = "", billBlob = null, billFileName = "bill.png";
-      let cfmFn = null, toastT = null;
-
-      const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
-      const r2 = (n) => { const v = Math.round((Number(n) + Number.EPSILON) * 100) / 100; return Object.is(v, -0) ? 0 : v; };
-      const r3 = (n) => { const v = Math.round((Number(n) + Number.EPSILON) * 1000) / 1000; return Object.is(v, -0) ? 0 : v; };
-      const inr = (n) => { const v = r2(n || 0), dec = Math.abs(v - Math.round(v)) >= .005; return "₹" + new Intl.NumberFormat("en-IN", { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: 2 }).format(v); };
-      const fmtCount = (n) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Math.round(n));
-      const fmtNumShort = (q) => {
-        const actual = Math.round(Number(q) * 1000);
-        if (actual >= 100000) {
-          const lakhVal = Math.round((actual / 100000) * 1000) / 1000;
-          return `${fmtCount(actual)} Nos. (${lakhVal} Lakh)`;
-        }
-        if (actual >= 1000) return `${fmtCount(actual)} Nos. (${r3(q)} Thousand)`;
-        return `${fmtCount(actual)} Nos.`;
+    rows = createEmptyRows();
+    (bill.items || []).slice(0, ROW_COUNT).forEach((it, idx) => {
+      const mappedWork = LEGACY_WORK_MAP[it.work] || it.work || "";
+      const mappedItem = LEGACY_ITEM_MAP[it.item] || it.item || "";
+      rows[idx] = {
+        work: mappedWork,
+        item: mappedItem,
+        size: it.size || "",
+        mode: it.mode || defaultModeForWork(mappedWork),
+        qty: it.qty ?? "",
+        rate: it.rate ?? ""
       };
-      const fmtDate = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) ? iso.split("-").reverse().join("-") : (iso || "-");
-      const fmtBill = (n) => "BILL-" + String(n || 0).padStart(3, "0");
-      const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-      const csvCell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g,'""')}"`; };
-      const uid = () => Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+    });
+    renderRows();
+    $("historyModal").classList.remove("open");
+    showStatus(`Loaded bill ${bill.billNo}.`);
+  }
 
-      const workLabel = (w) => w === "All" ? "Printing, Numbering & Bookbinding" : String(w || "").trim();
-      const autoUnitForWork = (w) => {
-        if (w === "Cutting") return "flat";
-        if (w === "Manual Numbering") return "thousand";
-        return "pcs";
-      };
-      const normRow = (it) => {
-        const unit = it && it.unit === "thousand" ? "thousand" : (it && it.unit === "flat" ? "flat" : "pcs");
-        const q = unit === "flat" ? 1 : Number(it && it.quantity);
-        const rt = Number(it && it.rate);
-        return {
-          item: String((it && it.item) || "").trim(),
-          size: String((it && it.size) || "").trim(),
-          work: String((it && it.work) || "").trim(),
-          unit,
-          quantity: unit === "flat" ? 1 : (unit === "thousand" ? r3(q || 0) : r2(q || 0)),
-          rate: r2(rt || 0)
-        };
-      };
-      const getOrderItems = (o) => {
-        if (o && Array.isArray(o.items) && o.items.length) return o.items.map(normRow);
-        return [normRow(o || {})];
-      };
-      const calcRow = (it) => r2((it.unit === "flat" ? 1 : Number(it.quantity)) * Number(it.rate));
-      const calcStatus = (total, paid) => {
-        const t = r2(total), p = r2(paid), diff = r2(t - p);
-        if (Math.abs(diff) < .005) return { total: t, due: 0, over: 0, st: "paid", lbl: "PAID" };
-        if (diff > 0) return { total: t, due: diff, over: 0, st: "pending", lbl: `PENDING (${inr(diff)} left)` };
-        const over = r2(p - t);
-        return { total: t, due: 0, over, st: "check", lbl: `CHECK AMOUNT! (+${inr(over)})` };
-      };
-      const calcOrder = (o) => {
-        const items = getOrderItems(o);
-        const total = r2(items.reduce((s, it) => s + calcRow(it), 0));
-        return calcStatus(total, Number(o.paid) || 0);
-      };
-      const rowShortTitle = (it) => {
-        const parts = [];
-        if (it.item) parts.push(it.item);
-        if (it.size) parts.push(`(${it.size})`);
-        if (it.work && it.work !== it.item) parts.push(workLabel(it.work));
-        return parts.length ? parts.join(" ") : "Order Item";
-      };
-      const rowQtyRateText = (it) => {
-        if (it.unit === "thousand") return `${fmtNumShort(it.quantity)} × ${inr(it.rate)}/1,000`;
-        if (it.unit === "flat") return `Rate: ${inr(it.rate)}`;
-        return `${it.quantity} × ${inr(it.rate)}`;
-      };
+  // Event listeners for rows (delegated so mobile focus stays stable)
+  $("rowsBody").addEventListener("change", (e) => {
+    const tr = e.target.closest("tr");
+    if (!tr) return;
+    const idx = parseInt(tr.dataset.idx, 10);
+    const r = rows[idx];
+    if (e.target.classList.contains("work-sel")) {
+      r.work = e.target.value;
+      r.mode = defaultModeForWork(r.work);
+      tr.querySelector(".mode-sel").value = r.mode;
+      tr.querySelector(".qty-inp").placeholder = r.mode === "flat" ? "—" : "0";
+    } else if (e.target.classList.contains("item-sel")) {
+      r.item = e.target.value;
+    } else if (e.target.classList.contains("size-sel")) {
+      r.size = e.target.value;
+    } else if (e.target.classList.contains("mode-sel")) {
+      r.mode = e.target.value;
+      tr.querySelector(".qty-inp").placeholder = r.mode === "flat" ? "—" : "0";
+    }
+    updateTotals();
+  });
 
-      const makeBlankRow = () => ({ id: uid(), item: "", isCustom: false, size: "", work: "", unit: "pcs", unitManual: false, qty: "", rate: "" });
-      const makeBlankBatch = (n) => Array.from({ length: n }, makeBlankRow);
+  $("rowsBody").addEventListener("input", (e) => {
+    const tr = e.target.closest("tr");
+    if (!tr) return;
+    const idx = parseInt(tr.dataset.idx, 10);
+    if (e.target.classList.contains("qty-inp")) rows[idx].qty = e.target.value;
+    if (e.target.classList.contains("rate-inp")) rows[idx].rate = e.target.value;
+    updateTotals();
+  });
 
-      function evalRow(row) {
-        const isTh = row.unit === "thousand", isFlat = row.unit === "flat";
-        const qS = String(row.qty ?? "").trim();
-        const rS = String(row.rate ?? "").trim();
-        const itemClean = String(row.item || "").trim();
-        const anyMeta = Boolean(itemClean || row.size || row.work);
-        const anyNum = isFlat ? rS !== "" : (qS !== "" || rS !== "");
-        if (!anyMeta && !anyNum) return { status: "empty", amount: 0 };
-        if (!anyNum) return { status: "incomplete", amount: 0, err: isFlat ? "Enter Rate (₹)." : (isTh ? "Enter Thousand & Rate." : "Enter Qty & Rate."), focus: isFlat ? "rate" : "qty" };
-        if (!isFlat && qS === "") return { status: "incomplete", amount: 0, err: isTh ? "Enter Thousand count." : "Enter Qty.", focus: "qty" };
-        if (rS === "") return { status: "incomplete", amount: 0, err: "Enter Rate (₹).", focus: "rate" };
-        const q = isFlat ? 1 : Number(qS);
-        const r = Number(rS);
-        if (!Number.isFinite(q) || (!isFlat && q <= 0)) return { status: "invalid", amount: 0, err: isTh ? "Invalid Thousand count." : "Qty must be above 0.", focus: "qty" };
-        if (!Number.isFinite(r) || r < 0) return { status: "invalid", amount: 0, err: "Rate cannot be negative.", focus: "rate" };
-        const cleanQ = isFlat ? 1 : (isTh ? r3(q) : r2(q));
-        const cleanR = r2(r);
-        return {
-          status: "ok",
-          amount: r2(cleanQ * cleanR),
-          itemObj: { item: itemClean, size: row.size, work: row.work, unit: row.unit, quantity: cleanQ, rate: cleanR }
-        };
+  $("rowsBody").addEventListener("click", (e) => {
+    if (!e.target.classList.contains("clear-row-btn")) return;
+    const idx = parseInt(e.target.closest("tr").dataset.idx, 10);
+    rows[idx] = { work: "", item: "", size: "", mode: "per_pc", qty: "", rate: "" };
+    renderRows();
+  });
+
+  $("discountInput").addEventListener("input", updateTotals);
+  $("paidInput").addEventListener("input", updateTotals);
+
+  $("btnSaveBill").addEventListener("click", saveCurrentBill);
+  $("btnWhatsApp").addEventListener("click", shareWhatsApp);
+  $("btnPrintPdf").addEventListener("click", printPdf);
+  $("btnDownloadPng").addEventListener("click", downloadPng);
+  $("btnNewBill").addEventListener("click", () => { resetForm(true); showStatus("New bill ready."); });
+  $("btnClearForm").addEventListener("click", () => {
+    if (confirm("Clear current form entries?")) resetForm(false);
+  });
+
+  $("btnPickContact").addEventListener("click", async () => {
+    if (!("contacts" in navigator && "ContactsManager" in window)) {
+      showStatus("Contact Picker is supported on Android Chrome only; type the number manually.");
+      return;
+    }
+    try {
+      const picked = await navigator.contacts.select(["name", "tel"], { multiple: false });
+      if (picked && picked[0]) {
+        if (picked[0].name?.[0] && !$("customerName").value) $("customerName").value = picked[0].name[0];
+        if (picked[0].tel?.[0]) $("customerPhone").value = picked[0].tel[0];
       }
+    } catch {
+      showStatus("Contact selection cancelled.");
+    }
+  });
 
-      function buildItemOptions(row) {
-        const opts = [`<option value="">Item</option>`];
-        ITEM_LIST.forEach((v) => opts.push(`<option value="${esc(v)}"${(!row.isCustom && v === row.item) ? " selected" : ""}>${esc(v)}</option>`));
-        opts.push(`<option value="__other__"${row.isCustom ? " selected" : ""}>Other...</option>`);
-        return opts.join("");
+  $("btnHistory").addEventListener("click", () => {
+    requirePin(() => {
+      renderHistory();
+      $("historyModal").classList.add("open");
+    });
+  });
+
+  $("historyList").addEventListener("click", (e) => {
+    const loadId = e.target.dataset.loadId;
+    const delId = e.target.dataset.delId;
+    if (loadId) {
+      const bill = getBills().find(b => b.id === loadId);
+      if (bill) loadBillIntoEditor(bill);
+    } else if (delId && confirm("Delete this saved bill permanently?")) {
+      saveBills(getBills().filter(b => b.id !== delId));
+      renderHistory();
+    }
+  });
+
+  $("btnSettings").addEventListener("click", () => {
+    requirePin(() => {
+      const s = getSettings();
+      $("setShopName").value = s.shopName;
+      $("setShopPhone").value = s.shopPhone;
+      $("setShopAddress").value = s.shopAddress;
+      $("setPin").value = s.pin;
+      $("settingsModal").classList.add("open");
+    });
+  });
+
+  $("btnSaveSettings").addEventListener("click", () => {
+    const pinVal = $("setPin").value.trim();
+    if (pinVal && !/^\d{4}$/.test(pinVal)) {
+      alert("PIN must be exactly 4 digits (or leave blank to disable).");
+      return;
+    }
+    saveSettingsObj({
+      shopName: $("setShopName").value.trim() || "Debnath Enterprise",
+      shopPhone: $("setShopPhone").value.trim(),
+      shopAddress: $("setShopAddress").value.trim(),
+      pin: pinVal
+    });
+    pinUnlocked = true;
+    $("settingsModal").classList.remove("open");
+    showStatus("Settings saved locally.");
+  });
+
+  $("btnExportBackup").addEventListener("click", () => {
+    const data = {
+      exportedAt: new Date().toISOString(),
+      settings: getSettings(),
+      counter: localStorage.getItem(STORAGE_COUNTER) || "1",
+      bills: getBills()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `debnath_backup_${todayISO()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  $("btnImportTrigger").addEventListener("click", () => $("importFileInput").click());
+  $("importFileInput").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (Array.isArray(parsed.bills)) saveBills(parsed.bills);
+        if (parsed.settings && typeof parsed.settings === "object") saveSettingsObj(parsed.settings);
+        if (parsed.counter) localStorage.setItem(STORAGE_COUNTER, String(parsed.counter));
+        showStatus("Backup imported successfully.");
+        $("settingsModal").classList.remove("open");
+      } catch {
+        alert("Invalid backup JSON file.");
       }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  });
 
-      function buildOptions(list, curVal, blankLabel) {
-        const opts = [`<option value="">${esc(blankLabel)}</option>`];
-        list.forEach((v) => opts.push(`<option value="${esc(v)}"${v === curVal ? " selected" : ""}>${esc(v)}</option>`));
-        if (curVal && !list.includes(curVal)) {
-          opts.push(`<option value="${esc(curVal)}" selected>${esc(curVal)}</option>`);
-        }
-        return opts.join("");
+  $("btnVerifyPin").addEventListener("click", () => {
+    const s = getSettings();
+    if ($("pinPromptInput").value.trim() === s.pin) {
+      pinUnlocked = true;
+      $("pinModal").classList.remove("open");
+      if (pendingPinAction) {
+        const fn = pendingPinAction;
+        pendingPinAction = null;
+        fn();
       }
-
-      function createRowEl(row, idx) {
-        const el = document.createElement("div");
-        el.className = "bb-row";
-        el.dataset.rowId = row.id;
-        el.innerHTML = `
-          <div class="bb-sl">${idx + 1}</div>
-          <div class="bb-cell">
-            <div class="bb-line1">
-              <select class="rw-item" aria-label="Item type row ${idx + 1}">${buildItemOptions(row)}</select>
-              <select class="rw-size" aria-label="Size row ${idx + 1}">${buildOptions(SIZE_LIST, row.size, "Size")}</select>
-              <select class="rw-work" aria-label="Work done row ${idx + 1}">${buildOptions(WORK_LIST, row.work, "Work")}</select>
-            </div>
-            <input class="bb-custom rw-custom${row.isCustom ? "" : " hide"}" type="text" placeholder="Type item name..." value="${esc(row.isCustom ? row.item : "")}">
-            <div class="bb-line2">
-              <input class="bb-qty rw-qty" type="number" inputmode="numeric" min="1" step="1" placeholder="Qty" aria-label="Quantity row ${idx + 1}" value="${esc(row.qty)}">
-              <div class="bb-qty-dash rw-dash hide">—</div>
-              <select class="bb-unit rw-unit" aria-label="Rate type row ${idx + 1}">
-                <option value="pcs"${row.unit === "pcs" ? " selected" : ""}>Pc</option>
-                <option value="thousand"${row.unit === "thousand" ? " selected" : ""}>/1k</option>
-                <option value="flat"${row.unit === "flat" ? " selected" : ""}>Cut</option>
-              </select>
-              <input class="bb-rate rw-rate" type="number" inputmode="decimal" min="0" step="any" placeholder="Rate ₹" aria-label="Rate row ${idx + 1}" value="${esc(row.rate)}">
-              <span class="bb-amt rw-amt">₹0</span>
-              <button type="button" class="bb-del" data-action="del" aria-label="Clear or remove row ${idx + 1}">×</button>
-            </div>
-            <div class="bb-hint rw-hint hide"></div>
-          </div>
-        `;
-        updateRowUI(el, row);
-        return el;
-      }
-
-      function updateRowUI(el, row) {
-        const isTh = row.unit === "thousand", isFlat = row.unit === "flat";
-        const qtyIn = el.querySelector(".rw-qty");
-        const dashEl = el.querySelector(".rw-dash");
-        const unitSel = el.querySelector(".rw-unit");
-        const rateIn = el.querySelector(".rw-rate");
-        const customIn = el.querySelector(".rw-custom");
-        const amtEl = el.querySelector(".rw-amt");
-        const hint = el.querySelector(".rw-hint");
-
-        if (unitSel.value !== row.unit) unitSel.value = row.unit;
-        customIn.classList.toggle("hide", !row.isCustom);
-        qtyIn.classList.toggle("hide", isFlat);
-        dashEl.classList.toggle("hide", !isFlat);
-
-        if (!isFlat) {
-          qtyIn.setAttribute("inputmode", isTh ? "decimal" : "numeric");
-          qtyIn.setAttribute("min", isTh ? "0.001" : "1");
-          qtyIn.setAttribute("step", isTh ? "any" : "1");
-          qtyIn.placeholder = isTh ? "12" : "Qty";
-        }
-        rateIn.placeholder = isTh ? "₹/1k" : "Rate ₹";
-
-        const ev = evalRow(row);
-        el.classList.toggle("has-val", ev.status === "ok");
-        el.classList.toggle("has-err", ev.status === "invalid");
-        amtEl.textContent = ev.status === "ok" ? inr(ev.amount) : (ev.status === "invalid" ? "Check!" : "—");
-
-        if (isTh) {
-          const qStr = String(row.qty ?? "").trim();
-          const qNum = Number(qStr);
-          hint.classList.remove("hide");
-          if (qStr === "" || !Number.isFinite(qNum) || qNum <= 0) {
-            hint.textContent = "Per 1,000: type 12 for 12,000 • 50 for 50,000 • 100 for 1 Lakh";
-            hint.className = "bb-hint rw-hint";
-          } else if (qNum >= 1000) {
-            hint.textContent = `Check! ${fmtCount(qNum)}k = ${fmtCount(qNum * 1000)} Nos. For 12,000, type 12.`;
-            hint.className = "bb-hint rw-hint err";
-          } else {
-            hint.textContent = `Auto count: ${fmtNumShort(qNum)}`;
-            hint.className = "bb-hint rw-hint ok";
-          }
-        } else if (ev.status === "invalid") {
-          hint.classList.remove("hide");
-          hint.textContent = ev.err;
-          hint.className = "bb-hint rw-hint err";
-        } else if (isFlat && ev.status === "ok") {
-          hint.classList.remove("hide");
-          hint.textContent = "Cutting (Rate only — no quantity)";
-          hint.className = "bb-hint rw-hint ok";
-        } else {
-          hint.classList.add("hide");
-        }
-      }
-
-      function renderAllBillRows() {
-        const list = $("billRowsList");
-        list.innerHTML = "";
-        billRows.forEach((row, idx) => list.appendChild(createRowEl(row, idx)));
-        updateFormSummary();
-      }
-
-      function renumberBillRows() {
-        $("billRowsList").querySelectorAll(".bb-row").forEach((el, idx) => {
-          el.querySelector(".bb-sl").textContent = String(idx + 1);
-        });
-      }
-
-      function appendBlankRows(count) {
-        const list = $("billRowsList");
-        let firstNew = null;
-        for (let i = 0; i < count; i++) {
-          const row = makeBlankRow();
-          billRows.push(row);
-          const el = createRowEl(row, billRows.length - 1);
-          list.appendChild(el);
-          if (!firstNew) firstNew = el;
-        }
-        updateFormSummary();
-        if (firstNew) firstNew.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-
-      function updateFormSummary() {
-        let total = 0, okCount = 0, hasInvalid = false;
-        billRows.forEach((row) => {
-          const ev = evalRow(row);
-          if (ev.status === "ok") { total = r2(total + ev.amount); okCount++; }
-          else if (ev.status === "invalid") hasInvalid = true;
-        });
-        const pS = $("paidIn").value.trim();
-        const p = pS === "" ? 0 : Number(pS);
-        const pValid = Number.isFinite(p) && p >= 0;
-        const st = $("prevStatus");
-
-        $("filledBadge").textContent = `${okCount} ${okCount === 1 ? "item" : "items"} filled`;
-
-        if (hasInvalid || !pValid) {
-          $("prevTotal").textContent = "-";
-          $("prevDueLbl").textContent = "Check inputs";
-          $("prevDue").textContent = "-";
-          st.textContent = "INVALID NUMBER";
-          st.className = "badge b-check";
-          return;
-        }
-        if (okCount === 0) {
-          $("prevTotal").textContent = "₹0";
-          $("prevDueLbl").textContent = "Pending (Due)";
-          $("prevDue").textContent = "₹0";
-          st.textContent = "FILL ANY ROW";
-          st.className = "badge b-paid";
-          return;
-        }
-        const c = calcStatus(total, p);
-        $("prevTotal").textContent = inr(c.total);
-        $("prevDueLbl").textContent = c.st === "check" ? "Extra Entered" : "Pending (Due)";
-        $("prevDue").textContent = inr(c.st === "check" ? c.over : c.due);
-        st.textContent = c.lbl;
-        st.className = `badge b-${c.st}`;
-      }
-
-      const normWa = (raw) => {
-        let d = String(raw || "").replace(/\D/g, "");
-        if (d.startsWith("00") && d.length >= 12) d = d.slice(2);
-        if (d.length === 10) return "91" + d;
-        if (d.length === 11 && d[0] === "0") return "91" + d.slice(1);
-        if (d.length === 12 && d.startsWith("91")) return d;
-        if (d.length >= 11 && d.length <= 15) return d;
-        return "";
-      };
-      const cleanPhoneForInput = (raw) => {
-        const n = normWa(raw);
-        if (!n) return String(raw || "").trim();
-        if (n.length === 12 && n.startsWith("91")) return n.slice(2);
-        return "+" + n;
-      };
-      const fmtPhone = (raw) => {
-        const n = normWa(raw);
-        if (!n) return "";
-        if (n.length === 12 && n.startsWith("91")) return `+91 ${n.slice(2, 7)} ${n.slice(7)}`;
-        return "+" + n;
-      };
-      const waUrl = (phone, text) => {
-        const n = normWa(phone);
-        const base = n ? `https://wa.me/${n}` : "https://wa.me/";
-        return text ? `${base}?text=${encodeURIComponent(text)}` : base;
-      };
-      const canPickContact = () => window.isSecureContext && "contacts" in navigator && "ContactsManager" in window && typeof navigator.contacts.select === "function";
-      const dedupePhones = (list) => {
-        const seen = new Set(), out = [];
-        (Array.isArray(list) ? list : []).forEach((p) => {
-          const clean = String(p || "").trim(); if (!clean) return;
-          const key = normWa(clean) || clean.replace(/\D/g, "") || clean;
-          if (!seen.has(key)) { seen.add(key); out.push(clean); }
-        });
-        return out;
-      };
-      const renderMultiNums = (containerId, phones, phoneId, onPicked) => {
-        const box = $(containerId);
-        if (!phones || phones.length < 2) { box.classList.add("hide"); box.innerHTML = ""; box.onclick = null; return; }
-        box.classList.remove("hide");
-        box.innerHTML = phones.map((p) => `<button type="button" class="pchip" data-p="${esc(p)}">${esc(fmtPhone(p) || p)}</button>`).join("");
-        box.onclick = (e) => {
-          const btn = e.target.closest(".pchip"); if (!btn) return;
-          $(phoneId).value = cleanPhoneForInput(btn.dataset.p || "");
-          onPicked();
-        };
-      };
-      async function pickContact({ phoneId, nameId, multiId, onPicked }) {
-        if (!canPickContact()) {
-          toast("Contact picker works in Chrome/Edge on Android. Type or paste the number.", true);
-          $(phoneId).focus();
-          return;
-        }
-        try {
-          let props = ["name", "tel"];
-          if (typeof navigator.contacts.getProperties === "function") {
-            const avail = await navigator.contacts.getProperties();
-            props = props.filter((p) => avail.includes(p));
-            if (!props.includes("tel")) {
-              toast("This browser cannot read phone numbers from Contacts.", true);
-              return;
-            }
-          }
-          const res = await navigator.contacts.select(props, { multiple: false });
-          if (!res || !res.length) return;
-          const c = res[0];
-          const name = Array.isArray(c.name) && c.name[0] ? String(c.name[0]).trim() : "";
-          const tels = dedupePhones(c.tel);
-          if (nameId && name && !$(nameId).value.trim()) $(nameId).value = name;
-          if (!tels.length) {
-            toast(name ? `${name} has no saved phone number.` : "No phone number on that contact.", true);
-            return;
-          }
-          $(phoneId).value = cleanPhoneForInput(tels[0]);
-          renderMultiNums(multiId, tels, phoneId, onPicked);
-          onPicked();
-          const shown = fmtPhone(tels[0]) || tels[0];
-          toast(tels.length > 1 ? `Picked ${name || shown}. Tap a number chip below if needed.` : `Picked: ${name ? name + " (" + shown + ")" : shown}`);
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-          toast("Could not open Contacts. Please type or paste the number.", true);
-        }
-      }
-
-      const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "toast show" + (err ? " err" : ""); clearTimeout(toastT); toastT = setTimeout(() => t.className = "toast", 3000); };
-      const save = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); return true; } catch { toast("Storage full or blocked. Download a backup!", true); return false; } };
-      const loadOrders = () => { try { const p = JSON.parse(localStorage.getItem(K_ORDERS) || "[]"); orders = Array.isArray(p) ? p : []; } catch { orders = []; } ensureBillNos(); };
-      const ensureBillNos = () => { let mx = orders.reduce((m, o) => Math.max(m, Number(o.billNo) || 0), 0), ch = false; orders.forEach((o) => { if (!o.billNo) { o.billNo = ++mx; ch = true; } }); if (ch) save(K_ORDERS, orders); };
-      const nextBillNo = () => orders.reduce((m, o) => Math.max(m, Number(o.billNo) || 0), 0) + 1;
-      const getPin = () => { try { const p = localStorage.getItem(K_PIN) || ""; return /^\d{4}$/.test(p) ? p : ""; } catch { return ""; } };
-      const getShop = () => {
-        try {
-          const raw = localStorage.getItem(K_SHOP);
-          if (raw) { const o = JSON.parse(raw); return { name: String(o.name || "").trim(), phone: String(o.phone || "").trim(), addr: String(o.addr || "").trim() }; }
-          return { name: (localStorage.getItem("shop_accounts_shop_name_v1") || "").trim(), phone: "", addr: "" };
-        } catch { return { name: "", phone: "", addr: "" }; }
-      };
-
-      const dlUrl = (name, url) => { const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
-      const dlFile = (name, content, type) => { const u = URL.createObjectURL(new Blob([content], { type })); dlUrl(name, u); setTimeout(() => URL.revokeObjectURL(u), 1000); };
-
-      async function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(text); return true; } catch {} }
-        const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
-        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-        let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); return ok;
-      }
-
-      function syncFormWa() {
-        const raw = $("phoneIn").value.trim(), fmt = fmtPhone(raw), hint = $("formWaHint");
-        $("formWaBtn").href = waUrl(raw, "");
-        if (!raw) {
-          hint.textContent = "Tap Pick Contact (Android Chrome) or type a number.";
-          hint.className = "wa-hint";
-          renderMultiNums("formMultiNums", [], "phoneIn", syncFormWa);
-        } else if (fmt) {
-          hint.textContent = `WhatsApp ready: ${fmt}`;
-          hint.className = "wa-hint ok";
-        } else {
-          hint.textContent = "Enter 10 digits (or include country code).";
-          hint.className = "wa-hint err";
-        }
-      }
-
-      function syncQuickWa() {
-        const raw = $("qWaPhoneIn").value.trim(), msg = $("qWaMsgIn").value.trim(), fmt = fmtPhone(raw), prev = $("qWaPreview");
-        $("qWaOpenLink").href = waUrl(raw, msg);
-        if (!raw) {
-          prev.textContent = "10-digit Indian numbers automatically use +91.";
-          prev.className = "wa-hint";
-          renderMultiNums("qWaMultiNums", [], "qWaPhoneIn", syncQuickWa);
-        } else if (fmt) {
-          prev.textContent = `Will open WhatsApp for: ${fmt}`;
-          prev.className = "wa-hint ok";
-        } else {
-          prev.textContent = "Enter at least 10 digits (or include country code).";
-          prev.className = "wa-hint err";
-        }
-      }
-
-      function openWa() {
-        $("qWaPhoneIn").value = ""; $("qWaMsgIn").value = "";
-        renderMultiNums("qWaMultiNums", [], "qWaPhoneIn", syncQuickWa);
-        const seen = new Set(), recent = [];
-        orders.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).forEach((o) => {
-          const n = normWa(o.phone);
-          if (n && !seen.has(n) && recent.length < 6) { seen.add(n); recent.push({ name: o.customer, phone: o.phone }); }
-        });
-        $("qWaRecentWrap").classList.toggle("hide", !recent.length);
-        $("qWaRecent").innerHTML = recent.map((p) => `<button type="button" class="pchip" data-p="${esc(p.phone)}">${esc(p.name)} (${esc(fmtPhone(p.phone))})</button>`).join("");
-        syncQuickWa();
-        $("waModal").classList.add("open");
-      }
-      const closeWa = () => $("waModal").classList.remove("open");
-
-      function syncBillWa() {
-        const raw = $("billPhoneIn").value.trim(), fmt = fmtPhone(raw), hint = $("billWaHint");
-        const order = orders.find((x) => x.id === billId), orig = order ? String(order.phone || "").trim() : "";
-        $("waLink").href = waUrl(raw, $("billMsgBox").value);
-        $("waChatOnlyLink").href = waUrl(raw, "");
-        if (!raw) {
-          hint.textContent = "Leave blank to choose a chat in WhatsApp when sending text, or tap Pick Contact.";
-          hint.className = "wa-hint";
-          renderMultiNums("billMultiNums", [], "billPhoneIn", syncBillWa);
-        } else if (fmt) {
-          hint.textContent = `Will open WhatsApp for: ${fmt}`;
-          hint.className = "wa-hint ok";
-        } else {
-          hint.textContent = "Enter 10 digits (or include country code).";
-          hint.className = "wa-hint err";
-        }
-        $("saveBillPhoneBtn").classList.toggle("hide", !(order && raw !== orig && (raw === "" || Boolean(fmt))));
-      }
-
-      function wrapLines(ctx, text, maxW) {
-        const words = String(text || "").split(/\s+/).filter(Boolean);
-        if (!words.length) return [""];
-        const out = []; let cur = words[0];
-        for (let i = 1; i < words.length; i++) { const t = cur + " " + words[i]; if (ctx.measureText(t).width <= maxW) cur = t; else { out.push(cur); cur = words[i]; } }
-        out.push(cur); return out;
-      }
-
-      function drawBillCanvas(o) {
-        const items = getOrderItems(o), c = calcOrder(o), shop = getShop();
-        const isMulti = items.length > 1;
-        const W = 720, P = 40, IW = W - P * 2;
-        const mCanvas = document.createElement("canvas"), mCtx = mCanvas.getContext("2d");
-
-        const shopSub = [shop.addr, shop.phone ? `Ph: ${shop.phone}` : ""].filter(Boolean).join(" • ");
-        const headerH = shopSub ? 156 : 128;
-        mCtx.font = "700 25px system-ui,-apple-system,Roboto,sans-serif";
-        const custLines = wrapLines(mCtx, o.customer, IW - 20);
-        const billToH = 38 + custLines.length * 32 + (o.phone ? 28 : 0);
-
-        // Table column widths (sum = 640)
-        const colSL = 44, colPart = 276, colQty = 116, colRate = 98, colAmt = 106;
-        const xSL = P, xPart = P + colSL, xQty = xPart + colPart, xRate = xQty + colQty, xAmt = xRate + colRate;
-        const tableHdrH = 38;
-
-        let wrapped = [], lineRows = [], extraWrapped = [], rowsAreaH = 0, extraH = 0, detailH = 0;
-        if (!isMulti) {
-          const it = items[0], isTh = it.unit === "thousand", isFlat = it.unit === "flat";
-          const details = [];
-          if (it.item) details.push(["Item", it.item]);
-          if (it.size) details.push(["Size", it.size]);
-          if (it.work && it.work !== it.item) details.push(["Work Done", workLabel(it.work)]);
-          if (o.serial) details.push(["Serial No.", o.serial]);
-          if (isTh) { details.push(["Numbers", fmtNumShort(it.quantity)]); details.push(["Rate", `${inr(it.rate)} / 1,000`]); }
-          else if (isFlat) { details.push(["Rate", inr(it.rate)]); }
-          else { details.push(["Qty × Rate", `${it.quantity} × ${inr(it.rate)}`]); }
-          if (o.notes) details.push(["Notes", o.notes]);
-          mCtx.font = "600 22px system-ui,-apple-system,Roboto,sans-serif";
-          wrapped = details.map(([k, v]) => [k, wrapLines(mCtx, v, IW - 205)]);
-          detailH = wrapped.reduce((s, [, ls]) => s + Math.max(36, ls.length * 30 + 10), 26);
-        } else {
-          lineRows = items.map((it, idx) => {
-            mCtx.font = "600 18px system-ui,-apple-system,Roboto,sans-serif";
-            const pLines = wrapLines(mCtx, rowShortTitle(it), colPart - 16);
-            const qText = it.unit === "thousand" ? `${fmtCount(it.quantity * 1000)} Nos.` : (it.unit === "flat" ? "—" : String(it.quantity));
-            const rText = it.unit === "thousand" ? `${inr(it.rate)}/1k` : inr(it.rate);
-            const rh = Math.max(40, pLines.length * 24 + 16);
-            return { sl: String(idx + 1), pLines, qText, rText, amt: inr(calcRow(it)), rh };
-          });
-          rowsAreaH = lineRows.reduce((s, r) => s + r.rh, 0);
-          const extraMeta = [];
-          if (o.serial) extraMeta.push(`Serial No.: ${o.serial}`);
-          if (o.notes) extraMeta.push(`Notes: ${o.notes}`);
-          mCtx.font = "500 18px system-ui,-apple-system,Roboto,sans-serif";
-          extraWrapped = extraMeta.map((txt) => wrapLines(mCtx, txt, IW - 28));
-          extraH = extraWrapped.length ? 16 + extraWrapped.reduce((s, ls) => s + ls.length * 24 + 4, 0) : 0;
-          detailH = tableHdrH + rowsAreaH + extraH;
-        }
-
-        const totalBoxH = 198;
-        const H = headerH + 62 + billToH + detailH + totalBoxH + 88;
-        const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-        const ctx = cv.getContext("2d");
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = "#0f4c5c"; ctx.fillRect(0, 0, W, headerH);
-        ctx.fillStyle = "#ffffff"; ctx.textAlign = "left";
-        ctx.font = "800 34px system-ui,-apple-system,Roboto,sans-serif";
-        ctx.fillText(shop.name || DEFAULT_APP_NAME, P, 62);
-        ctx.font = "500 20px system-ui,-apple-system,Roboto,sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,.9)";
-        ctx.fillText("Printing • Numbering • Binding • Cutting", P, 98);
-        if (shopSub) { ctx.font = "500 18px system-ui,-apple-system,Roboto,sans-serif"; ctx.fillText(shopSub, P, 130); }
-
-        let y = headerH + 38;
-        ctx.fillStyle = "#0f4c5c"; ctx.font = "800 22px system-ui,-apple-system,Roboto,sans-serif";
-        ctx.fillText(`BILL NO: ${fmtBill(o.billNo)}`, P, y);
-        ctx.textAlign = "right"; ctx.fillStyle = "#526572"; ctx.font = "600 21px system-ui,-apple-system,Roboto,sans-serif";
-        ctx.fillText(`Date: ${fmtDate(o.date)}`, W - P, y);
-        ctx.textAlign = "left"; y += 18;
-        ctx.strokeStyle = "#d5e0e6"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke();
-
-        y += 34; ctx.fillStyle = "#526572"; ctx.font = "700 17px system-ui,-apple-system,Roboto,sans-serif"; ctx.fillText("BILL TO PARTY", P, y);
-        y += 32; ctx.fillStyle = "#12212b"; ctx.font = "700 25px system-ui,-apple-system,Roboto,sans-serif";
-        custLines.forEach((l) => { ctx.fillText(l, P, y); y += 32; });
-        if (o.phone) { ctx.fillStyle = "#526572"; ctx.font = "500 20px system-ui,-apple-system,Roboto,sans-serif"; ctx.fillText(`Phone: ${fmtPhone(o.phone) || o.phone}`, P, y); y += 28; }
-
-        y += 8;
-        if (!isMulti) {
-          ctx.fillStyle = "#f3f6f8"; ctx.fillRect(P, y, IW, detailH);
-          ctx.strokeStyle = "#cbd8e0"; ctx.lineWidth = 1.5; ctx.strokeRect(P, y, IW, detailH);
-          let dy = y + 36;
-          wrapped.forEach(([k, ls]) => {
-            ctx.fillStyle = "#526572"; ctx.font = "700 20px system-ui,-apple-system,Roboto,sans-serif"; ctx.textAlign = "left"; ctx.fillText(k, P + 18, dy);
-            ctx.fillStyle = "#12212b"; ctx.font = "600 22px system-ui,-apple-system,Roboto,sans-serif";
-            ls.forEach((l, i) => ctx.fillText(l, P + 190, dy + i * 30));
-            dy += Math.max(36, ls.length * 30 + 10);
-          });
-        } else {
-          ctx.fillStyle = "#ffffff"; ctx.fillRect(P, y, IW, detailH);
-          ctx.fillStyle = "#e0f0f4"; ctx.fillRect(P, y, IW, tableHdrH);
-          ctx.fillStyle = "#09333e"; ctx.font = "800 15px system-ui,-apple-system,Roboto,sans-serif";
-          ctx.textAlign = "center"; ctx.fillText("SL", xSL + colSL / 2, y + 24);
-          ctx.textAlign = "left"; ctx.fillText("PARTICULARS", xPart + 8, y + 24);
-          ctx.textAlign = "center"; ctx.fillText("QTY", xQty + colQty / 2, y + 24);
-          ctx.textAlign = "right"; ctx.fillText("RATE", xRate + colRate - 8, y + 24);
-          ctx.textAlign = "right"; ctx.fillText("AMOUNT", xAmt + colAmt - 8, y + 24);
-
-          let ry = y + tableHdrH;
-          lineRows.forEach((r, i) => {
-            if (i % 2 === 1) { ctx.fillStyle = "#f5f9fb"; ctx.fillRect(P, ry, IW, r.rh); }
-            ctx.strokeStyle = "#cbd8e0"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(P, ry); ctx.lineTo(W - P, ry); ctx.stroke();
-            ctx.fillStyle = "#12212b"; ctx.font = "700 17px system-ui,-apple-system,Roboto,sans-serif";
-            ctx.textAlign = "center"; ctx.fillText(r.sl, xSL + colSL / 2, ry + 26);
-            ctx.textAlign = "left"; ctx.font = "600 18px system-ui,-apple-system,Roboto,sans-serif";
-            r.pLines.forEach((l, j) => ctx.fillText(l, xPart + 8, ry + 26 + j * 24));
-            ctx.textAlign = "center"; ctx.font = "500 16px system-ui,-apple-system,Roboto,sans-serif";
-            ctx.fillText(r.qText, xQty + colQty / 2, ry + 26);
-            ctx.textAlign = "right"; ctx.fillText(r.rText, xRate + colRate - 8, ry + 26);
-            ctx.font = "700 18px system-ui,-apple-system,Roboto,sans-serif";
-            ctx.fillText(r.amt, xAmt + colAmt - 8, ry + 26);
-            ry += r.rh;
-          });
-
-          // Vertical bill-book column dividers
-          ctx.strokeStyle = "#cbd8e0"; ctx.lineWidth = 1;
-          [xPart, xQty, xRate, xAmt].forEach((vx) => {
-            ctx.beginPath(); ctx.moveTo(vx, y); ctx.lineTo(vx, y + tableHdrH + rowsAreaH); ctx.stroke();
-          });
-
-          if (extraWrapped.length) {
-            ctx.beginPath(); ctx.moveTo(P, ry); ctx.lineTo(W - P, ry); ctx.stroke();
-            let ey = ry + 26;
-            ctx.textAlign = "left"; ctx.fillStyle = "#526572"; ctx.font = "500 18px system-ui,-apple-system,Roboto,sans-serif";
-            extraWrapped.forEach((ls) => { ls.forEach((l) => { ctx.fillText(l, P + 14, ey); ey += 24; }); ey += 4; });
-          }
-          ctx.strokeStyle = "#0f4c5c"; ctx.lineWidth = 1.5; ctx.strokeRect(P, y, IW, detailH);
-        }
-
-        y += detailH + 26;
-        const row = (lbl, val, bold, col) => {
-          ctx.textAlign = "left"; ctx.fillStyle = col || "#12212b"; ctx.font = `${bold ? "800 26px" : "600 22px"} system-ui,-apple-system,Roboto,sans-serif`; ctx.fillText(lbl, P + 10, y);
-          ctx.textAlign = "right"; ctx.fillText(val, W - P - 10, y); y += bold ? 42 : 36;
-        };
-        row("Total Bill", inr(c.total), true, "#12212b");
-        row("Amount Paid", inr(o.paid), false, "#11643c");
-        if (c.st === "check") row("Extra Entered", inr(c.over), false, "#991b1b");
-        else row("Pending Due", inr(c.due), false, c.due > 0 ? "#8a5300" : "#526572");
-
-        const pillBg = c.st === "paid" ? "#e3f6eb" : (c.st === "pending" ? "#fff4df" : "#fde8e8");
-        const pillInk = c.st === "paid" ? "#11643c" : (c.st === "pending" ? "#8a5300" : "#991b1b");
-        y += 8; ctx.fillStyle = pillBg; ctx.fillRect(P, y, IW, 48);
-        ctx.fillStyle = pillInk; ctx.textAlign = "center"; ctx.font = "800 21px system-ui,-apple-system,Roboto,sans-serif";
-        ctx.fillText(`STATUS: ${c.lbl}`, W / 2, y + 32);
-
-        ctx.fillStyle = "#526572"; ctx.font = "600 19px system-ui,-apple-system,Roboto,sans-serif";
-        ctx.fillText("Thank you for your business!", W / 2, H - 30);
-        return cv;
-      }
-
-      function renderBillImage(o) {
-        const cv = drawBillCanvas(o);
-        billDataUrl = cv.toDataURL("image/png"); billBlob = null;
-        cv.toBlob((b) => { billBlob = b; }, "image/png");
-        $("billPreviewImg").src = billDataUrl; $("printImg").src = billDataUrl;
-      }
-
-      function buildBillText(o) {
-        const items = getOrderItems(o), c = calcOrder(o), shop = getShop();
-        const itemLines = [];
-        if (items.length === 1) {
-          const it = items[0], isTh = it.unit === "thousand", isFlat = it.unit === "flat";
-          if (it.item) itemLines.push(`Item: ${it.item}`);
-          if (it.size) itemLines.push(`Size: ${it.size}`);
-          if (it.work && it.work !== it.item) itemLines.push(`Work Done: ${workLabel(it.work)}`);
-          if (o.serial) itemLines.push(`Serial No.: ${o.serial}`);
-          if (isTh) { itemLines.push(`Numbers: ${fmtNumShort(it.quantity)}`); itemLines.push(`Rate: ${inr(it.rate)} / 1,000`); }
-          else if (isFlat) { itemLines.push(`Rate: ${inr(it.rate)}`); }
-          else { itemLines.push(`Quantity: ${it.quantity} × ${inr(it.rate)}`); }
-        } else {
-          if (o.serial) itemLines.push(`Serial No.: ${o.serial}`);
-          items.forEach((it, idx) => {
-            itemLines.push(`${idx + 1}. ${rowShortTitle(it)} — ${rowQtyRateText(it)} = ${inr(calcRow(it))}`);
-          });
-          itemLines.push("--------------------");
-        }
-        return [
-          `*${shop.name || DEFAULT_APP_NAME}*${shop.addr ? " — " + shop.addr : ""}`,
-          shop.phone ? `Phone: ${shop.phone}` : "",
-          `Bill No.: ${fmtBill(o.billNo)}  |  Date: ${fmtDate(o.date)}`,
-          `Party: ${o.customer}`,
-          "--------------------",
-          ...itemLines,
-          `*Total Bill: ${inr(c.total)}*`,
-          `Paid: ${inr(o.paid)}`,
-          c.st === "pending" ? `Pending Due: ${inr(c.due)}` : (c.st === "check" ? `Extra Entered: ${inr(c.over)}` : ""),
-          `Status: ${c.lbl}`,
-          o.notes ? `Notes: ${o.notes}` : "",
-          "--------------------",
-          "Thank you!"
-        ].filter((x) => x !== "").join("\n");
-      }
-
-      function openBill(id) {
-        const o = orders.find((x) => x.id === id); if (!o) return;
-        billId = o.id; billFileName = `${fmtBill(o.billNo)}_${o.customer.replace(/[^a-z0-9]+/gi, "_")}.png`;
-        renderBillImage(o);
-        renderMultiNums("billMultiNums", [], "billPhoneIn", syncBillWa);
-        $("billModalTitle").textContent = `${fmtBill(o.billNo)} — ${o.customer}`;
-        $("billPhoneIn").value = o.phone || "";
-        $("billMsgBox").value = buildBillText(o);
-        syncBillWa();
-        $("billModal").classList.add("open");
-      }
-      const closeBill = () => { billId = null; $("billModal").classList.remove("open"); };
-
-      const tab = (name) => {
-        document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${name}`));
-        if (name === "records") renderOrders();
-      };
-      const refreshShopUI = () => {
-        const s = getShop();
-        $("shopNameIn").value = s.name;
-        $("shopPhoneIn").value = s.phone;
-        $("shopAddrIn").value = s.addr;
-        const activeName = s.name || DEFAULT_APP_NAME;
-        $("brandTitle").textContent = activeName;
-        document.title = activeName;
-      };
-      const refreshPinUI = () => {
-        const has = Boolean(getPin());
-        $("pinBadge").textContent = has ? "ON" : "OFF"; $("pinBadge").className = "badge " + (has ? "b-paid" : "b-pending");
-        $("curPinWrap").classList.toggle("hide", !has); $("remPinBtn").classList.toggle("hide", !has); $("quickLockBtn").classList.toggle("hide", !has);
-        $("savePinBtn").textContent = has ? "Change PIN" : "Enable PIN";
-      };
-      const showLock = () => { if (!getPin()) return; $("unlockPinIn").value = ""; $("unlockError").textContent = ""; $("lockScreen").classList.add("open"); setTimeout(() => $("unlockPinIn").focus(), 60); };
-
-      function renderSummary() {
-        let work = 0, rec = 0, pend = 0, pCnt = 0;
-        orders.forEach((o) => {
-          const c = calcOrder(o);
-          work = r2(work + c.total);
-          rec = r2(rec + (Number(o.paid) || 0));
-          if (c.st === "pending") { pend = r2(pend + c.due); pCnt++; }
-        });
-        $("sumWork").textContent = inr(work); $("sumReceived").textContent = inr(rec); $("sumPending").textContent = inr(pend);
-        $("sumOrders").textContent = `${orders.length} ${orders.length === 1 ? "order" : "orders"}`;
-        $("sumPendingCount").textContent = `${pCnt} due`; $("recCount").textContent = String(orders.length);
-      }
-
-      function renderOrders() {
-        const q = $("searchIn").value.trim().toLowerCase();
-        const list = orders.filter((o) => {
-          const c = calcOrder(o);
-          if (filter !== "all" && c.st !== filter) return false;
-          if (!q) return true;
-          const items = getOrderItems(o);
-          const itemHay = items.map((it) => {
-            const extraNum = it.unit === "thousand" ? `${Math.round(it.quantity * 1000)} ${fmtNumShort(it.quantity)} thousand lakh` : "";
-            return `${it.item} ${it.size} ${it.work} ${extraNum}`;
-          }).join(" ");
-          return `${fmtBill(o.billNo)} ${o.customer} ${o.phone || ""} ${fmtPhone(o.phone)} ${itemHay} ${o.serial || ""} ${o.date} ${fmtDate(o.date)} ${o.notes || ""}`.toLowerCase().includes(q);
-        }).sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
-
-        if (!list.length) { $("ordersList").innerHTML = `<div class="empty">${orders.length ? "No orders match your search or filter." : "No orders yet. Tap <strong>+ New Order</strong> to create your first bill."}</div>`; return; }
-        $("ordersList").innerHTML = list.map((o) => {
-          const c = calcOrder(o), items = getOrderItems(o);
-          const waTag = o.phone ? (normWa(o.phone)
-            ? `<br><a class="wa-pill" href="${esc(waUrl(o.phone, ""))}" target="_blank" rel="noopener noreferrer">WhatsApp: ${esc(fmtPhone(o.phone))} ↗</a>`
-            : `<br>Phone: ${esc(o.phone)}`) : "";
-          let metaHtml = "";
-          if (items.length === 1) {
-            const it = items[0];
-            const parts1 = [it.item, it.size ? `Size: ${it.size}` : "", it.work && it.work !== it.item ? it.work : ""].filter(Boolean);
-            const line1 = parts1.length ? `${parts1.map(esc).join(" &bull; ")}<br>` : "";
-            metaHtml = `${line1}${esc(fmtDate(o.date))} &bull; ${esc(rowQtyRateText(it))}${o.serial ? ` &bull; Serial: ${esc(o.serial)}` : ""}${waTag}`;
-          } else {
-            metaHtml = `${esc(fmtDate(o.date))} &bull; ${items.length} items${o.serial ? ` &bull; Serial: ${esc(o.serial)}` : ""}${waTag}`;
-          }
-          const rowsBlock = items.length > 1
-            ? `<div class="ord-items">${items.map((it, idx) => `<div class="ord-item-line"><div><strong>${idx + 1}. ${esc(rowShortTitle(it))}</strong><div class="oi-sub">${esc(rowQtyRateText(it))}</div></div><span class="oi-amt">${esc(inr(calcRow(it)))}</span></div>`).join("")}</div>`
-            : "";
-          return `<article class="ord">
-            <div class="ord-top">
-              <div>
-                <h3>${esc(o.customer)}<span class="btag">${esc(fmtBill(o.billNo))}</span></h3>
-                <div class="meta">${metaHtml}</div>
-              </div>
-              <span class="badge b-${c.st}">${esc(c.lbl)}</span>
-            </div>
-            ${rowsBlock}
-            <div class="nums">
-              <div><div class="nl">Total</div><div class="nv">${esc(inr(c.total))}</div></div>
-              <div><div class="nl">Paid</div><div class="nv">${esc(inr(o.paid))}</div></div>
-              <div><div class="nl">${c.st === "check" ? "Extra" : "Pending"}</div><div class="nv">${esc(inr(c.st === "check" ? c.over : c.due))}</div></div>
-            </div>
-            ${o.notes ? `<p class="onote">${esc(o.notes)}</p>` : ""}
-            <div class="acts">
-              <button type="button" class="btn btn-sm btn-bill" data-a="bill" data-id="${esc(o.id)}">Bill / WhatsApp</button>
-              ${c.st === "pending" ? `<button type="button" class="btn btn-sm btn-pay" data-a="pay" data-id="${esc(o.id)}">+ Pay</button>` : ""}
-              <button type="button" class="btn btn-s btn-sm" data-a="edit" data-id="${esc(o.id)}">Edit</button>
-              <button type="button" class="btn btn-d btn-sm" data-a="del" data-id="${esc(o.id)}">Delete</button>
-            </div>
-          </article>`;
-        }).join("");
-      }
-
-      function resetForm() {
-        editId = null;
-        $("orderForm").reset();
-        $("dateIn").value = today();
-        billRows = makeBlankBatch(START_ROWS);
-        renderMultiNums("formMultiNums", [], "phoneIn", syncFormWa);
-        $("formTitle").textContent = "New Bill";
-        $("saveBtn").textContent = "Save Bill";
-        $("editBanner").classList.remove("on");
-        syncFormWa();
-        renderAllBillRows();
-      }
-
-      function startEdit(id) {
-        const o = orders.find((x) => x.id === id); if (!o) return;
-        editId = o.id;
-        $("dateIn").value = o.date || today();
-        $("serialIn").value = o.serial || "";
-        $("custIn").value = o.customer || "";
-        $("phoneIn").value = o.phone || "";
-        $("paidIn").value = o.paid;
-        $("notesIn").value = o.notes || "";
-        const items = getOrderItems(o);
-        billRows = items.map((it) => ({
-          id: uid(),
-          item: it.item || "",
-          isCustom: Boolean(it.item && !ITEM_LIST.includes(it.item)),
-          size: it.size || "",
-          work: it.work || "",
-          unit: it.unit === "thousand" ? "thousand" : (it.unit === "flat" ? "flat" : "pcs"),
-          unitManual: true,
-          qty: it.unit === "flat" ? "" : String(it.quantity),
-          rate: String(it.rate)
-        }));
-        const extra = Math.max(2, START_ROWS - billRows.length);
-        for (let i = 0; i < extra; i++) billRows.push(makeBlankRow());
-        renderMultiNums("formMultiNums", [], "phoneIn", syncFormWa);
-        $("formTitle").textContent = `Edit ${fmtBill(o.billNo)}`;
-        $("saveBtn").textContent = "Update Bill";
-        $("editBannerText").textContent = `Editing: ${o.customer}`;
-        $("editBanner").classList.add("on");
-        syncFormWa();
-        renderAllBillRows();
-        tab("add");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      const openPay = (id) => {
-        const o = orders.find((x) => x.id === id); if (!o) return; const c = calcOrder(o); if (c.st !== "pending") return;
-        payId = o.id; $("payInfo").textContent = `${o.customer} (${fmtBill(o.billNo)}) — Total: ${inr(c.total)}, Paid: ${inr(o.paid)}, Due: ${inr(c.due)}`;
-        $("payAmtIn").value = ""; $("fillDueBtn").textContent = `Fill Full Due (${inr(c.due)})`; $("payModal").classList.add("open"); setTimeout(() => $("payAmtIn").focus(), 60);
-      };
-      const closePay = () => { payId = null; $("payModal").classList.remove("open"); };
-      const openConfirm = (t, m, ok, fn) => { $("cfmTitle").textContent = t; $("cfmMsg").textContent = m; $("cfmOkBtn").textContent = ok; cfmFn = fn; $("cfmModal").classList.add("open"); };
-      const closeConfirm = () => { cfmFn = null; $("cfmModal").classList.remove("open"); };
-
-      const validImported = (r) => {
-        if (!r || typeof r !== "object") return null;
-        const cust = String(r.customer || "").trim(), pd = Number(r.paid);
-        if (!cust || !Number.isFinite(pd) || pd < 0) return null;
-        const items = [];
-        const src = Array.isArray(r.items) && r.items.length ? r.items : [r];
-        for (const raw of src) {
-          if (!raw || typeof raw !== "object") continue;
-          const unit = raw.unit === "thousand" ? "thousand" : (raw.unit === "flat" ? "flat" : "pcs");
-          const q = unit === "flat" ? 1 : Number(raw.quantity), rt = Number(raw.rate);
-          if (!Number.isFinite(q) || q <= 0 || !Number.isFinite(rt) || rt < 0) continue;
-          items.push({
-            item: String(raw.item || "").trim(),
-            size: String(raw.size || "").trim(),
-            work: String(raw.work || "").trim(),
-            unit,
-            quantity: unit === "flat" ? 1 : (unit === "thousand" ? r3(q) : r2(q)),
-            rate: r2(rt)
-          });
-        }
-        if (!items.length) return null;
-        const first = items[0], grandTotal = r2(items.reduce((s, it) => s + calcRow(it), 0));
-        return {
-          id: typeof r.id === "string" && r.id ? r.id : uid(),
-          billNo: Number.isFinite(Number(r.billNo)) && Number(r.billNo) > 0 ? Math.floor(Number(r.billNo)) : 0,
-          date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) ? String(r.date) : today(),
-          customer: cust, phone: String(r.phone || "").trim(),
-          items,
-          item: items.length === 1 ? first.item : items.map((x) => x.item || x.work || "Item").join(", "),
-          size: items.length === 1 ? first.size : [...new Set(items.map((x) => x.size).filter(Boolean))].join(", "),
-          work: items.length === 1 ? first.work : [...new Set(items.map((x) => x.work).filter(Boolean))].join(", "),
-          unit: items.length === 1 ? first.unit : "flat",
-          quantity: items.length === 1 ? first.quantity : 1,
-          rate: items.length === 1 ? first.rate : grandTotal,
-          serial: String(r.serial || "").trim(),
-          paid: r2(pd), notes: String(r.notes || "").trim(),
-          createdAt: Number.isFinite(Number(r.createdAt)) ? Number(r.createdAt) : Date.now()
-        };
-      };
-
-      function bind() {
-        document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => tab(b.dataset.tab)));
-
-        const rowsEl = $("billRowsList");
-        const syncRowFromEvent = (e) => {
-          const el = e.target.closest(".bb-row");
-          if (!el) return;
-          const row = billRows.find((x) => x.id === el.dataset.rowId);
-          if (!row) return;
-          if (e.target.classList.contains("rw-item")) {
-            if (e.target.value === "__other__") {
-              row.isCustom = true;
-              row.item = el.querySelector(".rw-custom").value;
-              updateRowUI(el, row);
-              updateFormSummary();
-              el.querySelector(".rw-custom").focus();
-              return;
-            } else {
-              row.isCustom = false;
-              row.item = e.target.value;
-            }
-          } else if (e.target.classList.contains("rw-custom")) {
-            row.item = e.target.value;
-          } else if (e.target.classList.contains("rw-size")) {
-            row.size = e.target.value;
-          } else if (e.target.classList.contains("rw-work")) {
-            row.work = e.target.value;
-            if (!row.unitManual) row.unit = autoUnitForWork(row.work);
-          } else if (e.target.classList.contains("rw-unit")) {
-            row.unit = e.target.value === "thousand" ? "thousand" : (e.target.value === "flat" ? "flat" : "pcs");
-            row.unitManual = true;
-          } else if (e.target.classList.contains("rw-qty")) {
-            row.qty = e.target.value;
-          } else if (e.target.classList.contains("rw-rate")) {
-            row.rate = e.target.value;
-          }
-          updateRowUI(el, row);
-          updateFormSummary();
-        };
-        rowsEl.addEventListener("input", syncRowFromEvent);
-        rowsEl.addEventListener("change", syncRowFromEvent);
-        rowsEl.addEventListener("click", (e) => {
-          const delBtn = e.target.closest("button[data-action='del']");
-          if (!delBtn) return;
-          const el = delBtn.closest(".bb-row");
-          if (!el) return;
-          const idx = billRows.findIndex((x) => x.id === el.dataset.rowId);
-          if (idx < 0) return;
-          if (billRows.length === 1) {
-            const fresh = makeBlankRow();
-            fresh.id = billRows[0].id;
-            billRows[0] = fresh;
-            renderAllBillRows();
-            toast("Row 1 cleared.");
-            return;
-          }
-          billRows.splice(idx, 1);
-          el.remove();
-          renumberBillRows();
-          updateFormSummary();
-        });
-
-        $("add1RowBtn").addEventListener("click", () => appendBlankRows(1));
-        $("add5RowsBtn").addEventListener("click", () => appendBlankRows(5));
-        $("add10RowsBtn").addEventListener("click", () => appendBlankRows(10));
-        $("paidIn").addEventListener("input", updateFormSummary);
-
-        $("phoneIn").addEventListener("input", syncFormWa);
-        $("pickFormContactBtn").addEventListener("click", () => pickContact({ phoneId: "phoneIn", nameId: "custIn", multiId: "formMultiNums", onPicked: syncFormWa }));
-        $("formWaBtn").addEventListener("click", (e) => {
-          if (!normWa($("phoneIn").value)) { e.preventDefault(); toast("Type a 10-digit number or tap Pick Contact first.", true); $("phoneIn").focus(); }
-        });
-
-        $("quickWaBtn").addEventListener("click", openWa);
-        $("closeWaBtn").addEventListener("click", closeWa);
-        $("waModal").addEventListener("click", (e) => { if (e.target === $("waModal")) closeWa(); });
-        $("pickQuickContactBtn").addEventListener("click", () => pickContact({ phoneId: "qWaPhoneIn", nameId: null, multiId: "qWaMultiNums", onPicked: syncQuickWa }));
-        $("qWaPhoneIn").addEventListener("input", syncQuickWa);
-        $("qWaMsgIn").addEventListener("input", syncQuickWa);
-        $("qWaRecent").addEventListener("click", (e) => {
-          const btn = e.target.closest(".pchip"); if (!btn) return;
-          $("qWaPhoneIn").value = cleanPhoneForInput(btn.dataset.p || "");
-          renderMultiNums("qWaMultiNums", [], "qWaPhoneIn", syncQuickWa);
-          syncQuickWa();
-        });
-        $("qWaOpenLink").addEventListener("click", (e) => {
-          if (!normWa($("qWaPhoneIn").value)) { e.preventDefault(); toast("Type a 10-digit number or tap Pick Contact first.", true); $("qWaPhoneIn").focus(); }
-        });
-
-        $("cancelEditBtn").addEventListener("click", resetForm);
-
-        $("orderForm").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const date = $("dateIn").value || today(), serial = $("serialIn").value.trim(), customer = $("custIn").value.trim(), phone = $("phoneIn").value.trim();
-          const pS = $("paidIn").value.trim(), notes = $("notesIn").value.trim();
-          if (!customer) { toast("Please enter party name.", true); $("custIn").focus(); return; }
-
-          const itemsToSave = [];
-          for (let i = 0; i < billRows.length; i++) {
-            const row = billRows[i];
-            const ev = evalRow(row);
-            if (ev.status === "empty") continue;
-            if (ev.status === "incomplete" || ev.status === "invalid") {
-              toast(`Row #${i + 1}: ${ev.err}`, true);
-              const el = $("billRowsList").querySelector(`.bb-row[data-row-id="${row.id}"]`);
-              if (el) {
-                const target = el.querySelector(ev.focus === "rate" ? ".rw-rate" : ".rw-qty");
-                if (target) { el.scrollIntoView({ behavior: "smooth", block: "center" }); target.focus(); }
-              }
-              return;
-            }
-            itemsToSave.push(ev.itemObj);
-          }
-
-          if (!itemsToSave.length) {
-            toast("Fill at least one row (#1) before saving.", true);
-            const firstQty = $("billRowsList").querySelector(".rw-qty");
-            if (firstQty) firstQty.focus();
-            return;
-          }
-
-          const paid = pS === "" ? 0 : Number(pS);
-          if (!Number.isFinite(paid) || paid < 0) { toast("Paid amount cannot be negative.", true); $("paidIn").focus(); return; }
-
-          const first = itemsToSave[0], grandTotal = r2(itemsToSave.reduce((s, it) => s + calcRow(it), 0));
-          const orderFields = {
-            date, serial, customer, phone,
-            items: itemsToSave,
-            item: itemsToSave.length === 1 ? first.item : itemsToSave.map((x) => x.item || x.work || "Item").join(", "),
-            size: itemsToSave.length === 1 ? first.size : [...new Set(itemsToSave.map((x) => x.size).filter(Boolean))].join(", "),
-            work: itemsToSave.length === 1 ? first.work : [...new Set(itemsToSave.map((x) => x.work).filter(Boolean))].join(", "),
-            unit: itemsToSave.length === 1 ? first.unit : "flat",
-            quantity: itemsToSave.length === 1 ? first.quantity : 1,
-            rate: itemsToSave.length === 1 ? first.rate : grandTotal,
-            paid: r2(paid), notes
-          };
-          const wasEdit = Boolean(editId);
-          if (wasEdit) {
-            const i = orders.findIndex((x) => x.id === editId);
-            if (i >= 0) orders[i] = { ...orders[i], ...orderFields };
-          } else {
-            orders.push({ id: uid(), billNo: nextBillNo(), ...orderFields, createdAt: Date.now() });
-          }
-          if (!save(K_ORDERS, orders)) return;
-          resetForm(); renderSummary(); renderOrders(); tab("records"); toast(wasEdit ? "Bill updated." : `Bill saved (${itemsToSave.length} ${itemsToSave.length === 1 ? "item" : "items"}).`);
-        });
-
-        $("searchIn").addEventListener("input", renderOrders);
-        $("filterPills").addEventListener("click", (e) => { const b = e.target.closest(".pill"); if (!b) return; filter = b.dataset.f; $("filterPills").querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === b)); renderOrders(); });
-        $("ordersList").addEventListener("click", (e) => {
-          const b = e.target.closest("button[data-a]"); if (!b) return; const { a, id } = b.dataset;
-          if (a === "bill") openBill(id);
-          if (a === "pay") openPay(id);
-          if (a === "edit") startEdit(id);
-          if (a === "del") {
-            const o = orders.find((x) => x.id === id); if (!o) return;
-            openConfirm("Delete this bill?", `Remove ${o.customer} (${fmtBill(o.billNo)}, ${inr(calcOrder(o).total)})?`, "Delete", () => {
-              orders = orders.filter((x) => x.id !== id); if (editId === id) resetForm();
-              if (save(K_ORDERS, orders)) { renderSummary(); renderOrders(); toast("Bill deleted."); }
-            });
-          }
-        });
-
-        $("billPhoneIn").addEventListener("input", syncBillWa);
-        $("billMsgBox").addEventListener("input", syncBillWa);
-        $("pickBillContactBtn").addEventListener("click", () => pickContact({ phoneId: "billPhoneIn", nameId: null, multiId: "billMultiNums", onPicked: syncBillWa }));
-        $("waChatOnlyLink").addEventListener("click", (e) => {
-          if (!normWa($("billPhoneIn").value)) { e.preventDefault(); toast("Type a 10-digit number or tap Pick Contact first.", true); $("billPhoneIn").focus(); }
-        });
-        $("saveBillPhoneBtn").addEventListener("click", () => {
-          const o = orders.find((x) => x.id === billId); if (!o) return;
-          const raw = $("billPhoneIn").value.trim();
-          if (raw && !normWa(raw)) { toast("Enter a valid 10-digit number.", true); return; }
-          o.phone = raw;
-          if (save(K_ORDERS, orders)) { renderBillImage(o); renderOrders(); syncBillWa(); toast(raw ? "WhatsApp number saved to order." : "Number removed from order."); }
-        });
-        $("closeBillBtn").addEventListener("click", closeBill);
-        $("billModal").addEventListener("click", (e) => { if (e.target === $("billModal")) closeBill(); });
-        $("dlImgBtn").addEventListener("click", () => { if (!billDataUrl) return; dlUrl(billFileName, billDataUrl); toast("Bill PNG downloaded."); });
-        $("copyMsgBtn").addEventListener("click", async () => { const ok = await copyText($("billMsgBox").value); toast(ok ? "Bill text copied!" : "Select and copy the text manually.", !ok); });
-        $("printBillBtn").addEventListener("click", () => { if (!billDataUrl) return; window.print(); });
-        $("shareImgBtn").addEventListener("click", async () => {
-          if (billBlob && navigator.canShare && navigator.share) {
-            const file = new File([billBlob], billFileName, { type: "image/png" });
-            if (navigator.canShare({ files: [file] })) {
-              try { await navigator.share({ files: [file], text: $("billMsgBox").value }); return; }
-              catch (err) { if (err && err.name === "AbortError") return; }
-            }
-          }
-          if (billDataUrl) { dlUrl(billFileName, billDataUrl); toast("PNG saved — attach it in WhatsApp."); }
-        });
-
-        $("fillDueBtn").addEventListener("click", () => { const o = orders.find((x) => x.id === payId); if (o) $("payAmtIn").value = calcOrder(o).due; });
-        $("closePayBtn").addEventListener("click", closePay);
-        $("payModal").addEventListener("click", (e) => { if (e.target === $("payModal")) closePay(); });
-        $("payForm").addEventListener("submit", (e) => {
-          e.preventDefault(); const o = orders.find((x) => x.id === payId); if (!o) return;
-          const add = Number($("payAmtIn").value); if (!Number.isFinite(add) || add <= 0) { toast("Enter an amount above 0.", true); return; }
-          o.paid = r2((Number(o.paid) || 0) + add); if (!save(K_ORDERS, orders)) return;
-          closePay(); renderSummary(); renderOrders(); toast(`Added ${inr(add)} payment.`);
-        });
-
-        $("cfmCancelBtn").addEventListener("click", closeConfirm);
-        $("cfmModal").addEventListener("click", (e) => { if (e.target === $("cfmModal")) closeConfirm(); });
-        $("cfmOkBtn").addEventListener("click", () => { const fn = cfmFn; closeConfirm(); if (fn) fn(); });
-
-        $("shopForm").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const data = { name: $("shopNameIn").value.trim(), phone: $("shopPhoneIn").value.trim(), addr: $("shopAddrIn").value.trim() };
-          if (save(K_SHOP, data)) { refreshShopUI(); toast("Shop details saved on this phone."); }
-        });
-        $("expCsvBtn").addEventListener("click", () => {
-          if (!orders.length) { toast("No orders to export.", true); return; }
-          const hdr = ["Bill No","Row No","Date","Party","Phone","Item","Size","Work Done","Serial","Unit","Qty / Thousand","Total Numbers","Rate","Item Total","Bill Total","Paid","Due","Status","Notes"];
-          const rows = [];
-          orders.forEach((o) => {
-            const c = calcOrder(o), items = getOrderItems(o);
-            items.forEach((it, idx) => {
-              const isTh = it.unit === "thousand", isFlat = it.unit === "flat", first = idx === 0;
-              rows.push([
-                csvCell(fmtBill(o.billNo)), idx + 1, csvCell(fmtDate(o.date)), csvCell(o.customer), csvCell(o.phone || ""),
-                csvCell(it.item || ""), csvCell(it.size || ""), csvCell(it.work || ""), csvCell(o.serial || ""),
-                csvCell(isTh ? "Per 1,000" : (isFlat ? "Cutting (Rate Only)" : "Per Piece")),
-                isFlat ? "" : it.quantity, isTh ? Math.round(it.quantity * 1000) : "", it.rate, calcRow(it),
-                first ? c.total : "", first ? o.paid : "", first ? c.due : "", first ? csvCell(c.lbl) : "", first ? csvCell(o.notes || "") : ""
-              ].join(","));
-            });
-          });
-          dlFile(`debnath_enterprise_${today()}.csv`, "\uFEFF" + [hdr.join(","), ...rows].join("\n"), "text/csv;charset=utf-8"); toast("CSV downloaded.");
-        });
-        $("expJsonBtn").addEventListener("click", () => { dlFile(`debnath_enterprise_backup_${today()}.json`, JSON.stringify({ version: 15, exportedAt: new Date().toISOString(), shop: getShop(), orders }, null, 2), "application/json"); toast("Backup downloaded."); });
-        $("impJsonBtn").addEventListener("click", () => { $("impJsonIn").value = ""; $("impJsonIn").click(); });
-        $("impJsonIn").addEventListener("change", (e) => {
-          const f = e.target.files && e.target.files[0]; if (!f) return;
-          const rd = new FileReader();
-          rd.onload = () => {
-            try {
-              const d = JSON.parse(String(rd.result || "")), inc = Array.isArray(d) ? d : (Array.isArray(d.orders) ? d.orders : null);
-              if (!inc) throw new Error("bad");
-              const ids = new Set(orders.map((o) => o.id)); let added = 0, skipped = 0;
-              inc.forEach((r) => { const v = validImported(r); if (!v || ids.has(v.id)) { skipped++; return; } ids.add(v.id); orders.push(v); added++; });
-              if (d && d.shop && !getShop().name && d.shop.name) save(K_SHOP, { name: String(d.shop.name).trim(), phone: String(d.shop.phone || "").trim(), addr: String(d.shop.addr || "").trim() });
-              ensureBillNos();
-              if (save(K_ORDERS, orders)) { refreshShopUI(); renderSummary(); renderOrders(); toast(`Restored ${added}, skipped ${skipped}.`); }
-            } catch { toast("Invalid backup JSON file.", true); }
-          };
-          rd.readAsText(f);
-        });
-
-        $("pinForm").addEventListener("submit", (e) => {
-          e.preventDefault(); const sv = getPin(), cur = $("curPinIn").value.trim(), nw = $("newPinIn").value.trim(), cf = $("cfmPinIn").value.trim();
-          if (sv && cur !== sv) { toast("Current PIN is incorrect.", true); return; }
-          if (!/^\d{4}$/.test(nw)) { toast("PIN must be exactly 4 digits.", true); return; }
-          if (nw !== cf) { toast("PINs do not match.", true); return; }
-          if (save(K_PIN, nw)) { $("pinForm").reset(); refreshPinUI(); toast(sv ? "PIN updated." : "PIN lock enabled."); }
-        });
-        $("remPinBtn").addEventListener("click", () => {
-          if ($("curPinIn").value.trim() !== getPin()) { toast("Enter current PIN first.", true); $("curPinIn").focus(); return; }
-          if (save(K_PIN, null)) { $("pinForm").reset(); refreshPinUI(); toast("PIN lock removed."); }
-        });
-        $("quickLockBtn").addEventListener("click", showLock);
-        $("unlockForm").addEventListener("submit", (e) => {
-          e.preventDefault();
-          if ($("unlockPinIn").value.trim() === getPin()) { $("lockScreen").classList.remove("open"); $("unlockError").textContent = ""; }
-          else { $("unlockError").textContent = "Wrong PIN. Try again."; $("unlockPinIn").value = ""; $("unlockPinIn").focus(); }
-        });
-        $("clearAllBtn").addEventListener("click", () => {
-          if (!orders.length) { toast("No orders to clear.", true); return; }
-          openConfirm("Clear ALL orders?", `Delete all ${orders.length} saved orders? Download a backup first.`, "Clear All", () => {
-            orders = []; resetForm(); if (save(K_ORDERS, orders)) { renderSummary(); renderOrders(); toast("All orders cleared."); }
-          });
-        });
-        document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeWa(); closeBill(); closePay(); closeConfirm(); } });
-      }
-
-      loadOrders(); $("dateIn").value = today(); billRows = makeBlankBatch(START_ROWS);
-      bind(); refreshShopUI(); refreshPinUI(); renderSummary(); renderOrders(); syncFormWa(); renderAllBillRows();
-      if (orders.length) tab("records");
-      showLock();
-      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      }
-    })();
-  </script>
+    } else {
+      $("pinError").textContent = "Wrong PIN. Try again.";
+    }
+  });
+
+  document.querySelectorAll("[data-close]").forEach(btn => {
+    btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open"));
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  applyShopHeader();
+  resetForm(true);
+})();
+</script>
 </body>
 </html>
