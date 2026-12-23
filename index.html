@@ -355,7 +355,7 @@
 (() => {
   "use strict";
 
-  // Updated lists per latest specification
+  // Updated dropdown lists
   const WORKS = ["Cutting", "Printing", "Manual Numbering", "Binding", "All"];
   const ITEMS = ["Bill Book", "Voucher Book", "Challan Book", "Pad", "Underboard", "Spring Dala", "Ledger"];
   const SIZES = ["1/2", "1/3", "1/4", "1/5", "1/6", "1/8", "1/10", "1/12", "1/16", "A4", "A5", "Legal", "Custom"];
@@ -365,7 +365,7 @@
     { value: "flat", label: "Flat Rate" }
   ];
 
-  // Maps old names when loading historical bills into the editor
+  // Maps old labels when loading historical bills into the editor
   const LEGACY_WORK_MAP = {
     "Bookbinding": "Binding",
     "Book Binding": "Binding"
@@ -500,7 +500,7 @@
       const modeOpts = MODES.map(m =>
         `<option value="${m.value}" ${r.mode === m.value ? "selected" : ""}>${m.label}</option>`
       ).join("");
-      const qtyDisabled = r.mode === "flat" ? 'placeholder="—"' : 'placeholder="0"';
+      const qtyPlaceholder = r.mode === "flat" ? 'placeholder="—"' : 'placeholder="0"';
       return `
         <tr data-idx="${i}">
           <td class="num">${i + 1}</td>
@@ -508,7 +508,7 @@
           <td><select class="item-sel">${buildOptions(ITEMS, r.item, "— Item —")}</select></td>
           <td><select class="size-sel">${buildOptions(SIZES, r.size, "— Size —")}</select></td>
           <td><select class="mode-sel">${modeOpts}</select></td>
-          <td><input class="qty-inp" type="number" min="0" step="any" value="${escapeHtml(r.qty)}" ${qtyDisabled} /></td>
+          <td><input class="qty-inp" type="number" min="0" step="any" value="${escapeHtml(r.qty)}" ${qtyPlaceholder} /></td>
           <td><input class="rate-inp" type="number" min="0" step="0.01" value="${escapeHtml(r.rate)}" placeholder="0.00" /></td>
           <td class="num row-amt" id="amt-${i}">${formatMoney(amt)}</td>
           <td style="text-align:center;"><button type="button" class="btn-light clear-row-btn" style="padding:4px 8px;" title="Clear row">×</button></td>
@@ -877,7 +877,6 @@
     showStatus(`Loaded bill ${bill.billNo}.`);
   }
 
-  // Event listeners for rows (delegated so mobile focus stays stable)
   $("rowsBody").addEventListener("change", (e) => {
     const tr = e.target.closest("tr");
     if (!tr) return;
